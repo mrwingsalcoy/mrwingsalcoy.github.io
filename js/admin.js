@@ -811,6 +811,54 @@ pedidosVista.forEach(pedido => {
 
     const items = productos.items || [];
 
+    // =====================================
+// INFORMACIÓN ECONÓMICA Y DELIVERY
+// =====================================
+
+const resumenEconomico = `
+
+    <div style="background:#181818; padding:15px; border-radius:10px;">
+
+        <h4 style="color:#ff6b00;">🧾 DESGLOSE DEL PEDIDO</h4>
+
+        <p>Subtotal:
+            <strong>${productos.subtotal !== undefined
+                ? euros(Number(productos.subtotal))
+                : "No disponible"}</strong>
+        </p>
+
+        ${Number(productos.descuento || 0) > 0 ? `
+            <p>🔥 Descuento:
+                <strong>-${euros(Number(productos.descuento))}</strong>
+            </p>
+        ` : ""}
+
+        <p>📍 Distancia:
+            <strong>${productos.distancia !== undefined
+                ? Number(productos.distancia).toFixed(2) + " km"
+                : "No disponible"}</strong>
+        </p>
+
+        <p>🛵 Delivery:
+            <strong>${productos.delivery !== undefined
+                ? euros(Number(productos.delivery))
+                : "No disponible"}</strong>
+        </p>
+
+        <p>💳 Método de pago:
+            <strong>${escapar(productos.metodoPago || "No indicado")}</strong>
+        </p>
+
+        <hr>
+
+        <h3 style="color:#ff6b00;">
+            💰 TOTAL: ${euros(Number(pedido.total))}
+        </h3>
+
+    </div>
+
+`;
+
     const detalle = items.map(item => {
 
         if (item.tipo === "combo") {
@@ -880,9 +928,9 @@ pedidosVista.forEach(pedido => {
 
                     <hr>
 
-                    <h4>💰 ${euros(Number(pedido.total))}</h4>
+                    ${resumenEconomico}
 
-                    <p>Estado: <strong>Entregado</strong></p>
+<p>Estado: <strong>Entregado</strong></p>
 
                 </div>
             `;
@@ -913,7 +961,7 @@ pedidosVista.forEach(pedido => {
 
             <hr>
 
-            <h4>💰 ${euros(Number(pedido.total))}</h4>
+            ${resumenEconomico}
 
             <label>Estado del pedido:</label>
 
@@ -1201,18 +1249,25 @@ document.getElementById("exportar-excel").addEventListener("click", function() {
 
         }).join(" | ");
 
-        return {
-            "Número de pedido": pedido.numero_pedido,
-            "Fecha": pedido.fecha,
-            "Cliente": pedido.cliente,
-            "Teléfono": pedido.telefono,
-            "Dirección": pedido.direccion,
-            "Productos": detalle,
-"Observaciones del cliente": productos.observaciones || "Sin observaciones",
-"Total (€)": Number(pedido.total || 0),
-"Estado": pedido.estado
-        };
+    return {
+    "Número de pedido": pedido.numero_pedido,
+    "Fecha": pedido.fecha,
+    "Cliente": pedido.cliente,
+    "Teléfono": pedido.telefono,
+    "Dirección": pedido.direccion,
+    "Productos": detalle,
+    "Observaciones del cliente": productos.observaciones || "Sin observaciones",
 
+    // DESGLOSE ECONÓMICO Y DELIVERY
+    "Subtotal (€)": Number(productos.subtotal ?? 0),
+    "Descuento (€)": Number(productos.descuento ?? 0),
+    "Distancia (km)": Number(productos.distancia ?? 0),
+    "Delivery (€)": Number(productos.delivery ?? 0),
+    "Método de pago": productos.metodoPago || "No indicado",
+
+    "Total (€)": Number(pedido.total || 0),
+    "Estado": pedido.estado
+};
     });
 
     const hoja = XLSX.utils.json_to_sheet(filas);
