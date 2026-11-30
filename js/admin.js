@@ -859,33 +859,76 @@ const resumenEconomico = `
 
 `;
 
-    const detalle = items.map(item => {
+const detalle = items.map(item => {
 
-        if (item.tipo === "combo") {
+    const sabor = escapar(item.sabor);
+    const unidades = Number(item.unidades || 1);
 
-            return `
-                <p>
-                    🍗 ${escapar(item.sabor)}
-                    — ${escapar(item.descripcion || "")}
-                    <br>
-                    Sabores: ${escapar((item.sabores || []).join(", "))}
-                    <br>
-                    Cantidad: ${Number(item.unidades || 1)}
-                </p>
-            `;
-
-        }
-
+    // COMBOS
+    if (item.tipo === "combo") {
         return `
             <p>
-                🍗 ${escapar(item.sabor)}
-                — ${Number(item.cantidad || 0)} alitas
+                🎁 <strong>${sabor}</strong>
+                — ${escapar(item.descripcion || "")}
                 <br>
-                Cantidad: ${Number(item.unidades || 1)}
+                Sabores: ${escapar((item.sabores || []).join(", "))}
+                <br>
+                Cantidad: ${unidades}
             </p>
         `;
+    }
 
-    }).join("");
+    // BEBIDAS
+    if (item.tipo === "bebida") {
+        return `
+            <p>
+                🥤 <strong>${sabor}</strong>
+                <br>
+                Unidades por selección: ${Number(item.cantidad || 1)}
+                <br>
+                Selecciones: ${unidades}
+                <br>
+                Total de bebidas: ${Number(item.cantidad || 1) * unidades}
+            </p>
+        `;
+    }
+
+    // SALSAS
+    if (item.sabor.startsWith("SALSA ")) {
+        return `
+            <p>
+                🌶️ <strong>${sabor}</strong>
+                <br>
+                Cantidad: ${unidades}
+            </p>
+        `;
+    }
+
+    // POSTRES
+    if (
+        item.sabor.includes("PASIÓN") ||
+        item.sabor.includes("OVERNIGHT")
+    ) {
+        return `
+            <p>
+                🍰 <strong>${sabor}</strong>
+                <br>
+                Cantidad: ${unidades}
+            </p>
+        `;
+    }
+
+    // ALITAS
+    return `
+        <p>
+            🍗 <strong>${sabor}</strong>
+            — ${Number(item.cantidad || 0)} alitas
+            <br>
+            Cantidad: ${unidades}
+        </p>
+    `;
+
+}).join("");
 
         // =====================================
         // HISTORIAL: PEDIDOS DESPLEGABLES

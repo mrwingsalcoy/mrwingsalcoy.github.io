@@ -451,9 +451,15 @@ cartTotal.innerHTML = `
 
     // AUMENTAR CANTIDAD
     if(event.target.classList.contains("quantity-plus")) {
-        carrito[indice].unidades++;
-        actualizarCarrito();
+
+    if (carrito[indice].unidades >= 50) {
+        alert("Máximo 50 unidades por producto.");
+        return;
     }
+
+    carrito[indice].unidades++;
+    actualizarCarrito();
+}
 
     // DISMINUIR CANTIDAD
     if(event.target.classList.contains("quantity-minus")) {

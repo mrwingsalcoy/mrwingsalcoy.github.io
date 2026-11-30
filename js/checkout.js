@@ -259,34 +259,47 @@ actualizarResumenDelivery();
     // COORDENADAS DE LA DIRECCIÓN DEL CLIENTE
     let coordenadasDestino = null;
 
-    // =====================================
-// CALCULAR DISTANCIA POR CARRETERA
+// =====================================
+// CALCULAR DISTANCIA MEDIANTE WORKER
 // =====================================
 
 async function calcularDistanciaCarretera(destino) {
 
-    // Origen oficial de MrWingsAlcoy
-const origen = {
-    longitud: -0.47276,
-    latitud: 38.6911386
-};
+    const respuesta = await fetch(URL_WORKER, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            action: "calcular_delivery",
+            destino: {
+                longitud: destino.longitud,
+                latitud: destino.latitud
+            }
+        })
+    });
 
-    const url = `https://routing.openstreetmap.de/routed-car/route/v1/driving/${origen.longitud},${origen.latitud};${destino.longitud},${destino.latitud}?overview=false`;
+    const resultado = await respuesta.json();
 
-    const respuesta = await fetch(url);
-
-    if (!respuesta.ok) {
-        throw new Error("No se pudo calcular la ruta.");
+    if (!respuesta.ok || !resultado.success) {
+        throw new Error(
+            resultado.error || "No se pudo calcular la ruta."
+        );
     }
 
-    const datos = await respuesta.json();
-
-    if (datos.code !== "Ok" || !datos.routes.length) {
-        throw new Error("No se encontró una ruta por carretera.");
+    if (!resultado.disponible) {
+        throw new Error(
+            resultado.error || "Dirección fuera de nuestra zona de reparto."
+        );
     }
 
-    // Distancia en kilómetros
-    return datos.routes[0].distance / 1000;
+    console.log(
+        "Distancia calculada por el Worker:",
+        resultado.distanciaKm,
+        "km"
+    );
+
+    return resultado.distanciaKm;
 }
 // =====================================
 // TARIFAS DE DELIVERY MRWINGSALCOY
@@ -761,9 +774,15 @@ metodoPago: metodoPago
             })
         });
 
-        if (!respuestaGuardar.ok) {
-            throw new Error("No se pudo guardar el pedido");
-        }
+        const resultadoGuardar = await respuestaGuardar.json();
+
+if (!respuestaGuardar.ok || !resultadoGuardar.success) {
+    throw new Error(
+        resultadoGuardar.error || "No se pudo guardar el pedido."
+    );
+}
+
+console.log("Pedido guardado correctamente en Cloudflare.");
 
     } catch (error) {
 
