@@ -42,17 +42,6 @@ document.addEventListener("visibilitychange", function () {
             currency: "EUR"
         });
     }
-// BLACK FRIDAY: DEL 27 AL 29 DE NOVIEMBRE DE 2026
-function blackFridayActivo() {
-    const fecha = new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Europe/Madrid",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
-    }).format(new Date());
-
-    return fecha >= "2026-11-27" && fecha <= "2026-11-29";
-}
     // COMPROBAR CARRITO
     if (carrito.length === 0) {
 
@@ -122,19 +111,13 @@ function blackFridayActivo() {
 
     });
 
-    // =========================================
-// CALCULAR DESCUENTO BLACK FRIDAY
+// =========================================
+// RESUMEN ECONÓMICO SIN PROMOCIONES
 // =========================================
 
 const subtotalOriginal = total;
-
-const descuento = blackFridayActivo()
-    ? Math.round(subtotalOriginal * 10) / 100
-    : 0;
-
-const totalSinDelivery = Math.round(
-    (subtotalOriginal - descuento) * 100
-) / 100;
+const descuento = 0;
+const totalSinDelivery = subtotalOriginal;
 
 // VARIABLES DEL DELIVERY
 let distanciaDelivery = null;
@@ -159,13 +142,6 @@ function actualizarResumenDelivery() {
                 <strong>${euros(subtotalOriginal)}</strong>
             </div>
 
-            ${descuento > 0 ? `
-                <div class="summary-discount">
-                    <span>🔥 BLACK FRIDAY -10 %</span>
-                    <strong>-${euros(descuento)}</strong>
-                </div>
-            ` : ""}
-
             <div class="summary-row">
                 <span>Delivery</span>
                 <strong>
@@ -174,13 +150,6 @@ function actualizarResumenDelivery() {
                         : "Pendiente de dirección"}
                 </strong>
             </div>
-
-            ${distanciaDelivery !== null ? `
-                <div class="summary-row">
-                    <span>Distancia por carretera</span>
-                    <strong>${distanciaDelivery.toFixed(2)} km</strong>
-                </div>
-            ` : ""}
 
             <div class="summary-total">
                 <span>TOTAL A PAGAR</span>
@@ -741,11 +710,6 @@ const total = Math.round(
     mensaje += "━━━━━━━━━━━━━━━━\n";
     mensaje += `Subtotal: ${euros(subtotalOriginal)}\n`;
 
-if (descuento > 0) {
-    mensaje += `🔥 BLACK FRIDAY -10 %: -${euros(descuento)}\n`;
-}
-
-mensaje += `🚗 Distancia por carretera: ${distanciaDelivery.toFixed(2)} km\n`;
 mensaje += `🛵 Delivery: ${euros(costeDelivery)}\n`;
 mensaje += `💰 *TOTAL A PAGAR: ${euros(total)}*\n`;
     mensaje += "━━━━━━━━━━━━━━━━\n";
@@ -775,6 +739,8 @@ mensaje += `💰 *TOTAL A PAGAR: ${euros(total)}*\n`;
                     direccion: piso
                         ? `${direccionCompleta}, Piso/Puerta: ${piso}`
                         : direccionCompleta,
+                        latitud: coordenadasDestino.latitud,
+longitud: coordenadasDestino.longitud,
                     productos: {
     items: carrito,
     observaciones: observaciones,
@@ -785,10 +751,10 @@ mensaje += `💰 *TOTAL A PAGAR: ${euros(total)}*\n`;
 
     // INFORMACIÓN DEL DELIVERY
     distancia: Number(distanciaDelivery.toFixed(2)),
-    delivery: costeDelivery
-    
-     // MÉTODO DE PAGO
-    metodoPago: metodoPago
+    delivery: costeDelivery,
+
+// MÉTODO DE PAGO
+metodoPago: metodoPago
 },
                     total: total
                 }

@@ -407,34 +407,25 @@ if (cartCount) {
 
         });
 
-        // CALCULAR SUBTOTAL
+// =========================================
+// CALCULAR SUBTOTAL SIN DESCUENTOS
+// =========================================
+
 const subtotalOriginal = carrito.reduce(
     (suma, item) => suma + item.precio * item.unidades,
     0
 );
 
-// COMPROBAR BLACK FRIDAY
-const fechaActual = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Europe/Madrid",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit"
-}).format(new Date());
-
-const blackFridayActivo =
-    fechaActual >= "2026-11-27" &&
-    fechaActual <= "2026-11-29";
-
-// CALCULAR DESCUENTO
-const descuento = blackFridayActivo
-    ? Math.round(subtotalOriginal * 10) / 100
-    : 0;
+const descuento = 0;
 
 const totalFinal = Math.round(
-    (subtotalOriginal - descuento) * 100
+    subtotalOriginal * 100
 ) / 100;
 
+// =========================================
 // MOSTRAR RESUMEN DEL CARRITO
+// =========================================
+
 cartTotal.innerHTML = `
     <div class="checkout-summary">
 
@@ -443,23 +434,10 @@ cartTotal.innerHTML = `
             <strong>${euros(subtotalOriginal)}</strong>
         </div>
 
-        ${descuento > 0 ? `
-            <div class="summary-discount">
-                <span>🔥 BLACK FRIDAY -10 %</span>
-                <strong>-${euros(descuento)}</strong>
-            </div>
-        ` : ""}
-
         <div class="summary-total">
             <span>TOTAL A PAGAR</span>
             <strong>${euros(totalFinal)}</strong>
         </div>
-
-        ${descuento > 0 ? `
-            <div class="summary-message">
-                🖤 ¡Has ahorrado ${euros(descuento)}!
-            </div>
-        ` : ""}
 
     </div>
 `;
