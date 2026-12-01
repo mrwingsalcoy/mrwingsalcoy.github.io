@@ -994,6 +994,13 @@ if (item.tipo === "bebida") {
 
 <p>Estado: <strong>${escapar(pedido.estado || "Sin estado")}</strong></p>
 
+${pedido.estado === "Cancelado" ? `
+    <p style="color:#ff6b00;">
+        ❌ Motivo de cancelación:
+        <strong>${escapar(productos.motivoCancelacion || "No indicado")}</strong>
+    </p>
+` : ""}
+
                 </div>
             `;
 
@@ -1107,6 +1114,23 @@ function activarBotonesEstado() {
 
             const estado = selector.value;
 
+            let motivoCancelacion = "";
+
+            // SOLICITAR MOTIVO SI SE CANCELA
+            if (estado === "Cancelado") {
+
+                motivoCancelacion = prompt(
+                    "¿Cuál es el motivo de la cancelación?"
+                );
+
+                if (!motivoCancelacion || !motivoCancelacion.trim()) {
+                    alert("Debes indicar el motivo de la cancelación.");
+                    return;
+                }
+
+                motivoCancelacion = motivoCancelacion.trim();
+            }
+
             this.disabled = true;
             this.textContent = "Guardando...";
 
@@ -1116,7 +1140,8 @@ function activarBotonesEstado() {
                     action: "admin_update",
                     token: token,
                     id: id,
-                    estado: estado
+                    estado: estado,
+                    motivoCancelacion: motivoCancelacion
                 });
 
                 alert("Estado actualizado correctamente.");
@@ -1259,25 +1284,16 @@ document.getElementById("exportar-excel").addEventListener("click", function() {
         return;
     }
 
-    // EXCLUIR PEDIDOS CANCELADOS Y FILTRAR FECHAS
+// EXPORTAR TODOS LOS PEDIDOS, INCLUIDOS LOS CANCELADOS
 let pedidosExportar = pedidosCargados.filter(pedido => {
 
-    // LOS CANCELADOS NO SE EXPORTAN
-    if (pedido.estado === "Cancelado") {
-        return false;
-    }
-
-    // SI NO SE SELECCIONÓ PERIODO, INCLUIR TODOS LOS DEMÁS
-    if (!desde && !hasta) {
-        return true;
-    }
+    if (!desde && !hasta) return true;
 
     const fechaPedido = obtenerFechaPedido(pedido.fecha);
 
     if (!fechaPedido) return false;
 
     return fechaPedido >= desde && fechaPedido <= hasta;
-
 });
 
     if (pedidosExportar.length === 0) {
@@ -1326,7 +1342,8 @@ let pedidosExportar = pedidosCargados.filter(pedido => {
     "Método de pago": productos.metodoPago || "No indicado",
 
     "Total (€)": Number(pedido.total || 0),
-    "Estado": pedido.estado
+"Estado": pedido.estado,
+"Motivo de cancelación": productos.motivoCancelacion || ""
 };
     });
 
