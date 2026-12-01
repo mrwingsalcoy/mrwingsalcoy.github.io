@@ -1144,9 +1144,35 @@ function activarBotonesEstado() {
                     motivoCancelacion: motivoCancelacion
                 });
 
-                alert("Estado actualizado correctamente.");
+alert("Estado actualizado correctamente.");
 
-                await cargarPedidos();
+await cargarPedidos();
+
+// BUSCAR EL PEDIDO ACTUALIZADO
+if (["Preparando", "En reparto", "Entregado"].includes(estado)) {
+
+    const pedidoActualizado = pedidosCargados.find(
+        pedido => Number(pedido.id) === id
+    );
+
+    if (pedidoActualizado) {
+        mostrarBotonWhatsApp(pedidoActualizado, estado);
+    }
+
+}
+
+// PREPARAR AVISO AL CLIENTE POR WHATSAPP
+if (["Preparando", "En reparto", "Entregado"].includes(estado)) {
+
+    const pedidoActualizado = pedidos.find(
+        pedido => Number(pedido.id) === id
+    );
+
+    if (pedidoActualizado) {
+        mostrarBotonWhatsApp(pedidoActualizado, estado);
+    }
+
+}
 
             } catch(error) {
 
@@ -1369,5 +1395,63 @@ if (token) {
     mostrarPanel();
 
     cargarPedidos();
+
+}
+// =====================================
+// AVISOS AL CLIENTE POR WHATSAPP
+// =====================================
+
+function mostrarBotonWhatsApp(pedido, estado) {
+
+    const mensajes = {
+
+        "Preparando":
+            `🍗 ¡Hola ${pedido.cliente}! Tu pedido ${pedido.numero_pedido} de MrWingsAlcoy ya está en preparación. Estamos cocinando tus alitas para que las disfrutes recién hechas.`,
+
+        "En reparto":
+            `🛵 ¡Hola ${pedido.cliente}! Tu pedido ${pedido.numero_pedido} de MrWingsAlcoy está en camino. Nuestro repartidor ya va hacia tu dirección. ¡Muy pronto lo tendrás!`,
+
+        "Entregado":
+            `✅ ¡Hola ${pedido.cliente}! Tu pedido ${pedido.numero_pedido} ha sido entregado. Gracias por confiar en MrWingsAlcoy. ¡Esperamos verte pronto!`
+
+    };
+
+    const telefono = String(pedido.telefono || "")
+        .replace(/\D/g, "");
+
+    if (!telefono) {
+        alert("Este pedido no tiene un teléfono válido.");
+        return;
+    }
+
+    // SI EL TELÉFONO NO TIENE PREFIJO, AÑADIR ESPAÑA
+    const telefonoWhatsApp = telefono.startsWith("34")
+        ? telefono
+        : "34" + telefono;
+
+    const mensaje = mensajes[estado];
+
+    if (!mensaje) return;
+
+    const enlace = document.createElement("a");
+
+    enlace.href =
+        `https://wa.me/${telefonoWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+
+    enlace.target = "_blank";
+    enlace.rel = "noopener noreferrer";
+    enlace.className = "btn-admin mt-2";
+
+    enlace.style.display = "block";
+    enlace.style.textAlign = "center";
+    enlace.textContent = "📲 Avisar al cliente por WhatsApp";
+
+    const botonGuardar = document.querySelector(
+        `.guardar-estado[data-id="${Number(pedido.id)}"]`
+    );
+
+    if (botonGuardar) {
+        botonGuardar.insertAdjacentElement("afterend", enlace);
+    }
 
 }
