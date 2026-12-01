@@ -567,12 +567,8 @@ if (distanciaDelivery > 5) {
         return;
     }
 
-    // FECHA Y HORA
-    const fechaHoraPedido = new Intl.DateTimeFormat("es-ES", {
-        timeZone: "Europe/Madrid",
-        dateStyle: "short",
-        timeStyle: "short"
-    }).format(new Date());
+// FECHA Y HORA EN FORMATO ISO
+const fechaHoraPedido = new Date().toISOString();
 
     // SOLICITAR NÚMERO DE PEDIDO
     let numeroPedido;

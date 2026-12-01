@@ -677,7 +677,19 @@ for (let i = 0; i < 7; i++) {
 // CONVERTIR FECHA DEL PEDIDO A YYYY-MM-DD
 function obtenerFechaPedido(fechaTexto) {
 
-    const coincidencia = String(fechaTexto || "").match(
+    const texto = String(fechaTexto || "");
+
+    // FORMATO ISO: 2026-11-30T21:22:00.000Z
+    const fechaISO = texto.match(
+        /^(\d{4})-(\d{2})-(\d{2})/
+    );
+
+    if (fechaISO) {
+        return `${fechaISO[1]}-${fechaISO[2]}-${fechaISO[3]}`;
+    }
+
+    // FORMATO ANTIGUO: 30/11/26
+    const coincidencia = texto.match(
         /^(\d{2})\/(\d{2})\/(\d{2,4})/
     );
 
@@ -694,13 +706,16 @@ function obtenerFechaPedido(fechaTexto) {
     return `${anio}-${mes}-${dia}`;
 }
 
-// PEDIDOS DE LA NUEVA GESTIÓN
-const pedidosGestion = pedidos.filter(pedido =>
-    obtenerFechaPedido(pedido.fecha) >= fechaInicioGestion
+// =====================================
+// EXCLUIR PEDIDOS CANCELADOS
+// =====================================
+
+const pedidosGestionValidos = pedidosGestion.filter(
+    pedido => pedido.estado !== "Cancelado"
 );
 
 // PEDIDOS DE HOY
-const pedidosHoy = pedidosGestion.filter(pedido =>
+const pedidosHoy = pedidosGestionValidos.filter(pedido =>
     obtenerFechaPedido(pedido.fecha) === fechaHoy
 );
 
@@ -711,21 +726,21 @@ const ventasHoy = pedidosHoy.reduce(
 );
 
 // VENTAS DE AYER
-const ventasAyer = pedidosGestion
+const ventasAyer = pedidosGestionValidos
     .filter(pedido => obtenerFechaPedido(pedido.fecha) === fechaAyer)
     .reduce((total, pedido) => total + Number(pedido.total || 0), 0);
 
 // VENTAS DE LOS ÚLTIMOS 7 DÍAS
-const ventasSemana = pedidosGestion
+const ventasSemana = pedidosGestionValidos
     .filter(pedido => fechasSemana.includes(obtenerFechaPedido(pedido.fecha)))
     .reduce((total, pedido) => total + Number(pedido.total || 0), 0);
 
-// PEDIDOS ENTREGADOS DE LA NUEVA GESTIÓN
-const pedidosEntregados = pedidosGestion.filter(
+// PEDIDOS ENTREGADOS
+const pedidosEntregados = pedidosGestionValidos.filter(
     pedido => pedido.estado === "Entregado"
 );
 
-// TICKET MEDIO DE PEDIDOS ENTREGADOS
+// TICKET MEDIO
 const ventasEntregadas = pedidosEntregados.reduce(
     (total, pedido) => total + Number(pedido.total || 0),
     0
@@ -735,7 +750,7 @@ const ticketMedio = pedidosEntregados.length > 0
     ? ventasEntregadas / pedidosEntregados.length
     : 0;
 
-// ACTUALIZAR ESTADÍSTICAS EN PANTALLA
+// ACTUALIZAR ESTADÍSTICAS
 document.getElementById("total-pedidos").textContent = pedidosHoy.length;
 
 document.getElementById("ventas-hoy").textContent = euros(ventasHoy);
@@ -748,14 +763,17 @@ document.getElementById("pedidos-entregados").textContent =
     pedidosEntregados.length;
 
 document.getElementById("ticket-medio").textContent = euros(ticketMedio);
-// ACTUALIZAR GRÁFICO DE VENTAS
-actualizarGraficoVentas(pedidosGestion);
+
+// ACTUALIZAR GRÁFICO SIN CANCELADOS
+actualizarGraficoVentas(pedidosGestionValidos);          
 // FILTRAR PEDIDOS SEGÚN LA PESTAÑA
 let pedidosVista = vistaActual === "activos"
-    ? pedidosGestion.filter(pedido => pedido.estado !== "Entregado")
+    ? pedidosGestion.filter(pedido =>
+        !["Entregado", "Cancelado"].includes(pedido.estado)
+    )
     : pedidos.filter(pedido =>
         obtenerFechaPedido(pedido.fecha) < fechaInicioGestion ||
-        pedido.estado === "Entregado"
+        ["Entregado", "Cancelado"].includes(pedido.estado)
     );
 
 // APLICAR BUSCADOR
@@ -878,20 +896,16 @@ const detalle = items.map(item => {
         `;
     }
 
-    // BEBIDAS
-    if (item.tipo === "bebida") {
-        return `
-            <p>
-                🥤 <strong>${sabor}</strong>
-                <br>
-                Unidades por selección: ${Number(item.cantidad || 1)}
-                <br>
-                Selecciones: ${unidades}
-                <br>
-                Total de bebidas: ${Number(item.cantidad || 1) * unidades}
-            </p>
-        `;
-    }
+// BEBIDAS
+if (item.tipo === "bebida") {
+    return `
+        <p>
+            🥤 <strong>${sabor}</strong>
+            <br>
+            Cantidad: ${Number(item.cantidad || 1) * unidades}
+        </p>
+    `;
+}
 
     // SALSAS
     if (item.sabor.startsWith("SALSA ")) {
@@ -973,7 +987,7 @@ const detalle = items.map(item => {
 
                     ${resumenEconomico}
 
-<p>Estado: <strong>Entregado</strong></p>
+<p>Estado: <strong>${escapar(pedido.estado || "Sin estado")}</strong></p>
 
                 </div>
             `;
@@ -1011,7 +1025,7 @@ const detalle = items.map(item => {
             <select class="form-select mt-2 estado-pedido"
                     data-id="${Number(pedido.id)}">
 
-                ${["Pendiente", "Preparando", "En reparto", "Entregado"].map(estado => `
+                ${["Pendiente", "Preparando", "En reparto", "Entregado", "Cancelado"].map(estado => ``
                     <option value="${estado}"
                         ${pedido.estado === estado ? "selected" : ""}>
                         ${estado}
@@ -1240,28 +1254,26 @@ document.getElementById("exportar-excel").addEventListener("click", function() {
         return;
     }
 
-    let pedidosExportar = pedidosCargados;
+    // EXCLUIR PEDIDOS CANCELADOS Y FILTRAR FECHAS
+let pedidosExportar = pedidosCargados.filter(pedido => {
 
-    if (desde && hasta) {
-        pedidosExportar = pedidosCargados.filter(pedido => {
-
-            const coincidencia = String(pedido.fecha || "").match(
-                /^(\d{2})\/(\d{2})\/(\d{2,4})/
-            );
-
-            if (!coincidencia) return false;
-
-            let anio = coincidencia[3];
-
-            if (anio.length === 2) anio = "20" + anio;
-
-            const fechaPedido =
-                `${anio}-${coincidencia[2]}-${coincidencia[1]}`;
-
-            return fechaPedido >= desde && fechaPedido <= hasta;
-
-        });
+    // LOS CANCELADOS NO SE EXPORTAN
+    if (pedido.estado === "Cancelado") {
+        return false;
     }
+
+    // SI NO SE SELECCIONÓ PERIODO, INCLUIR TODOS LOS DEMÁS
+    if (!desde && !hasta) {
+        return true;
+    }
+
+    const fechaPedido = obtenerFechaPedido(pedido.fecha);
+
+    if (!fechaPedido) return false;
+
+    return fechaPedido >= desde && fechaPedido <= hasta;
+
+});
 
     if (pedidosExportar.length === 0) {
         alert("No hay pedidos para exportar.");
