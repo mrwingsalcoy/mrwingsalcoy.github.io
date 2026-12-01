@@ -532,6 +532,7 @@ async function actualizarEstadoOpinion(id, estado) {
     }
 
 }
+
 // =====================================
 // GRÁFICO DE VENTAS DE LOS ÚLTIMOS 7 DÍAS
 // =====================================
@@ -539,8 +540,6 @@ async function actualizarEstadoOpinion(id, estado) {
 function actualizarGraficoVentas(pedidos) {
 
     const ahora = new Date();
-    // FECHA DE INICIO DE LA NUEVA GESTIÓN
-const fechaInicioGestion = "2026-11-25";
 
     const partes = new Intl.DateTimeFormat("es-ES", {
         timeZone: "Europe/Madrid",
@@ -706,6 +705,12 @@ function obtenerFechaPedido(fechaTexto) {
     return `${anio}-${mes}-${dia}`;
 }
 
+// PEDIDOS DE LA NUEVA GESTIÓN
+const pedidosGestion = pedidos.filter(pedido => {
+    const fecha = obtenerFechaPedido(pedido.fecha);
+    return fecha && fecha >= fechaInicioGestion;
+});
+
 // =====================================
 // EXCLUIR PEDIDOS CANCELADOS
 // =====================================
@@ -763,11 +768,7 @@ document.getElementById("pedidos-entregados").textContent =
     pedidosEntregados.length;
 
 document.getElementById("ticket-medio").textContent = euros(ticketMedio);
-// PEDIDOS DE LA NUEVA GESTIÓN
-const pedidosGestion = pedidos.filter(pedido => {
-    const fecha = obtenerFechaPedido(pedido.fecha);
-    return fecha && fecha >= fechaInicioGestion;
-});
+
 // ACTUALIZAR GRÁFICO SIN CANCELADOS
 actualizarGraficoVentas(pedidosGestionValidos);          
 // FILTRAR PEDIDOS SEGÚN LA PESTAÑA
