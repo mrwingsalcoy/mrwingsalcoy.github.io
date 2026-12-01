@@ -389,13 +389,15 @@ actualizarResumenDelivery();
 
     campoDireccion.value = direccionCompleta;
 
-    // GUARDAR COORDENADAS DE PHOTON
-    coordenadasDestino = {
-        longitud: lugar.geometry.coordinates[0],
-        latitud: lugar.geometry.coordinates[1]
-    };
+// GUARDAR COORDENADAS DE PHOTON
+coordenadasDestino = {
+    longitud: lugar.geometry.coordinates[0],
+    latitud: lugar.geometry.coordinates[1]
+};
 
-    listaSugerencias.innerHTML = "";
+console.log("COORDENADAS DEL DESTINO:", coordenadasDestino);
+
+listaSugerencias.innerHTML = "";
 
     // REINICIAR CÁLCULO ANTERIOR
     deliveryCalculado = false;
