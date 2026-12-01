@@ -763,7 +763,11 @@ document.getElementById("pedidos-entregados").textContent =
     pedidosEntregados.length;
 
 document.getElementById("ticket-medio").textContent = euros(ticketMedio);
-
+// PEDIDOS DE LA NUEVA GESTIÓN
+const pedidosGestion = pedidos.filter(pedido => {
+    const fecha = obtenerFechaPedido(pedido.fecha);
+    return fecha && fecha >= fechaInicioGestion;
+});
 // ACTUALIZAR GRÁFICO SIN CANCELADOS
 actualizarGraficoVentas(pedidosGestionValidos);          
 // FILTRAR PEDIDOS SEGÚN LA PESTAÑA
@@ -1025,7 +1029,7 @@ if (item.tipo === "bebida") {
             <select class="form-select mt-2 estado-pedido"
                     data-id="${Number(pedido.id)}">
 
-                ${["Pendiente", "Preparando", "En reparto", "Entregado", "Cancelado"].map(estado => ``
+                ${["Pendiente", "Preparando", "En reparto", "Entregado", "Cancelado"].map(estado => `
                     <option value="${estado}"
                         ${pedido.estado === estado ? "selected" : ""}>
                         ${estado}
