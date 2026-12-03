@@ -482,10 +482,24 @@ const telefonoMrWings = "34611210874";
 
 const URL_WORKER =
     "https://misty-tooth-6094.oquijandriagarcia.workers.dev/";
-
+let procesandoPedido = false;
 formularioPedido.addEventListener("submit", async function(event) {
 
     event.preventDefault();
+
+        // EVITAR ENVÍOS DUPLICADOS
+    if (procesandoPedido) {
+        return;
+    }
+
+    procesandoPedido = true;
+
+    const botonEnviar = formularioPedido.querySelector(
+        'button[type="submit"]'
+    );
+
+    botonEnviar.disabled = true;
+    botonEnviar.textContent = "PROCESANDO PEDIDO...";
 
     // RECUPERAR DATOS DEL FORMULARIO
     const datos = new FormData(formularioPedido);
@@ -599,15 +613,19 @@ const fechaHoraPedido = new Date().toISOString();
             throw new Error("Número de pedido no recibido");
         }
 
-    } catch (error) {
+} catch (error) {
 
-        console.error("Error generando pedido:", error);
+    console.error("Error generando pedido:", error);
 
-        ventanaWhatsApp.close();
+    ventanaWhatsApp.close();
 
-        alert("No se pudo generar el número de pedido. Inténtalo nuevamente.");
-        return;
-    }
+    procesandoPedido = false;
+    botonEnviar.disabled = false;
+    botonEnviar.textContent = "ENVIAR PEDIDO POR WHATSAPP";
+
+    alert("No se pudo generar el número de pedido. Inténtalo nuevamente.");
+    return;
+}
 
     // PREPARAR DIRECCIÓN Y GOOGLE MAPS
     const calleSinCodigoPostal = direccion
@@ -787,15 +805,18 @@ if (!respuestaGuardar.ok || !resultadoGuardar.success) {
 
 console.log("Pedido guardado correctamente en Cloudflare.");
 
-    } catch (error) {
+} catch (error) {
+    console.error("Error guardando pedido:", error);
 
-        console.error("Error guardando pedido:", error);
+    ventanaWhatsApp.close();
 
-        ventanaWhatsApp.close();
+    procesandoPedido = false;
+    botonEnviar.disabled = false;
+    botonEnviar.textContent = "ENVIAR PEDIDO POR WHATSAPP";
 
-        alert("No se pudo registrar tu pedido. Inténtalo nuevamente.");
-        return;
-    }
+    alert("No se pudo registrar tu pedido. Inténtalo nuevamente.");
+    return;
+}
 
     // ABRIR WHATSAPP
     const urlWhatsApp =
