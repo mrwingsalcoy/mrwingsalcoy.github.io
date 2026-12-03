@@ -311,11 +311,11 @@ function determinarTarifaDelivery(distanciaKm) {
         return { disponible: true, delivery: 0 };
     }
 
-    if (distanciaKm <= 1.5) {
+    if (distanciaKm <= 1.2) {
         return { disponible: true, delivery: 1.00 };
     }
 
-    if (distanciaKm <= 2.5) {
+    if (distanciaKm <= 2.0) {
         return { disponible: true, delivery: 1.50 };
     }
 
@@ -329,6 +329,7 @@ function determinarTarifaDelivery(distanciaKm) {
 
     return { disponible: false, delivery: 0 };
 }
+
     let temporizadorDireccion;
 campoDireccion.addEventListener("input", function () {
 
