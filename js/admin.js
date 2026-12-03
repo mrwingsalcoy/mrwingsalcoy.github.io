@@ -1164,7 +1164,7 @@ if (["Preparando", "En reparto", "Entregado"].includes(estado)) {
 // PREPARAR AVISO AL CLIENTE POR WHATSAPP
 if (["Preparando", "En reparto", "Entregado"].includes(estado)) {
 
-    const pedidoActualizado = pedidos.find(
+    const pedidoActualizado = pedidosCargados.find(
         pedido => Number(pedido.id) === id
     );
 

@@ -732,6 +732,11 @@ mensaje += `💰 *TOTAL A PAGAR: ${euros(total)}*\n`;
 
     mensaje += "\n🙏 ¡Gracias por elegir MrWingsAlcoy!";
 
+    // CALCULAR TOTAL FINAL DEL PEDIDO
+const totalAEnviar = Math.round(
+    (subtotalOriginal - descuento + costeDelivery) * 100
+) / 100;
+
     // GUARDAR PEDIDO EN CLOUDFLARE
     try {
 
@@ -767,7 +772,7 @@ longitud: coordenadasDestino.longitud,
 // MÉTODO DE PAGO
 metodoPago: metodoPago
 },
-                    total: total
+                    total: totalAEnviar
                 }
             })
         });
