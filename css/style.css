@@ -5306,3 +5306,59 @@ margin: 0;
     background: #111 !important;
     color: #fff !important;
 }
+/* =====================================
+   CABECERA Y ETIQUETAS DE PEDIDOS
+===================================== */
+
+.pedido-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.pedido-cabecera h3 {
+    margin: 0 !important;
+    color: #ff6b00;
+    font-size: 19px;
+}
+
+.estado-etiqueta {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    background: #333;
+    color: white;
+}
+
+/* COLORES POR ESTADO */
+
+.estado-etiqueta[data-estado="Pendiente"] {
+    background: #ff9800;
+    color: #111;
+}
+
+.estado-etiqueta[data-estado="Preparando"] {
+    background: #2196f3;
+    color: white;
+}
+
+.estado-etiqueta[data-estado="En reparto"] {
+    background: #9c27b0;
+    color: white;
+}
+
+.estado-etiqueta[data-estado="Entregado"] {
+    background: #4caf50;
+    color: white;
+}
+
+.estado-etiqueta[data-estado="Cancelado"] {
+    background: #f44336;
+    color: white;
+}

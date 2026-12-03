@@ -1011,7 +1011,16 @@ ${pedido.estado === "Cancelado" ? `
         // =====================================
 
         tarjeta.innerHTML = `
-            <h3>${escapar(pedido.numero_pedido)}</h3>
+           <div class="pedido-cabecera">
+
+    <h3>${escapar(pedido.numero_pedido)}</h3>
+
+    <span class="estado-etiqueta"
+          data-estado="${escapar(pedido.estado || "Pendiente")}">
+        ${escapar(pedido.estado || "Pendiente")}
+    </span>
+
+</div>
 
             <p>📅 ${escapar(pedido.fecha)}</p>
             <p>👤 ${escapar(pedido.cliente)}</p>
@@ -1055,6 +1064,36 @@ ${pedido.estado === "Cancelado" ? `
     }
 
     contenedor.appendChild(tarjeta);
+
+    // =====================================
+// COLORES SEGÚN ESTADO DEL PEDIDO
+// =====================================
+
+const selectorEstado = tarjeta.querySelector(".estado-pedido");
+
+if (selectorEstado) {
+
+    function colorearEstado() {
+
+        const colores = {
+            "Pendiente": "#ff9800",
+            "Preparando": "#2196f3",
+            "En reparto": "#9c27b0",
+            "Entregado": "#4caf50",
+            "Cancelado": "#f44336"
+        };
+
+        const color = colores[selectorEstado.value] || "#444";
+
+        selectorEstado.style.borderColor = color;
+        selectorEstado.style.color = color;
+        selectorEstado.style.fontWeight = "bold";
+    }
+
+    colorearEstado();
+
+    selectorEstado.addEventListener("change", colorearEstado);
+}
 
 });
 
