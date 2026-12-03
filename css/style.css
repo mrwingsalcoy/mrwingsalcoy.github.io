@@ -5154,3 +5154,155 @@ margin: 0;
     font-size: 19px;
     font-weight: 900;
 }
+/* =====================================
+   DESGLOSE ECONÓMICO
+===================================== */
+
+#orders-container .admin-card div[style*="background:#181818"] {
+    background: #111 !important;
+    border: 1px solid #383838;
+    border-radius: 12px;
+    padding: 16px !important;
+    margin-top: 15px;
+}
+
+#orders-container .admin-card h4 {
+    font-size: 15px;
+    letter-spacing: .5px;
+    margin-bottom: 15px;
+}
+
+#orders-container .admin-card h3[style*="color:#ff6b00"] {
+    background: #24170f;
+    border: 1px solid #663000;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 0;
+}
+/* =====================================
+   HISTORIAL DE PEDIDOS
+===================================== */
+
+.historial-toggle {
+    display: block;
+    width: 100%;
+    padding: 16px 18px !important;
+    background: linear-gradient(135deg, #242424, #181818) !important;
+    color: #ff6b00 !important;
+    border: 1px solid #383838 !important;
+    border-left: 4px solid #ff6b00 !important;
+    text-align: left;
+    font-size: 16px !important;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.historial-toggle:hover {
+    background: #303030 !important;
+}
+
+.historial-detalle {
+    background: #1c1c1c;
+    padding: 18px !important;
+    border-top: 1px solid #383838;
+}
+
+.historial-detalle p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #ddd;
+    margin-bottom: 10px;
+}
+/* =====================================
+   CONTROLES DE ESTADO DEL PEDIDO
+===================================== */
+
+.estado-pedido {
+    width: 100%;
+    background: #111 !important;
+    color: #fff !important;
+    border: 1px solid #444 !important;
+    border-radius: 8px !important;
+    padding: 11px !important;
+    font-weight: 600;
+}
+
+.estado-pedido:focus {
+    border-color: #ff6b00 !important;
+    box-shadow: 0 0 0 3px rgba(255, 107, 0, .15) !important;
+}
+
+#orders-container .guardar-estado {
+    width: 100%;
+    margin-top: 12px !important;
+    padding: 12px;
+    background: linear-gradient(135deg, #ff7900, #e65f00);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    transition: transform .2s, filter .2s;
+}
+
+#orders-container .guardar-estado:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+/* =====================================
+   DISEÑO RESPONSIVE - MÓVILES
+===================================== */
+
+@media (max-width: 600px) {
+
+    #orders-container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #orders-container .admin-card {
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    #orders-container .admin-card h3 {
+        font-size: 17px;
+    }
+
+    #orders-container .admin-card p {
+        font-size: 13px;
+    }
+
+    .historial-toggle {
+        font-size: 15px !important;
+        padding: 14px !important;
+    }
+
+    .historial-detalle {
+        padding: 14px !important;
+    }
+
+    #orders-container .admin-card h3[style*="color:#ff6b00"] {
+        font-size: 20px;
+    }
+
+}
+/* FORZAR SELECTOR OSCURO */
+#orders-container select.form-select.estado-pedido {
+    background: #111 !important;
+    background-color: #111 !important;
+    color: #fff !important;
+    border: 1px solid #ff6b00 !important;
+    border-radius: 8px !important;
+    color-scheme: dark !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    padding: 12px 40px 12px 14px !important;
+}
+
+#orders-container select.form-select.estado-pedido option {
+    background: #111 !important;
+    color: #fff !important;
+}

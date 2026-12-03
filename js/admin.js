@@ -816,7 +816,7 @@ pedidosVista.forEach(pedido => {
 
     const tarjeta = document.createElement("div");
 
-    tarjeta.className = "stat-card";
+    tarjeta.className = "admin-card";
 
     let productos = {};
 
