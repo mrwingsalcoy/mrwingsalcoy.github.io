@@ -642,18 +642,94 @@ async function cargarOpiniones() {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({
-                action: "opiniones_publicas"
-            })
+body: JSON.stringify({
+    action: "opiniones_publicas",
+    orden: document.getElementById("orden-opiniones")?.value || "recientes"
+})
         });
 
         const resultado = await respuesta.json();
-
-        if (!respuesta.ok || !resultado.success) {
+if (!respuesta.ok || !resultado.success) {
             throw new Error("No se pudieron cargar las opiniones.");
         }
+        // =====================================
+// MOSTRAR RESUMEN DE VALORACIONES
+// =====================================
+
+const estadisticas = resultado.estadisticas;
+const distribucion = resultado.distribucion;
+
+if (estadisticas) {
+
+    document.getElementById("promedio-opiniones").textContent =
+        Number(estadisticas.promedio || 0).toFixed(1);
+
+    document.getElementById("total-opiniones").textContent =
+        `${estadisticas.total} opiniones`;
+
+    const contenedorDistribucion =
+        document.getElementById("distribucion-opiniones");
+
+    contenedorDistribucion.replaceChildren();
+
+    for (let estrellas = 5; estrellas >= 1; estrellas--) {
+
+        const registro = distribucion.find(
+            item => Number(item.valoracion) === estrellas
+        );
+
+        const cantidad = registro ? Number(registro.cantidad) : 0;
+
+        const porcentaje = estadisticas.total > 0
+            ? (cantidad / estadisticas.total) * 100
+            : 0;
+
+        const fila = document.createElement("div");
+        fila.className = "distribucion-fila";
+
+fila.innerHTML = `
+    <span>${estrellas} ★</span>
+
+    <div class="barra-fondo">
+        <div class="barra-relleno"
+             style="width: ${porcentaje}%">
+        </div>
+    </div>
+
+    <span class="distribucion-cantidad">
+        ${cantidad}
+    </span>
+
+    <span class="distribucion-porcentaje">
+        ${porcentaje.toFixed(0)}%
+    </span>
+`;
+
+        contenedorDistribucion.appendChild(fila);
+    }
+}
 
         contenedor.replaceChildren();
+
+        if (!resultado.opiniones || resultado.opiniones.length === 0) {
+
+    const mensajeVacio = document.createElement("div");
+
+    mensajeVacio.className = "col-12 text-center";
+
+    mensajeVacio.innerHTML = `
+        <div class="opinion-card">
+            <h4>🍗 ¡Queremos conocer tu experiencia!</h4>
+            <p>
+                Sé uno de los primeros en compartir tu opinión
+                sobre nuestras alitas.
+            </p>
+        </div>
+    `;
+
+    contenedor.appendChild(mensajeVacio);
+    return;
+}
 
         resultado.opiniones.forEach(opinion => {
 
@@ -675,7 +751,23 @@ async function cargarOpiniones() {
             const comentario = document.createElement("p");
             comentario.textContent = opinion.comentario;
 
-            tarjeta.append(nombre, estrellas, comentario);
+            const fecha = document.createElement("small");
+fecha.className = "opinion-fecha";
+
+if (opinion.fecha) {
+    
+    const fechaOpinion = new Date(
+    opinion.fecha.replace(" ", "T") + "+01:00"
+);
+
+    fecha.textContent = fechaOpinion.toLocaleDateString("es-ES", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+    });
+}
+
+            tarjeta.append(nombre, estrellas, comentario, fecha);
             columna.appendChild(tarjeta);
             contenedor.appendChild(columna);
 
@@ -689,9 +781,224 @@ async function cargarOpiniones() {
 
 }
 
+// =====================================
+// ACTIVAR ORDEN DE OPINIONES
+// =====================================
+
+const selectorOrden = document.getElementById("orden-opiniones");
+
+if (selectorOrden) {
+    selectorOrden.addEventListener("change", cargarOpiniones);
+}
+
+// CARGAR OPINIONES AL ABRIR LA PÁGINA
 if (document.getElementById("lista-opiniones")) {
     cargarOpiniones();
 }
+// =====================================
+// CARRUSEL DE OPINIONES EN INICIO
+// =====================================
+
+async function cargarCarruselOpiniones() {
+
+    const contenedor = document.getElementById("opinion-destacada");
+
+    if (!contenedor) return;
+
+    const botonAnterior = document.getElementById("opinion-anterior");
+    const botonSiguiente = document.getElementById("opinion-siguiente");
+    const indicadores = document.getElementById("opinion-indicadores");
+
+    let opiniones = [];
+    let indiceActual = 0;
+    let temporizador = null;
+
+    // DETERMINAR CUÁNTAS OPINIONES MOSTRAR
+    function cantidadVisible() {
+
+        if (window.innerWidth <= 600) return 1;
+        if (window.innerWidth <= 900) return 2;
+
+        return 3;
+    }
+
+    try {
+
+        const respuesta = await fetch(URL_WORKER, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                action: "opiniones_publicas",
+                orden: "recientes"
+            })
+        });
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok || !resultado.success) {
+            throw new Error("No se pudieron cargar las opiniones.");
+        }
+
+        opiniones = resultado.opiniones || [];
+
+        if (opiniones.length === 0) {
+
+            contenedor.textContent =
+                "¡Pronto compartiremos las experiencias de nuestros clientes!";
+
+            return;
+        }
+
+        // MOSTRAR OPINIONES
+        function mostrarOpiniones() {
+
+            contenedor.replaceChildren();
+
+            const cantidad = Math.min(
+                cantidadVisible(),
+                opiniones.length
+            );
+
+            for (let i = 0; i < cantidad; i++) {
+
+                const posicion = (indiceActual + i) % opiniones.length;
+                const opinion = opiniones[posicion];
+
+                const tarjeta = document.createElement("div");
+                tarjeta.className = "carrusel-opinion-card";
+
+                const estrellas = document.createElement("div");
+                estrellas.className = "carrusel-estrellas";
+
+                estrellas.textContent =
+                    "★".repeat(Number(opinion.valoracion)) +
+                    "☆".repeat(5 - Number(opinion.valoracion));
+
+                const comentario = document.createElement("p");
+                comentario.className = "carrusel-comentario";
+                comentario.textContent = `“${opinion.comentario}”`;
+
+                const nombre = document.createElement("h3");
+                nombre.className = "carrusel-cliente";
+                nombre.textContent = opinion.nombre;
+
+                tarjeta.append(estrellas, comentario, nombre);
+                contenedor.appendChild(tarjeta);
+
+            }
+
+            // INDICADORES
+            indicadores.replaceChildren();
+
+            opiniones.forEach((_, posicion) => {
+
+                const punto = document.createElement("button");
+
+                punto.type = "button";
+
+                punto.className =
+                    posicion === indiceActual
+                        ? "indicador-opinion activo"
+                        : "indicador-opinion";
+
+                punto.setAttribute(
+                    "aria-label",
+                    `Mostrar opiniones desde la posición ${posicion + 1}`
+                );
+
+                punto.addEventListener("click", () => {
+
+                    indiceActual = posicion;
+                    mostrarOpiniones();
+                    reiniciarTemporizador();
+
+                });
+
+                indicadores.appendChild(punto);
+
+            });
+
+        }
+
+        // SIGUIENTE OPINIÓN
+        function siguienteOpinion() {
+
+            indiceActual = (indiceActual + 1) % opiniones.length;
+
+            mostrarOpiniones();
+
+        }
+
+        // OPINIÓN ANTERIOR
+        function anteriorOpinion() {
+
+            indiceActual =
+                (indiceActual - 1 + opiniones.length) % opiniones.length;
+
+            mostrarOpiniones();
+
+        }
+
+        // TEMPORIZADOR
+        function reiniciarTemporizador() {
+
+            clearInterval(temporizador);
+
+            if (opiniones.length > cantidadVisible()) {
+
+                temporizador = setInterval(
+                    siguienteOpinion,
+                    5000
+                );
+
+            }
+
+        }
+
+        botonAnterior.addEventListener("click", () => {
+
+            anteriorOpinion();
+            reiniciarTemporizador();
+
+        });
+
+        botonSiguiente.addEventListener("click", () => {
+
+            siguienteOpinion();
+            reiniciarTemporizador();
+
+        });
+
+        // ACTUALIZAR AL CAMBIAR EL TAMAÑO DE PANTALLA
+        let anchoAnterior = window.innerWidth;
+
+        window.addEventListener("resize", () => {
+
+            if (window.innerWidth !== anchoAnterior) {
+
+                anchoAnterior = window.innerWidth;
+
+                mostrarOpiniones();
+                reiniciarTemporizador();
+
+            }
+
+        });
+
+        mostrarOpiniones();
+        reiniciarTemporizador();
+
+    } catch (error) {
+
+        console.error("Error al cargar el carrusel:", error);
+
+    }
+
+}
+
+cargarCarruselOpiniones();
 // =========================================
 // ESTADO DEL NEGOCIO - HORARIO DE ATENCIÓN
 // =========================================

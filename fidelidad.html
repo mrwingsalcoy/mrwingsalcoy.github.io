@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tarjeta de Fidelidad | MrWingsAlcoy</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #101010;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+        }
+
+        .fidelidad-container {
+            width: 100%;
+            max-width: 430px;
+            text-align: center;
+        }
+
+        .logo-fidelidad {
+            width: 115px;
+            height: auto;
+            margin-bottom: 25px;
+        }
+
+        .tarjeta-preview {
+            background: linear-gradient(145deg, #ff8a00, #ff5a00);
+            border: 5px solid #ffc04d;
+            border-radius: 12px;
+            padding: 25px 15px;
+            color: #171717;
+            box-shadow: 0 0 25px rgba(255, 90, 0, .25);
+            margin-bottom: 35px;
+        }
+
+        .tarjeta-preview h2 {
+            font-size: 23px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 22px;
+        }
+
+        .sellos-preview {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            max-width: 290px;
+            margin: auto;
+        }
+
+        .sello-circulo {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 900;
+            color: #ff5a00;
+        }
+
+        .sello-premio {
+            background: #171717;
+            color: #ff8a00;
+            font-size: 11px;
+            border: 2px solid #ffc04d;
+        }
+
+        .titulo-principal {
+            color: #ff8a00;
+            font-size: 27px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .descripcion {
+            color: #dedede;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .btn-acceder {
+            display: inline-block;
+            background: #ff5a00;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn-acceder:hover {
+            background: #ff8a00;
+            transform: scale(1.04);
+        }
+
+        .nota {
+            margin-top: 25px;
+            color: #888;
+            font-size: 11px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="fidelidad-container">
+
+        <img
+            src="img/Logo.png"
+            alt="MrWingsAlcoy"
+            class="logo-fidelidad"
+        >
+
+        <div class="tarjeta-preview">
+
+            <h2>TARJETA DE FIDELIDAD</h2>
+
+            <div class="sellos-preview">
+                <div class="sello-circulo">1</div>
+                <div class="sello-circulo">2</div>
+                <div class="sello-circulo">3</div>
+                <div class="sello-circulo">4</div>
+                <div class="sello-circulo">5</div>
+
+                <div class="sello-circulo">6</div>
+                <div class="sello-circulo">7</div>
+                <div class="sello-circulo">8</div>
+                <div class="sello-circulo">9</div>
+                <div class="sello-circulo sello-premio">6<br>ALITAS</div>
+            </div>
+
+        </div>
+
+        <h1 class="titulo-principal">
+            TU TARJETA DE SELLOS
+        </h1>
+
+        <p class="descripcion">
+            Cada pedido entregado suma un sello.<br>
+            Consigue 10 sellos y disfruta de<br>
+            <strong>6 ALITAS GRATIS.</strong>
+        </p>
+
+<div id="formulario-fidelidad">
+
+    <input
+        type="tel"
+        id="telefono-fidelidad"
+        placeholder="Tu teléfono"
+        autocomplete="tel"
+        maxlength="15"
+        style="width:100%;padding:14px;margin-bottom:12px;border-radius:5px;border:none;"
+    >
+
+    <input
+        type="text"
+        id="pedido-fidelidad"
+        placeholder="Último número de pedido (MW-00000000)"
+        autocomplete="off"
+        style="width:100%;padding:14px;margin-bottom:15px;border-radius:5px;border:none;"
+    >
+
+    <button class="btn-acceder" id="btn-consultar-fidelidad">
+        CONSULTAR MI TARJETA
+    </button>
+
+    <p id="mensaje-fidelidad" style="margin-top:15px;"></p>
+
+</div>
+
+<div id="resultado-fidelidad" style="display:none;"></div>
+
+        <p class="nota">
+            MRWINGSALCOY · SABOR QUE VUELA
+        </p>
+
+    </main>
+
+<script>
+const API_FIDELIDAD = "https://misty-tooth-6094.oquijandriagarcia.workers.dev";
+
+document.getElementById("btn-consultar-fidelidad")
+.addEventListener("click", async function () {
+
+    const telefono = document.getElementById("telefono-fidelidad").value.trim();
+    const numeroPedido = document.getElementById("pedido-fidelidad").value.trim();
+    const mensaje = document.getElementById("mensaje-fidelidad");
+
+    if (!telefono || !numeroPedido) {
+        mensaje.textContent = "Introduce tu teléfono y número de pedido.";
+        mensaje.style.color = "#ff8a00";
+        return;
+    }
+
+    this.disabled = true;
+    this.textContent = "CONSULTANDO...";
+
+    try {
+
+        const respuesta = await fetch(API_FIDELIDAD, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                action: "consultar_fidelidad",
+                telefono,
+                numeroPedido
+            })
+        });
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok || !resultado.success) {
+            throw new Error(
+                resultado.error || "No se pudo consultar la tarjeta."
+            );
+        }
+
+        mostrarTarjetaFidelidad(resultado.tarjeta);
+
+    } catch (error) {
+
+        mensaje.textContent = error.message;
+        mensaje.style.color = "#ff5a00";
+
+    } finally {
+
+        this.disabled = false;
+        this.textContent = "CONSULTAR MI TARJETA";
+
+    }
+});
+
+function mostrarTarjetaFidelidad(tarjeta) {
+
+    const formulario = document.getElementById("formulario-fidelidad");
+    const resultado = document.getElementById("resultado-fidelidad");
+
+    const sellos = Number(tarjeta.sellos || 0);
+    const premio = Number(tarjeta.premios_disponibles || 0);
+
+    let circulos = "";
+
+    for (let i = 1; i <= 10; i++) {
+
+        const activo = i <= sellos;
+
+        circulos += `
+            <div class="sello-circulo ${activo ? "sello-activo" : ""}">
+                ${i === 10 ? "6<br>ALITAS" : activo ? "✓" : i}
+            </div>
+        `;
+    }
+
+    formulario.style.display = "none";
+    resultado.style.display = "block";
+
+    resultado.innerHTML = `
+        <div class="tarjeta-preview">
+            <h2>TU TARJETA</h2>
+
+            <div class="sellos-preview">
+                ${circulos}
+            </div>
+
+            <p style="margin-top:20px;font-weight:bold;">
+                ${sellos} DE 10 SELLOS
+            </p>
+        </div>
+
+        <h2 style="color:#ff8a00;margin-bottom:15px;">
+            ${premio > 0
+                ? "🎉 ¡TIENES 6 ALITAS GRATIS!"
+                : "¡SIGUE ACUMULANDO SELLOS!"}
+        </h2>
+
+        <p style="color:#ddd;margin-bottom:20px;">
+            ${premio > 0
+                ? "Tu premio está disponible. Contacta con MrWingsAlcoy para canjearlo."
+                : `Te faltan ${10 - sellos} sellos para conseguir tus 6 alitas gratis.`}
+        </p>
+
+        <button class="btn-acceder" onclick="location.reload()">
+            VOLVER
+        </button>
+    `;
+}
+</script>
+
+</body>
+</html>

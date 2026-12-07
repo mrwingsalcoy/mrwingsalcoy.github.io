@@ -78,8 +78,6 @@
 
             <div class="menu-header text-center">
 
-                <span class="menu-tag">VUESTRA OPINIÓN</span>
-
                 <h2 class="section-title">
                     NUESTROS CLIENTES <span>OPINAN</span>
                 </h2>
@@ -152,7 +150,44 @@
 
                 </form>
 
-                <!-- OPINIONES PUBLICADAS -->
+            </div>
+
+            <!-- OPINIONES PUBLICADAS -->
+            <div class="opiniones-publicadas mt-5">
+            <!-- RESUMEN DE VALORACIONES -->
+<div id="resumen-opiniones" class="opiniones-resumen">
+
+    <div class="resumen-puntuacion">
+        <strong id="promedio-opiniones">0.0</strong>
+        <div class="estrellas-generales">★★★★★</div>
+        <p id="total-opiniones">0 opiniones</p>
+    </div>
+
+    <div id="distribucion-opiniones" class="distribucion-opiniones"></div>
+
+</div>
+
+                <div class="text-center mb-4">
+                    <span class="menu-tag">EXPERIENCIAS REALES</span>
+
+                    <h3 class="section-title">
+                        LO QUE DICEN <span>NUESTROS CLIENTES</span>
+                    </h3>
+
+                    <p class="section-description">
+                        Descubre lo que dicen quienes ya han probado nuestras alitas.
+                    </p>
+                </div>
+<!-- ORDENAR OPINIONES -->
+<div class="ordenar-opiniones">
+    <label for="orden-opiniones">Ordenar opiniones:</label>
+
+    <select id="orden-opiniones">
+        <option value="recientes">Más recientes</option>
+        <option value="mejores">Mejor valoradas</option>
+        <option value="peores">Peor valoradas</option>
+    </select>
+</div>
                 <div id="lista-opiniones" class="row g-4"></div>
 
             </div>

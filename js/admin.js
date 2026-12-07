@@ -74,12 +74,19 @@ if ("serviceWorker" in navigator) {
 
 async function llamarAPI(datos) {
 
+    const datosEnviar = { ...datos };
+
+    // ENVIAR TOKEN DE ADMINISTRADOR
+    if (token) {
+        datosEnviar.token = token;
+    }
+
     const respuesta = await fetch(API_URL, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify(datos)
+        body: JSON.stringify(datosEnviar)
     });
 
     const resultado = await respuesta.json();
@@ -295,11 +302,13 @@ loginForm.addEventListener("submit", async function(event) {
 
         loginError.textContent = "";
 
-        mostrarPanel();
+mostrarPanel();
 
-        await cargarPedidos();
+await cargarModoPruebas();
 
-        iniciarComprobacionPedidos(); 
+await cargarPedidos();
+
+iniciarComprobacionPedidos();
 
     } catch(error) {
 
@@ -715,9 +724,28 @@ const pedidosGestion = pedidos.filter(pedido => {
 // EXCLUIR PEDIDOS CANCELADOS
 // =====================================
 
-const pedidosGestionValidos = pedidosGestion.filter(
-    pedido => pedido.estado !== "Cancelado"
-);
+const pedidosGestionValidos = pedidosGestion.filter(pedido => {
+
+    let productos = pedido.productos;
+
+    if (typeof productos === "string") {
+        try {
+            productos = JSON.parse(productos);
+        } catch (error) {
+            console.error(
+                "Error al leer los productos del pedido:",
+                pedido.numero_pedido
+            );
+            return false;
+        }
+    }
+
+    return (
+        pedido.estado !== "Cancelado" &&
+        productos?.esPrueba !== true
+    );
+
+});
 
 // PEDIDOS DE HOY
 const pedidosHoy = pedidosGestionValidos.filter(pedido =>
@@ -832,6 +860,7 @@ pedidosVista.forEach(pedido => {
 
     }
 
+    const esPedidoPrueba = productos.esPrueba === true;
     const items = productos.items || [];
 
     // =====================================
@@ -966,6 +995,19 @@ if (item.tipo === "bebida") {
                         font-size:19px; font-weight:bold; cursor:pointer;">
 
                     📋 ${escapar(pedido.numero_pedido)}
+
+${esPedidoPrueba ? `
+    <span style="
+        background:#ff6b00;
+        color:#fff;
+        font-size:11px;
+        padding:4px 8px;
+        border-radius:5px;
+        margin-left:8px;
+        vertical-align:middle;">
+        🧪 PRUEBA
+    </span>
+` : ""}
                     <span style="float:right;">▼</span>
 
                 </button>
@@ -1013,7 +1055,22 @@ ${pedido.estado === "Cancelado" ? `
         tarjeta.innerHTML = `
            <div class="pedido-cabecera">
 
-    <h3>${escapar(pedido.numero_pedido)}</h3>
+    <h3>
+    ${escapar(pedido.numero_pedido)}
+
+    ${esPedidoPrueba ? `
+        <span style="
+            background:#ff6b00;
+            color:#fff;
+            font-size:11px;
+            padding:4px 8px;
+            border-radius:5px;
+            margin-left:8px;
+            vertical-align:middle;">
+            🧪 PRUEBA
+        </span>
+    ` : ""}
+</h3>
 
     <span class="estado-etiqueta"
           data-estado="${escapar(pedido.estado || "Pendiente")}">
@@ -1406,8 +1463,9 @@ let pedidosExportar = pedidosCargados.filter(pedido => {
     "Delivery (€)": Number(productos.delivery ?? 0),
     "Método de pago": productos.metodoPago || "No indicado",
 
-    "Total (€)": Number(pedido.total || 0),
+"Total (€)": Number(pedido.total || 0),
 "Estado": pedido.estado,
+"Tipo de pedido": productos.esPrueba === true ? "PRUEBA" : "REAL",
 "Motivo de cancelación": productos.motivoCancelacion || ""
 };
     });
@@ -1494,3 +1552,58 @@ function mostrarBotonWhatsApp(pedido, estado) {
     }
 
 }
+// =====================================
+// MODO DE PRUEBAS
+// =====================================
+
+async function cargarModoPruebas() {
+
+    const boton = document.getElementById("toggle-modo-pruebas");
+    const estado = document.getElementById("estado-modo-pruebas");
+
+    try {
+        const resultado = await llamarAPI({
+            action: "consultar_modo_pruebas"
+        });
+
+        if (!resultado.success) {
+            throw new Error("No se pudo consultar la configuración");
+        }
+
+        boton.dataset.activado = resultado.modoPruebas;
+
+        boton.textContent = resultado.modoPruebas
+            ? "🟠 DESACTIVAR MODO DE PRUEBAS"
+            : "🟢 ACTIVAR MODO DE PRUEBAS";
+
+        estado.textContent = resultado.modoPruebas
+            ? "Modo de pruebas ACTIVADO. Los nuevos pedidos serán de prueba."
+            : "Modo de pruebas DESACTIVADO. Los nuevos pedidos serán reales.";
+
+    } catch (error) {
+        estado.textContent = error.message;
+    }
+}
+
+document.getElementById("toggle-modo-pruebas")
+    .addEventListener("click", async function () {
+
+        const activado = this.dataset.activado !== "true";
+
+        this.disabled = true;
+
+        try {
+            await llamarAPI({
+                action: "cambiar_modo_pruebas",
+                activado: activado
+            });
+
+            await cargarModoPruebas();
+
+        } catch (error) {
+            document.getElementById("estado-modo-pruebas").textContent =
+                error.message;
+        } finally {
+            this.disabled = false;
+        }
+    });
