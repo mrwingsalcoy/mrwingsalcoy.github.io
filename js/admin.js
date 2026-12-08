@@ -303,11 +303,9 @@ loginForm.addEventListener("submit", async function(event) {
         loginError.textContent = "";
 
 mostrarPanel();
-
 await cargarModoPruebas();
-
+await cargarSolicitudesCanje();
 await cargarPedidos();
-
 iniciarComprobacionPedidos();
 
     } catch(error) {
@@ -844,7 +842,7 @@ pedidosVista.forEach(pedido => {
 
     const tarjeta = document.createElement("div");
 
-    tarjeta.className = "admin-card";
+tarjeta.className = "admin-card tarjeta-pedido";
 
     let productos = {};
 
@@ -869,7 +867,7 @@ pedidosVista.forEach(pedido => {
 
 const resumenEconomico = `
 
-    <div style="background:#181818; padding:15px; border-radius:10px;">
+    <div class="resumen-economico">
 
         <h4 style="color:#ff6b00;">🧾 DESGLOSE DEL PEDIDO</h4>
 
@@ -1257,19 +1255,6 @@ if (["Preparando", "En reparto", "Entregado"].includes(estado)) {
 
 }
 
-// PREPARAR AVISO AL CLIENTE POR WHATSAPP
-if (["Preparando", "En reparto", "Entregado"].includes(estado)) {
-
-    const pedidoActualizado = pedidosCargados.find(
-        pedido => Number(pedido.id) === id
-    );
-
-    if (pedidoActualizado) {
-        mostrarBotonWhatsApp(pedidoActualizado, estado);
-    }
-
-}
-
             } catch(error) {
 
                 alert("No se pudo actualizar: " + error.message);
@@ -1607,3 +1592,287 @@ document.getElementById("toggle-modo-pruebas")
             this.disabled = false;
         }
     });
+
+// =====================================
+// FORMATEAR FECHAS DE LOS CANJES
+// =====================================
+
+function formatearFechaCanje(fecha) {
+
+    if (!fecha) return "Fecha no disponible";
+
+    const fechaUTC = new Date(
+        fecha.replace(" ", "T") + "Z"
+    );
+
+    if (isNaN(fechaUTC.getTime())) {
+        return fecha;
+    }
+
+    return fechaUTC.toLocaleString("es-ES", {
+        timeZone: "Europe/Madrid",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+// =====================================
+// CONSULTAR HISTORIAL DE FIDELIDAD
+// =====================================
+
+async function buscarHistorialFidelidad() {
+
+    const telefonoInput = document.getElementById(
+        "telefono-historial-fidelidad"
+    );
+
+    const resultadoHTML = document.getElementById(
+        "resultado-historial-fidelidad"
+    );
+
+    let telefono = telefonoInput.value.replace(/\D/g, "");
+
+    if (telefono.startsWith("0034")) {
+        telefono = telefono.substring(2);
+    }
+
+    if (telefono.length === 9) {
+        telefono = "34" + telefono;
+    }
+
+    if (telefono.length < 9) {
+        alert("Introduce un teléfono válido.");
+        return;
+    }
+
+    resultadoHTML.innerHTML = "<p>Consultando movimientos...</p>";
+
+    try {
+
+        const resultado = await llamarAPI({
+            action: "admin_fidelidad_historial",
+            telefono
+        });
+
+        if (!resultado.success) {
+            throw new Error("No se pudo consultar el historial.");
+        }
+
+        const movimientos = resultado.movimientos || [];
+
+        if (movimientos.length === 0) {
+            resultadoHTML.innerHTML = `
+                <p>📭 Este cliente todavía no tiene movimientos registrados.</p>
+            `;
+            return;
+        }
+
+        resultadoHTML.innerHTML = "";
+
+        movimientos.forEach(movimiento => {
+
+            const tarjeta = document.createElement("div");
+            tarjeta.className = "tarjeta-canje";
+
+            const esSello = movimiento.tipo === "sello";
+
+            tarjeta.innerHTML = `
+                <strong>
+                    ${esSello ? "🟠 SELLOS GANADOS" : "🏆 PREMIO CANJEADO"}
+                </strong>
+
+                <p>📞 Teléfono: ${escapar(movimiento.telefono)}</p>
+                <p>📋 Pedido: ${escapar(movimiento.numero_pedido || "No asociado")}</p>
+                <p>🔢 Cantidad: ${escapar(movimiento.cantidad)}</p>
+                <p>📅 Fecha: ${escapar(formatearFechaCanje(movimiento.fecha))}</p>
+            `;
+
+            resultadoHTML.appendChild(tarjeta);
+
+        });
+
+    } catch (error) {
+
+        resultadoHTML.innerHTML = `
+            <p>Error: ${escapar(error.message)}</p>
+        `;
+    }
+}
+
+// BOTÓN PARA CONSULTAR HISTORIAL DE FIDELIDAD
+document.getElementById("btn-buscar-historial-fidelidad")
+    .addEventListener("click", buscarHistorialFidelidad);
+
+// PERMITIR CONSULTAR PULSANDO ENTER
+document.getElementById("telefono-historial-fidelidad")
+    .addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            buscarHistorialFidelidad();
+        }
+    });
+
+// =====================================
+// GESTIÓN DE SOLICITUDES DE CANJE
+// =====================================
+
+async function cargarSolicitudesCanje() {
+
+    const contenedor = document.getElementById("lista-solicitudes-canje");
+
+    contenedor.innerHTML = "<p>Consultando solicitudes...</p>";
+
+    try {
+
+        const resultado = await llamarAPI({
+            action: "admin_canje_list"
+        });
+
+        if (!resultado.success) {
+            throw new Error("No se pudieron cargar las solicitudes.");
+        }
+
+        const solicitudes = resultado.solicitudes || [];
+
+// SEPARAR SOLICITUDES POR ESTADO
+const solicitudesPendientes = solicitudes.filter(
+    solicitud => solicitud.estado === "Pendiente"
+);
+
+const solicitudesEntregadas = solicitudes.filter(
+    solicitud => solicitud.estado === "Entregado"
+);
+
+        // ACTUALIZAR CONTADOR DE PREMIOS PENDIENTES
+const contadorCanjes = document.getElementById(
+    "contador-canjes-pendientes"
+);
+
+const pendientes = solicitudesPendientes.length;
+
+if (contadorCanjes) {
+    contadorCanjes.textContent =
+        `🟠 ${pendientes} ${pendientes === 1 ? "PENDIENTE" : "PENDIENTES"}`;
+}
+contenedor.innerHTML = solicitudesPendientes.length === 0
+    ? "<p>🟢 No tienes premios pendientes de entregar.</p>"
+    : "";
+
+        solicitudesPendientes.forEach(solicitud => {
+
+            const tarjeta = document.createElement("div");
+
+            tarjeta.className = "tarjeta-canje";    
+
+            const informacion = document.createElement("div");
+
+            informacion.innerHTML = `
+<span class="estado-canje ${solicitud.estado === "Pendiente" ? "canje-pendiente" : "canje-entregado"}">
+    ${solicitud.estado === "Pendiente" ? "🟠 PENDIENTE" : "✅ ENTREGADO"}
+</span>
+                <p>Cliente: ${solicitud.cliente || "Sin nombre"}</p>
+                <p>Teléfono: ${solicitud.telefono}</p>
+                <p>Pedido: ${solicitud.numero_pedido}</p>
+                <p>Fecha: ${solicitud.fecha_solicitud}</p>
+                <p>Premio: 6 alitas gratis</p>
+            `;
+
+            tarjeta.appendChild(informacion);
+
+            if (solicitud.estado === "Pendiente") {
+
+                const boton = document.createElement("button");
+
+                boton.textContent = "🎁 CONFIRMAR ENTREGA DEL PREMIO";
+                boton.style.marginTop = "10px";
+
+                boton.onclick = async () => {
+
+                    if (!confirm("¿Confirmas que has entregado las 6 alitas gratis?")) {
+                        return;
+                    }
+
+                    boton.disabled = true;
+                    boton.textContent = "PROCESANDO...";
+
+                    try {
+
+                        await llamarAPI({
+                            action: "admin_canje_update",
+                            id: solicitud.id
+                        });
+
+                        alert("Premio entregado correctamente.");
+
+                        await cargarSolicitudesCanje();
+
+                    } catch (error) {
+
+                        alert(error.message);
+                        boton.disabled = false;
+                        boton.textContent = "🎁 CONFIRMAR ENTREGA DEL PREMIO";
+                    }
+                };
+
+                tarjeta.appendChild(boton);
+            }
+
+            contenedor.appendChild(tarjeta);
+        });
+
+// =====================================
+// HISTORIAL DE PREMIOS ENTREGADOS
+// =====================================
+
+const historial = document.getElementById(
+    "historial-solicitudes-canje"
+);
+
+historial.innerHTML = "";
+
+if (solicitudesEntregadas.length === 0) {
+
+    historial.innerHTML = `
+        <p>📭 Todavía no hay premios entregados.</p>
+    `;
+
+} else {
+
+    solicitudesEntregadas.forEach(solicitud => {
+
+        const tarjeta = document.createElement("div");
+
+        tarjeta.className = "tarjeta-canje tarjeta-canje-entregado";
+
+        tarjeta.innerHTML = `
+            <span class="estado-canje canje-entregado">
+                ✅ PREMIO ENTREGADO
+            </span>
+
+            <p>👤 Cliente: <strong>${escapar(solicitud.cliente || "Sin nombre")}</strong></p>
+            <p>📞 Teléfono: ${escapar(solicitud.telefono)}</p>
+            <p>📋 Pedido: ${escapar(solicitud.numero_pedido)}</p>
+            <p>📅 Solicitud: ${escapar(formatearFechaCanje(solicitud.fecha_solicitud))}</p>
+            <p>🏆 Entregado: ${escapar(formatearFechaCanje(solicitud.fecha_entrega))}</p>
+            <p>🎁 Premio: <strong>6 alitas gratis</strong></p>
+        `;
+
+        historial.appendChild(tarjeta);
+
+    });
+
+}
+
+    } catch (error) {
+
+        contenedor.innerHTML = `<p>Error: ${error.message}</p>`;
+    }
+}
+
+
+// BOTÓN PARA ACTUALIZAR SOLICITUDES
+
+document.getElementById("btn-actualizar-canjes")
+    .addEventListener("click", cargarSolicitudesCanje);

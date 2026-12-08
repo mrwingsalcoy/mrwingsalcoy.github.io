@@ -441,3 +441,672 @@ body {
         flex: 1;
     }
 }
+
+/* =====================================
+   DISEÑO PROFESIONAL DEL PANEL ADMIN
+===================================== */
+
+#dashboard-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    color: #fff;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.dashboard-header h2 {
+    color: #ff5a00;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.notifications-container {
+    background: linear-gradient(145deg, #202020, #151515);
+    border: 1px solid #383838;
+    border-left: 4px solid #ff5a00;
+    border-radius: 14px;
+    padding: 22px;
+    margin: 20px 0;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .25);
+}
+
+.notifications-container h3 {
+    color: #ff7a1a;
+    font-size: 21px;
+    margin: 0 0 14px;
+}
+
+.notifications-container p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+#dashboard-section button {
+    background: #ff5a00;
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 18px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+#dashboard-section button:hover {
+    background: #e64f00;
+    transform: translateY(-2px);
+}
+
+#dashboard-section button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#dashboard-section .btn-logout {
+    background: #333;
+    border: 1px solid #555;
+}
+
+#dashboard-section .btn-logout:hover {
+    background: #444;
+}
+
+#gestion-canjes {
+    border-left-color: #ff9d00;
+}
+
+#lista-solicitudes-canje > div {
+    border: 1px solid #444;
+    background: #181818;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 15px;
+}
+
+#lista-solicitudes-canje p {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    #dashboard-section {
+        padding: 12px;
+    }
+
+    .dashboard-header h2 {
+        font-size: 23px;
+    }
+
+    .notifications-container {
+        padding: 17px;
+    }
+
+    #dashboard-section button {
+        width: 100%;
+        min-height: 45px;
+    }
+}
+
+/* =====================================
+   ESTADÍSTICAS Y RESUMEN DE VENTAS
+===================================== */
+
+.stats-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 25px 0 35px;
+}
+
+.stat-card {
+    position: relative;
+    min-width: 0;
+    padding: 22px;
+    background: linear-gradient(145deg, #242424, #181818);
+    border: 1px solid #383838;
+    border-left: 4px solid #ff5a00;
+    border-radius: 14px;
+    transition: transform .2s, border-color .2s;
+}
+
+.stat-card span {
+    color: #aaa;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.stat-card strong {
+    display: block;
+    margin-top: 12px;
+    color: #ff6b00;
+    font-size: 28px;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.date-filter-container,
+.chart-container {
+    background: linear-gradient(145deg, #222, #181818);
+    border: 1px solid #383838;
+    border-radius: 15px;
+    padding: 24px;
+    margin: 25px 0;
+}
+
+.date-filter-container h3,
+.chart-container h3 {
+    color: #ff6b00;
+    font-weight: 800;
+}
+
+.date-filter-fields input {
+    min-height: 46px;
+    border-radius: 9px;
+}
+
+#resultado-fechas {
+    padding: 12px;
+    background: #111;
+    border-radius: 9px;
+}
+
+.orders-header {
+    flex-wrap: wrap;
+    padding: 20px 0 10px;
+}
+
+.orders-header h3 {
+    color: #ff6b00;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.search-orders {
+    flex: 1 1 100%;
+    width: 100%;
+    margin: 5px 0 15px;
+}
+
+.admin-tabs {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+    .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 16px 12px;
+    }
+
+    .stat-card strong {
+        font-size: 23px;
+    }
+
+    .date-filter-container,
+    .chart-container {
+        padding: 17px;
+    }
+
+    .orders-header h3 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 360px) {
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   TARJETAS MODERNAS DE PEDIDOS
+===================================== */
+
+.tarjeta-pedido {
+    background: linear-gradient(145deg, #202020, #151515);
+    border: 1px solid #383838;
+    border-left: 4px solid #ff6b00;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-pedido:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(255, 107, 0, 0.12);
+}
+
+.tarjeta-pedido h3 {
+    color: #ff8a00;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.tarjeta-pedido p {
+    color: #e0e0e0;
+    line-height: 1.6;
+    margin: 9px 0;
+}
+
+.tarjeta-pedido hr {
+    border-color: #444;
+    margin: 18px 0;
+}
+
+.tarjeta-pedido strong {
+    color: #fff;
+}
+
+.tarjeta-pedido .pedido-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.tarjeta-pedido .estado-etiqueta {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #303030;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* =====================================
+   DESGLOSE ECONÓMICO DEL PEDIDO
+===================================== */
+
+.resumen-economico {
+    background: linear-gradient(145deg, #191919, #242424);
+    border: 1px solid #393939;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 18px 0;
+}
+
+.resumen-economico h4 {
+    color: #ff8a00;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.resumen-economico p {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 5px 0;
+}
+
+.resumen-economico h3 {
+    color: #ff8a00;
+    font-size: 23px;
+    font-weight: 900;
+    margin-top: 15px;
+}
+
+.resumen-economico hr {
+    border-color: #555;
+}
+
+/* =====================================
+   CONTROLES DE ESTADO DEL PEDIDO
+===================================== */
+
+.tarjeta-pedido .estado-pedido {
+    background-color: #181818;
+    color: #fff;
+    border: 2px solid #444;
+    border-radius: 9px;
+    padding: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.tarjeta-pedido .estado-pedido:focus {
+    box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15);
+}
+
+.tarjeta-pedido .guardar-estado {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, #ff8a00, #ff5a00);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.tarjeta-pedido .guardar-estado:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.tarjeta-pedido .guardar-estado:disabled {
+    opacity: 0.5;
+    cursor: wait;
+    transform: none;
+}
+
+/* =====================================
+   HISTORIAL DE PEDIDOS
+===================================== */
+
+.tarjeta-pedido:has(.historial-toggle) {
+    padding: 0;
+    overflow: hidden;
+}
+
+.historial-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(135deg, #242424, #181818);
+    color: #ff8a00;
+    border: none;
+    text-align: left;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.historial-toggle:hover {
+    background: #303030;
+}
+
+.historial-detalle {
+    padding: 22px !important;
+    background: #171717;
+    border-top: 1px solid #383838;
+}
+
+.historial-detalle[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .tarjeta-pedido {
+        padding: 16px;
+    }
+
+    .historial-toggle {
+        padding: 16px;
+        font-size: 15px;
+    }
+
+    .historial-detalle {
+        padding: 16px !important;
+    }
+}
+
+/* =====================================
+   GESTIÓN DE PREMIOS Y CANJES
+===================================== */
+
+.gestion-canjes {
+    background: linear-gradient(145deg, #202020, #151515);
+    border: 1px solid #444;
+    border-left: 4px solid #ff6b00;
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 25px;
+}
+
+.canjes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.canjes-header h3 {
+    color: #ff8a00;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.canjes-badge {
+    background: #ff6b00;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.gestion-canjes > p {
+    color: #ccc;
+    line-height: 1.6;
+    margin: 18px 0;
+}
+
+.gestion-canjes > p strong {
+    color: #ff8a00;
+}
+
+.btn-actualizar-canjes {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    background: linear-gradient(135deg, #ff8a00, #ff5a00);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.btn-actualizar-canjes:hover {
+    opacity: 0.85;
+}
+
+/* =====================================
+   TARJETAS INDIVIDUALES DE CANJE
+===================================== */
+
+.tarjeta-canje {
+    background: linear-gradient(145deg, #242424, #181818);
+    border: 1px solid #444;
+    border-left: 4px solid #ff8a00;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 15px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tarjeta-canje:hover {
+    transform: translateY(-2px);
+    border-color: #ff8a00;
+}
+
+.tarjeta-canje p {
+    color: #ddd;
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+.tarjeta-canje strong {
+    color: #ff8a00;
+}
+
+.tarjeta-canje button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    background: linear-gradient(135deg, #ff8a00, #ff5a00);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.tarjeta-canje button:hover {
+    opacity: 0.85;
+}
+
+.tarjeta-canje button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* ESTADOS DE LOS PREMIOS */
+
+.estado-canje {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.canje-pendiente {
+    background: rgba(255, 152, 0, 0.15);
+    color: #ff9800;
+    border: 1px solid #ff9800;
+}
+
+.canje-entregado {
+    background: rgba(76, 175, 80, 0.15);
+    color: #4caf50;
+    border: 1px solid #4caf50;
+}
+
+/* CONTADOR DE CANJES PENDIENTES */
+
+.canjes-indicadores {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.canjes-contador {
+    display: inline-block;
+    padding: 7px 12px;
+    background: rgba(255, 107, 0, 0.15);
+    color: #ff8a00;
+    border: 1px solid #ff6b00;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* =====================================
+   HISTORIAL DE PREMIOS ENTREGADOS
+===================================== */
+
+.historial-canjes {
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #444;
+}
+
+.historial-canjes h4 {
+    color: #ff8a00;
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.tarjeta-canje-entregado {
+    border-left-color: #4caf50;
+}
+
+.historial-canjes .tarjeta-canje {
+    background: linear-gradient(145deg, #202820, #171717);
+}
+
+.historial-canjes .estado-canje {
+    margin-bottom: 10px;
+}
+
+/* =====================================
+   HISTORIAL DE FIDELIDAD
+===================================== */
+
+.historial-fidelidad-clientes {
+    margin-top: 25px;
+    padding: 20px;
+    background: linear-gradient(145deg, #202020, #151515);
+    border: 1px solid #444;
+    border-left: 4px solid #ff6b00;
+    border-radius: 12px;
+}
+
+.historial-fidelidad-clientes h4 {
+    color: #ff8a00;
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.historial-fidelidad-clientes input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    margin-bottom: 12px;
+    background: #111;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.historial-fidelidad-clientes input:focus {
+    outline: none;
+    border-color: #ff6b00;
+}
+
+#btn-buscar-historial-fidelidad {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, #ff8a00, #ff5a00);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#btn-buscar-historial-fidelidad:hover {
+    filter: brightness(1.1);
+}
+
+#resultado-historial-fidelidad {
+    margin-top: 18px;
+}
