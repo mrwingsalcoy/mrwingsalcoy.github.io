@@ -12,6 +12,13 @@ document.addEventListener("DOMContentLoaded", function () {
         "MARACUYÁ": { 6: 7, 12: 13, 18: 19 },
         "TRUFADAS": { 6: 7.50, 12: 14, 18: 20 },
 
+            // WINGSCHAUFA
+        "WINGSCHAUFA BBQ": { 1: 9.90 },
+        "WINGSCHAUFA ACEVICHADAS": { 1: 11.90 },
+        "WINGSCHAUFA MARACUYÁ": { 1: 10.90 },
+        "WINGSCHAUFA TRUFADAS": { 1: 11.90 },
+        "WINGSCHAUFA BRAVAS": { 1: 9.90 },
+
         // SALSAS ADICIONALES
     "SALSA BBQ": { 1: 0.30 },
     "SALSA BRAVA": { 1: 0.30 },

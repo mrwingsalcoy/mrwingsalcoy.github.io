@@ -457,7 +457,140 @@ body {
     border-color: #ff8a00;
 }
 
+/* INSTRUCCIONES DE FIDELIDAD */
+.instrucciones-fidelidad {
+    margin: 25px 0;
+    padding: 22px;
+    background: linear-gradient(145deg, #1c1713, #0b0b0b);
+    border: 1px solid rgba(255, 107, 0, .45);
+    border-radius: 14px;
+    box-shadow: 0 0 20px rgba(255, 107, 0, .12);
+    text-align: left;
+}
 
+.instrucciones-fidelidad h3 {
+    color: #ff8a00;
+    text-align: center;
+    font-size: 21px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.instrucciones-fidelidad > p {
+    color: #ddd;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.pasos-fidelidad {
+    margin-top: 20px;
+    display: grid;
+    gap: 12px;
+}
+
+.pasos-fidelidad div {
+    padding: 13px;
+    background: rgba(255, 107, 0, .07);
+    border-left: 3px solid #ff6b00;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.pasos-fidelidad strong {
+    color: #ff8a00;
+}
+
+.instrucciones-fidelidad .aviso-fidelidad {
+    margin-top: 18px;
+    margin-bottom: 0;
+    padding-top: 14px;
+    border-top: 1px solid #333;
+    color: #ffb15c;
+    font-size: 12px;
+}
+
+/* ANIMACIÓN DE ENTRADA DE LA TARJETA */
+@keyframes entradaTarjeta {
+    0% {
+        opacity: 0;
+        transform: scale(0.90) translateY(25px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.tarjeta-animada {
+    animation: entradaTarjeta 0.8s ease-out both;
+}
+
+/* EFECTO DE SELLOS CONSEGUIDOS */
+.sello-activo {
+    animation: selloIluminado 1.8s ease-in-out infinite alternate;
+    box-shadow:
+        0 0 8px rgba(255, 107, 0, .7),
+        0 0 18px rgba(255, 107, 0, .35);
+    border-color: #ff8a00 !important;
+}
+
+@keyframes selloIluminado {
+    from {
+        filter: brightness(1);
+        transform: scale(1);
+    }
+
+    to {
+        filter: brightness(1.3);
+        transform: scale(1.06);
+    }
+}
+
+/* SELLO ESPECIAL DEL PREMIO */
+.sello-premio.sello-activo {
+    animation: premioDorado 1.2s ease-in-out infinite alternate;
+    border: 2px solid #ffd700 !important;
+    background: linear-gradient(145deg, #ffcc00, #ff8c00);
+    box-shadow:
+        0 0 12px rgba(255, 215, 0, .9),
+        0 0 25px rgba(255, 165, 0, .7),
+        0 0 40px rgba(255, 215, 0, .4);
+}
+
+@keyframes premioDorado {
+    from {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    to {
+        transform: scale(1.15);
+        filter: brightness(1.4);
+    }
+}
+
+.btn-volver-pedidos {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    margin: 15px auto 0;
+    padding: 12px 20px;
+    background: transparent;
+    color: #ff8a00;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    border: 2px solid #ff5a00;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn-volver-pedidos:hover {
+    background: #ff5a00;
+    color: #000;
+}
 
     </style>
 </head>
@@ -547,10 +680,30 @@ body {
 
 <div id="formulario-fidelidad">
 
+<div class="instrucciones-fidelidad">
+    <h3>🏆 CONSULTA TUS SELLOS</h3>
+
+    <p>
+        ¿Cuántas alitas gratis tienes acumuladas?
+        Consulta tu tarjeta de fidelidad en unos segundos.
+    </p>
+
+    <div class="pasos-fidelidad">
+        <div>📱 <strong>1.</strong> Introduce tu teléfono.</div>
+        <div>🧾 <strong>2.</strong> Escribe tu último número de pedido.</div>
+        <div>🍗 <strong>3.</strong> Descubre tus sellos y premios.</div>
+    </div>
+
+    <p class="aviso-fidelidad">
+        🔒 Tus datos están protegidos. Necesitamos comprobar
+        que el pedido pertenece a tu teléfono.
+    </p>
+</div>
+
     <input
         type="tel"
         id="telefono-fidelidad"
-        placeholder="Tu teléfono"
+        placeholder="📱 Tu teléfono de WhatsApp"
         autocomplete="tel"
         maxlength="15"
         style="width:100%;padding:14px;margin-bottom:12px;border-radius:5px;border:none;"
@@ -559,7 +712,7 @@ body {
     <input
         type="text"
         id="pedido-fidelidad"
-        placeholder="Último número de pedido (MW-00000000)"
+        placeholder="🧾 Ejemplo: MW-00000212"
         autocomplete="off"
         style="width:100%;padding:14px;margin-bottom:15px;border-radius:5px;border:none;"
     >
@@ -567,12 +720,24 @@ body {
     <button class="btn-acceder" id="btn-consultar-fidelidad">
         CONSULTAR MI TARJETA
     </button>
+    <a href="pedidos.html" class="btn-volver-pedidos">
+    VOLVER A PEDIDOS
+</a>
 
     <p id="mensaje-fidelidad" style="margin-top:15px;"></p>
 
 </div>
 
 <div id="resultado-fidelidad" style="display:none;"></div>
+
+<button
+    type="button"
+    id="btn-volver-fidelidad"
+    class="btn-acceder"
+    style="display:none;margin:20px auto;"
+>
+    🔄 VOLVER A CONSULTAR
+</button>
 
         <p class="nota">
             MRWINGSALCOY · SABOR QUE VUELA
@@ -583,6 +748,34 @@ body {
 <script>
 const API_FIDELIDAD = "https://misty-tooth-6094.oquijandriagarcia.workers.dev";
 
+// VOLVER A CONSULTAR OTRA TARJETA
+document.getElementById("btn-volver-fidelidad")
+.addEventListener("click", function () {
+
+    document.getElementById("formulario-fidelidad").style.display = "block";
+
+    document.getElementById("resultado-fidelidad").style.display = "none";
+
+    document.getElementById("tarjeta-fidelidad").style.display = "block";
+
+    // ACTIVAR ANIMACIÓN DE ENTRADA
+const tarjetaAnimada = document.getElementById("tarjeta-fidelidad");
+
+tarjetaAnimada.classList.remove("tarjeta-animada");
+
+void tarjetaAnimada.offsetWidth;
+
+tarjetaAnimada.classList.add("tarjeta-animada");
+
+    this.style.display = "none";
+
+    document.getElementById("telefono-fidelidad").value = "";
+    document.getElementById("pedido-fidelidad").value = "";
+
+    document.getElementById("mensaje-fidelidad").textContent = "";
+
+});
+
 document.getElementById("btn-consultar-fidelidad")
 .addEventListener("click", async function () {
 
@@ -591,10 +784,18 @@ document.getElementById("btn-consultar-fidelidad")
     const mensaje = document.getElementById("mensaje-fidelidad");
 
     if (!telefono || !numeroPedido) {
-        mensaje.textContent = "Introduce tu teléfono y número de pedido.";
-        mensaje.style.color = "#ff8a00";
-        return;
-    }
+    mensaje.textContent = "Introduce tu teléfono y número de pedido.";
+    mensaje.style.color = "#ff8a00";
+    return;
+}
+
+const formatoPedido = /^MW-\d{8}$/i;
+
+if (!formatoPedido.test(numeroPedido)) {
+    mensaje.textContent = "Formato incorrecto. Ejemplo: MW-00000212";
+    mensaje.style.color = "#ff5a00";
+    return;
+}
 
     this.disabled = true;
     this.textContent = "CONSULTANDO...";
@@ -622,6 +823,25 @@ document.getElementById("btn-consultar-fidelidad")
         }
 
         mostrarTarjetaFidelidad(resultado.tarjeta);
+
+// OCULTAR FORMULARIO DESPUÉS DE CONSULTAR
+document.getElementById("formulario-fidelidad").style.display = "none";
+
+// MOSTRAR TARJETA
+document.getElementById("resultado-fidelidad").style.display = "block";
+document.getElementById("tarjeta-fidelidad").style.display = "block";
+
+// ACTIVAR ANIMACIÓN DE ENTRADA
+const tarjetaAnimada = document.getElementById("tarjeta-fidelidad");
+
+tarjetaAnimada.classList.remove("tarjeta-animada");
+
+void tarjetaAnimada.offsetWidth;
+
+tarjetaAnimada.classList.add("tarjeta-animada");
+
+// MOSTRAR BOTÓN PARA VOLVER A CONSULTAR
+document.getElementById("btn-volver-fidelidad").style.display = "block";
 
     } catch (error) {
 
@@ -729,8 +949,8 @@ function lanzarConfetiPremio() {
 function mostrarTarjetaFidelidad(tarjeta) {
 
     const tarjetaElement = document.getElementById("tarjeta-fidelidad");
-    const sellos = Number(tarjeta.sellos || 0);
-    const premio = Number(tarjeta.premios_disponibles || 0);
+const sellos = Number(tarjeta.sellos || 0);
+const premio = Number(tarjeta.premios_disponibles || 0);
 
     let circulos = "";
 

@@ -1,0 +1,6816 @@
+/* =========================================
+   MRWINGSALCOY - CONFIGURACIÓN GENERAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+    background:
+    radial-gradient(
+        ellipse at 85% 10%,
+        rgba(255, 90, 0, 0.16),
+        transparent 35%
+    ),
+    radial-gradient(
+        ellipse at 5% 55%,
+        rgba(255, 90, 0, 0.10),
+        transparent 30%
+    ),
+    radial-gradient(
+        ellipse at 80% 90%,
+        rgba(255, 90, 0, 0.12),
+        transparent 35%
+    ),
+    #080808;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   NAVEGACIÓN
+========================================= */
+
+.navbar {
+    background: #080808;
+    padding: 18px 0;
+    border-bottom: 2px solid #ff5a00;
+    min-height: 85px;
+}
+
+.navbar-brand {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.navbar-brand span,
+footer h2 span {
+    color: #ff5a00;
+}
+
+.nav-link {
+    color: white !important;
+    font-weight: bold;
+    margin-left: 18px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #ff5a00 !important;
+}
+
+/* =========================================
+   PORTADA PRINCIPAL
+========================================= */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            ellipse at 75% 45%,
+            rgba(255, 75, 0, .20),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 10% 90%,
+            rgba(255, 90, 0, .10),
+            transparent 40%
+        ),
+        #080808 !important;
+
+    overflow: hidden;
+}
+
+.hero-content {
+    padding: 100px 0;
+}
+
+.subtitle {
+    color: #ff5a00;
+    font-weight: 900;
+    letter-spacing: 5px;
+    font-size: 17px;
+}
+
+.hero h1 {
+    font-size: clamp(65px, 10vw, 115px);
+    font-weight: 1000;
+    line-height: .9;
+    font-style: italic;
+}
+
+.hero h1 span {
+    color: #ff5a00;
+}
+
+.hero-content > p:not(.subtitle) {
+    font-size: 21px;
+    margin: 25px 0;
+}
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.btn-order {
+    display: inline-block;
+
+    background: #ff5a00;
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 16px;
+    font-weight: 900;
+
+    padding: 16px 35px;
+
+    border-radius: 4px;
+
+    transition: .3s;
+}
+
+.btn-order:hover {
+    background: white;
+    color: #ff5a00;
+    transform: scale(1.05);
+}
+
+/* =========================================
+   PRESENTACIÓN
+========================================= */
+
+.presentation {
+    padding: 80px 15px;
+    background: rgba(23,23,23,.90);
+}
+
+.presentation h2 {
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.presentation h2 span {
+    color: #ff5a00;
+}
+
+.presentation p {
+    max-width: 700px;
+    margin: auto;
+
+    color: #cccccc;
+
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   CARTA DIGITAL
+========================================= */
+
+.menu-section {
+    position: relative;
+    isolation: isolate;
+    padding: 90px 0;
+    text-align: center;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(255, 90, 0, 0.13),
+            transparent 55%
+        ),
+        transparent;
+}
+
+.menu-header {
+    margin-bottom: 50px;
+}
+
+.menu-tag {
+    color: #ff5a00;
+    font-weight: 900;
+    letter-spacing: 5px;
+    font-size: 13px;
+}
+
+.section-title {
+    font-size: 42px;
+    font-weight: 1000;
+    margin-bottom: 10px;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.section-title span {
+    color: #ff5a00;
+
+    text-shadow:
+        0 0 8px rgba(255, 90, 0, .55),
+        0 0 18px rgba(255, 90, 0, .3);
+}
+
+.section-description {
+    color: #aaa;
+    margin-bottom: 45px;
+}
+/* =========================================
+   TARJETAS DE SABORES
+========================================= */
+
+/* TARJETAS DE SABORES */
+
+.flavor-card {
+    background: #171717;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.10);
+    transition: all .35s ease;
+    height: 100%;
+    padding-bottom: 0;
+    box-shadow: 0 5px 20px rgba(0,0,0,.35);
+}
+
+.flavor-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255,90,0,.65);
+    box-shadow: 0 12px 30px rgba(255,90,0,.16);
+}
+
+.flavor-card:hover {
+    transform: translateY(-8px);
+
+    border-color: #ff5a00;
+
+    box-shadow:
+        0 12px 35px rgba(255,90,0,.18);
+}
+
+/* IMÁGENES COMPLETAS DE LA CARTA */
+
+.flavor-info {
+    padding: 18px;
+    text-align: left;
+}
+
+.flavor-info h3 {
+    color: #ff5a00;
+    font-size: 27px;
+    font-weight: 900;
+    margin-bottom: 12px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 8px rgba(255, 90, 0, .18);
+}
+
+.flavor-info > p {
+    color: #c5c5c5;
+    min-height: 48px;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-top: 10px;
+    margin-bottom: 18px;
+    letter-spacing: .3px;
+}
+
+/* =========================================
+   PRECIOS PREMIUM MRWINGSALCOY
+========================================= */
+
+.prices {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 2px solid #ff5a00;
+}
+
+.prices span {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 15px 5px;
+    color: #ffffff;
+    border-bottom: 1px solid #383838;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.prices b {
+    color: #ff5a00;
+    font-size: 24px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.prices span:hover {
+    background: #1d1d1d;
+    transition: .3s ease;
+}
+
+/* =========================================
+   PIE DE CARTA
+========================================= */
+
+.menu-footer {
+    margin-top: 55px;
+}
+
+.menu-footer p {
+    color: #ff8a45;
+
+    font-weight: 900;
+
+    margin-bottom: 25px;
+
+    font-size: 14px;
+
+    letter-spacing: 1px;
+}
+
+.menu-note {
+    color: #ff8a45;
+    margin-top: 40px;
+    font-weight: bold;
+}
+
+/* =========================================
+   COMBOS
+========================================= */
+
+.combos-section {
+    padding: 100px 15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(36,36,36,.95),
+            rgba(17,17,17,.95)
+        );
+}
+
+.combos-section p {
+    color: #ccc;
+
+    margin: 20px 0 30px;
+
+    font-size: 19px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    padding: 65px 15px 25px;
+
+    background: rgba(8,8,8,.96);
+
+    border-top: 2px solid #ff5a00;
+}
+
+footer h2 {
+    font-size: 35px;
+    font-weight: 1000;
+    margin-bottom: 25px;
+}
+
+footer p {
+    color: #aaa;
+    margin-bottom: 12px;
+}
+
+.social-links {
+    margin: 25px 0;
+}
+
+.social-links a {
+    color: #ff5a00;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    margin: 0 15px;
+}
+
+.social-links a:hover {
+    color: white;
+}
+
+.copyright {
+    border-top: 1px solid #333;
+
+    padding-top: 20px;
+
+    margin-top: 30px;
+
+    font-size: 13px;
+}
+
+/* =========================================
+   BOTÓN WHATSAPP
+========================================= */
+
+.whatsapp-button {
+    position: fixed;
+
+    bottom: 25px;
+    right: 25px;
+
+    background: #25d366;
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    padding: 15px 22px;
+
+    border-radius: 50px;
+
+    z-index: 1000;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,.4);
+
+    transition: .3s;
+}
+
+.whatsapp-button:hover {
+    background: #128c7e;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* =========================================
+   BOTONES DE PEDIDO POR SABOR
+========================================= */
+
+.btn-flavor-order {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px 12px;
+
+    background: linear-gradient(135deg, #ff6a00, #ff4500);
+    color: #ffffff;
+
+    text-align: center;
+    text-decoration: none;
+
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: .8px;
+
+    border: 1px solid rgba(255, 140, 50, .4);
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition: all .25s ease;
+
+    box-shadow:
+        0 4px 12px rgba(255, 90, 0, .3),
+        0 0 12px rgba(255, 90, 0, .12);
+}
+
+.btn-flavor-order:hover {
+    background: linear-gradient(135deg, #ffffff, #ffe2d0);
+    color: #ff5a00;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 7px 20px rgba(255, 90, 0, .4),
+        0 0 20px rgba(255, 90, 0, .2);
+}
+
+.btn-flavor-order:active {
+    transform: scale(.96);
+    box-shadow: 0 2px 8px rgba(255, 90, 0, .3);
+}
+/* =========================================
+   TABLETS Y MÓVILES
+========================================= */
+
+@media (max-width: 768px) {
+
+        /* CABECERA MÓVIL */
+
+.navbar .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 28px !important;
+    letter-spacing: 0;
+    white-space: nowrap;
+    margin: 0;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.navbar .navbar-brand img {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+}
+
+.navbar .navbar-toggler {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+.navbar-collapse {
+    flex: 0 0 100%;
+    width: 100%;
+    background: #080808;
+    padding: 15px 0 20px;
+}
+
+.navbar-collapse .navbar-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch !important;
+    width: 100%;
+    padding: 0;
+}
+
+.navbar-collapse .nav-item {
+    width: 100%;
+    text-align: center;
+}
+
+.navbar-collapse .nav-link {
+    display: block;
+    width: 100%;
+    padding: 14px 10px;
+    margin: 0;
+    font-size: 14px;
+}
+
+.navbar-collapse .btn-navbar {
+    display: block;
+    width: 90%;
+    margin: 12px auto;
+    text-align: center;
+}
+    body::before {
+        background-size: 90vw;
+        opacity: .05;
+    }
+
+    .hero {
+        min-height: 500px;
+        background-position: 60% center;
+    }
+
+    .hero-content {
+        padding: 80px 15px;
+    }
+
+    .hero h1 {
+        font-size: 70px;
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+
+    .presentation h2 {
+        font-size: 25px;
+    }
+
+    .menu-section {
+        padding: 65px 0;
+    }
+
+    .menu-tag {
+        letter-spacing: 3px;
+    }
+
+    .flavor-info {
+        padding: 18px;
+    }
+
+   .prices span {
+    font-size: 15px;
+}
+
+.prices b {
+    font-size: 18px;
+}
+
+    .combos-section {
+        padding: 70px 15px;
+    }
+
+    footer {
+        padding: 45px 15px 20px;
+    }
+
+    .whatsapp-button {
+        bottom: 15px;
+        right: 15px;
+    }
+}
+
+/* =========================================
+   PANTALLAS PEQUEÑAS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .flavor-info {
+        padding: 15px;
+    }
+
+    .prices span {
+    font-size: 13px;
+}
+
+.prices b {
+    font-size: 17px;
+}
+}
+/* =========================================
+   COMBOS PREMIUM MRWINGSALCOY
+========================================= */
+
+.combos-section {
+    padding: 100px 15px;
+    background: #101010;
+}
+
+.combo-card {
+    position: relative;
+    height: 100%;
+    padding: 35px 25px;
+    background: linear-gradient(145deg, #242424, #141414);
+    border: 1px solid #383838;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .35s ease;
+}
+
+.combo-card:hover {
+    transform: translateY(-10px);
+    border-color: #ff5a00;
+    box-shadow: 0 15px 35px rgba(255,90,0,.20);
+}
+
+.combo-number {
+    color: #ff5a00;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.combo-card h3 {
+    color: white;
+    font-size: 25px;
+    font-weight: 1000;
+    margin-bottom: 15px;
+}
+
+.combo-quantity {
+    color: #ff5a00;
+    font-size: 85px;
+    font-weight: 1000;
+    line-height: 1;
+}
+
+.combo-label {
+    display: block;
+    color: white;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+
+.combo-divider {
+    height: 2px;
+    width: 60px;
+    background: #ff5a00;
+    margin: 25px auto;
+}
+
+.combo-card p {
+    color: #ddd;
+    font-size: 17px;
+    margin: 15px 0;
+}
+
+.combo-badge {
+    display: inline-block;
+    background: #ff5a00;
+    color: white;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 900;
+    border-radius: 3px;
+    margin-bottom: 15px;
+}
+
+.combo-featured {
+    border: 2px solid #ff5a00;
+    transform: scale(1.03);
+}
+
+.btn-combo {
+    display: block;
+    width: 100%;
+    margin-top: 30px;
+    padding: 15px;
+    background: #ff5a00;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    border-radius: 5px;
+    transition: .3s;
+}
+
+.btn-combo:hover {
+    background: white;
+    color: #ff5a00;
+}
+
+@media (max-width: 768px) {
+    .combo-featured {
+        transform: none;
+    }
+
+    .combo-card {
+        padding: 30px 20px;
+    }
+}
+/* FOTOGRAFÍAS DE LOS COMBOS */
+.combo-image {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 10px;
+    margin: 0 auto 20px;
+}
+/* =========================================
+   PORTADA IMPACTANTE MRWINGSALCOY
+========================================= */
+
+.hero {
+    min-height: auto;
+    padding: 35px 0 55px;
+    background:
+        radial-gradient(ellipse at 75% 30%, rgba(255,90,0,.13), transparent 50%),
+        linear-gradient(180deg, #101010, #080808);
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 70px 0;
+}
+
+.hero-text {
+    flex: 1;
+    max-width: 580px;
+}
+
+.hero h1 {
+    font-size: clamp(75px, 10vw, 125px);
+    font-weight: 1000;
+    font-style: italic;
+    line-height: .82;
+    margin: 20px 0;
+    color: white;
+}
+
+.hero h1 span {
+    color: #ff5a00;
+}
+
+.hero-text h2 {
+    color: white;
+    font-size: 25px;
+    font-weight: 900;
+    margin: 25px 0 15px;
+}
+
+.hero-description {
+    color: #ccc;
+    font-size: 19px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    flex: 1;
+    max-width: 520px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 15px 50px rgba(255,90,0,.20);
+    border: 2px solid #ff5a00;
+}
+
+/* MÓVILES */
+
+@media (max-width: 768px) {
+
+    /* PORTADA */
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 15px;
+    }
+
+    .hero h1 {
+        font-size: 85px;
+    }
+
+    .hero-text h2 {
+        font-size: 21px;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero-image img {
+        height: 280px;
+    }
+
+
+    /* TARJETAS DE COMBOS */
+    .combo-card {
+        height: auto;
+        padding: 18px 15px;
+        margin-bottom: 20px;
+    }
+
+    /* IMÁGENES DE COMBOS */
+    .combo-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        margin-bottom: 12px;
+    }
+
+    /* TÍTULO DE SELECCIÓN */
+    .combo-selection-title {
+        margin-top: 10px;
+        font-size: 18px;
+    }
+
+}
+/* =========================================
+   NAVBAR PREMIUM MRWINGSALCOY
+========================================= */
+
+.navbar {
+    background: linear-gradient(180deg, #181818 0%, #050505 100%);
+    padding: 12px 0;
+    border-bottom: 2px solid #ff5a00;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 27px;
+    font-weight: 1000;
+    letter-spacing: 1.5px;
+    color: #fff !important;
+    text-shadow: 0 2px 8px rgba(255, 90, 0, 0.2);
+    transition: transform .3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.03);
+}
+
+.navbar-brand img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+.navbar-brand span {
+    color: #ff5a00;
+}
+
+.nav-link {
+    position: relative;
+    color: white !important;
+    font-size: 13px;
+    font-weight: 900;
+    margin-left: 15px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #ff5a00;
+    transition: width .3s ease;
+}
+
+.nav-link:hover {
+    color: #ff5a00 !important;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-link:hover {
+    color: #ff5a00 !important;
+}
+
+.btn-navbar {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff7300, #ff4500);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(255, 90, 0, 0.3);
+    transition: all .3s ease;
+}
+
+.btn-navbar:hover {
+    background: white;
+    color: #ff5a00;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(255, 90, 0, 0.4);
+}
+
+/* BOTÓN TARJETA DE FIDELIDAD */
+.btn-fidelidad-navbar {
+    display: inline-block;
+    padding: 11px 18px;
+    color: #ff8a00;
+    background: linear-gradient(145deg, #171717, #080808);
+    border: 2px solid #ff6b00;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all .3s ease;
+    box-shadow: 0 0 10px rgba(255, 107, 0, .15);
+}
+
+.btn-fidelidad-navbar:hover {
+    color: #ffffff;
+    background: linear-gradient(145deg, #ff6b00, #c94300);
+    border-color: #ffae00;
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 12px rgba(255, 107, 0, .6),
+        0 0 25px rgba(255, 107, 0, .3);
+}
+
+/* MÓVILES */
+
+@media (max-width: 991px) {
+
+    .navbar-nav {
+        padding: 20px 0;
+        align-items: stretch !important;
+    }
+
+    .nav-link {
+        margin: 8px 0;
+    }
+
+    .btn-navbar {
+        display: block;
+        text-align: center;
+        margin-top: 12px;
+    }
+}
+/* =========================================
+   FOOTER PREMIUM MRWINGSALCOY
+========================================= */
+
+footer {
+    padding: 70px 15px 25px;
+    background: #080808;
+    border-top: 3px solid #ff5a00;
+}
+
+.footer-logo {
+    font-size: 38px;
+    font-weight: 1000;
+    color: #fff;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.footer-logo span {
+    color: #ff5a00;
+}
+
+.footer-tagline {
+    color: #ff5a00 !important;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+footer p {
+    color: #bbb;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.footer-info {
+    margin: 35px auto;
+    padding: 30px 15px;
+    max-width: 550px;
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 12px;
+}
+
+.footer-info h3 {
+    color: #ff5a00;
+    font-size: 18px;
+    font-weight: 900;
+    margin: 15px 0;
+}
+
+.footer-order {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 16px 25px;
+    background: #ff5a00;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 900;
+    border-radius: 5px;
+    transition: .3s;
+}
+
+.footer-order:hover {
+    background: white;
+    color: #ff5a00;
+    transform: translateY(-3px);
+}
+
+.social-links {
+    margin: 30px 0;
+}
+
+.social-links a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    font-weight: 900;
+    margin: 8px 15px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.social-links a:hover {
+    color: #ff5a00;
+}
+
+.copyright {
+    border-top: 1px solid #333;
+    padding-top: 22px;
+    margin-top: 35px;
+    font-size: 13px;
+    color: #777;
+}
+
+@media (max-width: 600px) {
+    .footer-logo {
+        font-size: 29px;
+    }
+
+    .footer-info {
+        padding: 25px 12px;
+    }
+
+    .footer-order {
+        width: 100%;
+    }
+}
+/* =========================================
+   CARRITO DE COMPRAS MRWINGSALCOY
+========================================= */
+
+.cart-section {
+    padding: 90px 15px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(255, 90, 0, .10),
+            transparent 65%
+        ),
+        #111111;
+}
+
+.cart-box {
+    max-width: 800px;
+    margin: auto;
+    padding: 35px;
+
+    background: linear-gradient(145deg, #1c1c1c, #101010);
+
+    border: 1px solid rgba(255, 90, 0, .45);
+    border-radius: 18px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, .45),
+        0 0 20px rgba(255, 90, 0, .08);
+}
+.cart-empty {
+    text-align: center;
+    color: #b5b5b5;
+    font-size: 18px;
+    padding: 40px 10px;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 90, 0, .45);
+    margin-top: 25px;
+    padding-top: 25px;
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.cart-total strong {
+    color: #ff6a1a;
+    font-size: 28px;
+    text-shadow: 0 0 10px rgba(255, 90, 0, .25);
+}
+
+#checkout-button {
+    width: 100%;
+    border: none;
+    margin-top: 25px;
+    cursor: pointer;
+    border-radius: 12px;
+    font-weight: 900;
+    box-shadow: 0 5px 18px rgba(255, 90, 0, .20);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+#checkout-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(255, 90, 0, .35);
+}
+
+.product-buy {
+    margin-top: 20px;
+}
+/* SELECTOR PREMIUM DE CANTIDAD Y PRECIO */
+
+.quantity-select {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 14px;
+
+    background: linear-gradient(145deg, #292929, #181818);
+    color: #ffffff;
+
+    border: 1px solid rgba(255, 90, 0, .45);
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    cursor: pointer;
+    outline: none;
+
+    transition: all .25s ease;
+
+    box-shadow: inset 0 1px 5px rgba(0, 0, 0, .4);
+}
+
+.quantity-select:hover {
+    border-color: #ff5a00;
+    box-shadow: 0 0 12px rgba(255, 90, 0, .15);
+}
+
+.quantity-select:focus {
+    border-color: #ff5a00;
+    box-shadow:
+        0 0 0 3px rgba(255, 90, 0, .15),
+        0 0 15px rgba(255, 90, 0, .2);
+}
+
+.quantity-select option {
+    background: #252525;
+    color: #ffffff;
+    padding: 10px;
+}
+
+.add-to-cart {
+    border: none;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .cart-box {
+        padding: 22px 15px;
+    }
+
+    .cart-total {
+        font-size: 18px;
+    }
+
+    .cart-total strong {
+        font-size: 23px;
+    }
+}
+/* =========================================
+   PRODUCTOS DENTRO DEL CARRITO
+========================================= */
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 12px;
+    margin-bottom: 10px;
+    background: #202020;
+    border: 1px solid #333;
+    border-radius: 12px;
+    transition: .3s ease;
+}
+
+.cart-item:hover {
+    border-color: #ff5a00;
+    background: #252525;
+}
+
+.cart-item strong {
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.cart-item p {
+    color: #bbb;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 6px 0 0;
+}
+
+.remove-item {
+    background: rgba(255, 90, 0, 0.12);
+    color: #ff7900;
+    border: 1px solid #ff5a00;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-left: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.remove-item:hover {
+    background: #ff5a00;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* =========================================
+   FORMULARIO DE ENTREGA
+========================================= */
+
+#checkout-form {
+    margin-top: 35px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 90, 0, .30);
+}
+
+#checkout-form h3 {
+    color: #ff5a00;
+    margin-bottom: 25px;
+    font-weight: 1000;
+    font-size: 23px;
+    letter-spacing: .3px;
+}
+
+#checkout-form label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #eee;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+/* CAMPOS DEL FORMULARIO */
+#checkout-form input,
+#checkout-form textarea {
+    width: 100%;
+    padding: 15px;
+
+    background: linear-gradient(145deg, #1d1d1d, #141414);
+    color: #fff;
+
+    border: 1px solid rgba(255, 90, 0, .20);
+    border-radius: 12px;
+
+    outline: none;
+    font-size: 14px;
+
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, .2);
+
+    transition: border-color .3s ease, box-shadow .3s ease, background .3s ease;
+}
+
+/* EFECTO AL SELECCIONAR UN CAMPO */
+#checkout-form input:focus,
+#checkout-form textarea:focus {
+    border-color: #ff5a00;
+    background: #202020;
+
+    box-shadow:
+        0 0 0 3px rgba(255, 90, 0, .13),
+        0 0 15px rgba(255, 90, 0, .08);
+}
+
+/* TEXTO DE AYUDA */
+#checkout-form input::placeholder,
+#checkout-form textarea::placeholder {
+    color: #888;
+}
+
+#checkout-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* BOTÓN DE CONFIRMACIÓN */
+#checkout-form button {
+    width: 100%;
+    margin-top: 25px;
+    border-radius: 12px;
+}
+
+/* BOTÓN DESACTIVADO */
+#checkout-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* MÓVILES */
+@media (max-width: 600px) {
+    .cart-item {
+        padding: 15px 5px;
+    }
+
+    .cart-item strong {
+        font-size: 15px;
+    }
+
+    #checkout-form h3 {
+        font-size: 21px;
+    }
+}
+/* =========================================
+   CARRITO FLOTANTE
+========================================= */
+
+.cart-float {
+    position: fixed;
+    right: 25px;
+    bottom: 100px;
+    width: 60px;
+    height: 60px;
+    background: #ff5a00;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 27px;
+    text-decoration: none;
+    box-shadow: 0 5px 20px rgba(255, 90, 0, 0.4);
+    z-index: 999;
+    transition: 0.3s;
+}
+
+.cart-float:hover {
+    background: #e64f00;
+    color: white;
+    transform: scale(1.1);
+}
+
+#cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: white;
+    color: #ff5a00;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #ff5a00;
+}
+/* =========================================
+   CARRITO LATERAL MRWINGSALCOY
+========================================= */
+
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 1998;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.cart-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* PANEL DEL CARRITO */
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 420px;
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: #151515;
+    border-left: 2px solid #ff5a00;
+    z-index: 1999;
+    padding: 25px;
+    transform: translateX(100%);
+    transition: transform 0.35s ease;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+}
+
+.cart-drawer.active {
+    transform: translateX(0);
+}
+
+.cart-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #444;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.cart-drawer-header h2 {
+    color: white;
+    font-weight: 900;
+    margin: 0;
+}
+
+.cart-drawer-header h2 span {
+    color: #ff5a00;
+}
+
+.close-cart {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.close-cart:hover {
+    color: #ff5a00;
+}
+
+.cart-drawer .cart-total {
+    margin-top: 25px;
+}
+
+.cart-drawer #checkout-button {
+    width: 100%;
+    margin-top: 25px;
+}
+
+body.cart-open {
+    overflow: hidden;
+}
+
+@media (max-width: 480px) {
+    .cart-drawer {
+        width: 100%;
+        padding: 20px;
+    }
+}
+/* BOTONES DE CANTIDAD DEL CARRITO */
+
+.cart-quantity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.cart-quantity button {
+    width: 32px;
+    height: 32px;
+    background: #ff5a00;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cart-quantity button:hover {
+    background: white;
+    color: #ff5a00;
+}
+
+.cart-quantity span {
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    min-width: 20px;
+    text-align: center;
+}
+/* =========================================
+   INDICADOR DE HORARIO MRWINGSALCOY
+========================================= */
+
+.business-status {
+    display: inline-block;
+    padding: 10px 18px;
+    margin-top: 35px;
+    margin-bottom: 0;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    position: absolute;
+top: 20px;
+left: 25px;
+z-index: 5;
+margin: 0;
+}
+
+.status-open {
+    color: #00ff88;
+    background: rgba(0, 255, 136, 0.12);
+    border: 1px solid #00ff88;
+}
+
+.status-closed {
+    color: #ff5a00;
+    background: rgba(255, 90, 0, 0.12);
+    border: 1px solid #ff5a00;
+}
+/* =========================================
+   NOTIFICACIÓN DE PRODUCTOS AÑADIDOS
+========================================= */
+
+.cart-notification {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 3000;
+    background: #1b1b1b;
+    color: #00ff88;
+    border: 1px solid #00ff88;
+    border-left: 5px solid #00ff88;
+    padding: 16px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(120%);
+    transition: all 0.35s ease;
+}
+
+.cart-notification.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+@media (max-width: 600px) {
+    .cart-notification {
+        top: 15px;
+        right: 15px;
+        left: 15px;
+        text-align: center;
+    }
+}
+/* =========================================
+   BOTÓN VACIAR CARRITO
+========================================= */
+
+.clear-cart {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: transparent;
+    color: #ff5a00;
+    border: 1px solid #ff5a00;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.clear-cart:hover {
+    background: #ff5a00;
+    color: white;
+    transform: translateY(-2px);
+}
+/* =========================================
+   FORMULARIO PROFESIONAL DE ENTREGA
+========================================= */
+
+#checkout-form {
+    margin-top: 30px;
+    padding: 25px 20px;
+    background: #1c1c1c;
+    border: 1px solid #333;
+    border-radius: 12px;
+}
+
+#checkout-form h3 {
+    color: #ff5a00;
+    font-size: 22px;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#checkout-form label {
+    display: block;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 18px 0 8px;
+}
+
+#checkout-form input,
+#checkout-form textarea {
+    width: 100%;
+    padding: 14px;
+    background: #101010;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+#checkout-form input:focus,
+#checkout-form textarea:focus {
+    border-color: #ff5a00;
+    box-shadow: 0 0 8px rgba(255, 90, 0, 0.2);
+    outline: none;
+}
+
+#checkout-form input::placeholder,
+#checkout-form textarea::placeholder {
+    color: #888;
+}
+
+#checkout-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* AVISO DE ZONA DE REPARTO */
+
+.delivery-notice {
+    display: block;
+    margin-top: 13px;
+    padding: 12px 14px;
+    color: #ffb078;
+    background: rgba(255, 90, 0, .08);
+    border: 1px solid rgba(255, 90, 0, .25);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .delivery-notice {
+        padding: 11px;
+        font-size: 11px;
+    }
+}
+
+/* BOTÓN ENVIAR PEDIDO POR WHATSAPP */
+
+#checkout-form button {
+    width: 100%;
+    padding: 17px;
+    margin-top: 25px;
+    background: linear-gradient(135deg, #ff7900, #ff4500);
+    color: #fff;
+    border: 1px solid rgba(255, 170, 80, .35);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 1000;
+    letter-spacing: .8px;
+    cursor: pointer;
+    box-shadow: 0 7px 22px rgba(255, 90, 0, .25);
+    transition: transform .3s ease, box-shadow .3s ease, filter .3s ease;
+}
+
+#checkout-form button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.12);
+    box-shadow: 0 11px 28px rgba(255, 90, 0, .4);
+}
+
+#checkout-form button:active {
+    transform: scale(.98);
+}
+
+@media (max-width: 600px) {
+    #checkout-form button {
+        padding: 16px 12px;
+        font-size: 13px;
+    }
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+#checkout-form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(255, 90, 0, 0.4);
+}
+
+/* EFECTO AL PULSAR */
+#checkout-form button:active {
+    transform: scale(0.97);
+}
+/* SELECTORES DE SABORES DE LOS COMBOS */
+
+.combo-flavor-select {
+    background-color: #171717;
+    color: white;
+    border: 1px solid #ff6600;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: 600;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* AL SELECCIONAR */
+
+.combo-flavor-select:focus {
+    background-color: #222;
+    color: white;
+    border: 2px solid #ff6600;
+    box-shadow: 0 0 10px rgba(255, 102, 0, 0.5);
+}
+
+/* OPCIONES DEL DESPLEGABLE */
+
+.combo-flavor-select option {
+    background-color: #171717;
+    color: white;
+}
+/* GRUPOS DE SABORES */
+
+.combo-flavor-group {
+    margin-top: 18px;
+    margin-bottom: 18px;
+}
+
+.combo-flavor-group h5 {
+    color: #ff6900;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+/* DISTRIBUCIÓN DE BOTONES */
+
+.flavor-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.flavor-option {
+    background: #242424;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 7px;
+    padding: 9px 3px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    min-width: 0;
+}
+@media (max-width: 576px) {
+
+    .combo-card {
+        padding: 12px 8px;
+    }
+
+    .flavor-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+    }
+
+    .flavor-option {
+        font-size: 8px;
+        padding: 9px 1px;
+        line-height: 1.3;
+        white-space: normal;
+        min-width: 0;
+    }
+
+}
+/* BOTONES DE SABORES */
+
+.flavor-option {
+    background: #242424;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 11px 5px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* EFECTO AL PASAR EL RATÓN */
+
+.flavor-option:hover {
+    border-color: #ff6900;
+    transform: translateY(-2px);
+}
+
+/* SABOR SELECCIONADO */
+
+.flavor-option.selected {
+    background: #ff6900;
+    color: #fff;
+    border-color: #ff6900;
+    box-shadow: 0 0 12px rgba(255, 105, 0, 0.4);
+}
+/* TITULO DE SELECCIÓN */
+.combo-selection-title {
+    color: #fff;
+    font-size: 19px;
+    font-weight: 900;
+    margin: 20px 0 15px;
+}
+
+/* CONTADOR DE SABORES */
+.combo-selection-progress {
+    background: #202020;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.selection-counter {
+    color: #ff6900;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* BARRA DE PROGRESO */
+.selection-progress-bar {
+    height: 5px;
+    background: #444;
+    border-radius: 10px;
+    margin-top: 9px;
+    overflow: hidden;
+}
+
+.selection-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #ff6900;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* TARJETAS DE SABORES */
+.combo-flavor-group {
+    background: #202020;
+    border: 1px solid #383838;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+/* ENCABEZADO DE CADA SABOR */
+.combo-flavor-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.combo-flavor-heading span {
+    background: #ff6900;
+    color: white;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 6px 9px;
+    border-radius: 6px;
+}
+
+.combo-flavor-heading h5 {
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* BOTONES */
+.flavor-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+}
+
+.flavor-option {
+    background: #292929;
+    color: white;
+    border: 1px solid #454545;
+    border-radius: 7px;
+    padding: 10px 3px;
+    font-size: 10px;
+    font-weight: 800;
+    transition: 0.25s;
+}
+
+.flavor-option.selected {
+    background: linear-gradient(135deg, #ff7900, #ff4d00);
+    border: 2px solid #ff9a42;
+    color: #fff;
+    font-weight: 900;
+    transform: scale(1.04);
+    box-shadow: 0 4px 14px rgba(255,105,0,0.35);
+}
+
+.flavor-option {
+    cursor: pointer;
+    min-height: 42px;
+    transition: all 0.25s ease;
+}
+
+.flavor-option:hover {
+    border-color: #ff6900;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 576px) {
+    .flavor-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/* COMBO COMPLETO */
+.combo-card.combo-complete {
+    border: 2px solid #ff6900;
+    box-shadow: 0 0 18px rgba(255, 105, 0, 0.25);
+    transition: all 0.3s ease;
+}
+
+/* CONTADOR COMPLETADO */
+.combo-complete .selection-counter {
+    color: #00d68f;
+    font-weight: 900;
+}
+
+/* BARRA COMPLETADA */
+.combo-complete .selection-progress-fill {
+    background: #00d68f;
+}
+/* BOTÓN LIMPIAR SABORES */
+.clear-flavors {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: #252525;
+    color: #ff7900;
+    border: 1px solid #ff6900;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.clear-flavors:hover {
+    background: #ff6900;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(255,105,0,0.3);
+    transform: translateY(-2px);
+}
+
+.clear-flavors:active {
+    transform: scale(0.97);
+}
+/* BOTÓN AÑADIR COMBO */
+.add-combo {
+    width: 100%;
+    padding: 16px;
+    margin-top: 15px;
+    background: linear-gradient(135deg, #ff7900, #ff4500);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 16px rgba(255, 90, 0, 0.25);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-combo:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(255, 90, 0, 0.45);
+}
+
+.add-combo:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+/* BOTÓN DESACTIVADO */
+.add-combo:disabled {
+    background: #383838;
+    color: #888;
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+/* CARRITO FLOTANTE EN MÓVILES */
+@media (max-width: 768px) {
+
+    .cart-float {
+        width: 52px;
+        height: 52px;
+        right: 12px;
+        bottom: 100px;
+        font-size: 23px;
+    }
+
+    #cart-count {
+        width: 21px;
+        height: 21px;
+        font-size: 12px;
+    }
+
+}
+/* WHATSAPP EN MÓVILES */
+@media (max-width: 768px) {
+
+    .whatsapp-button {
+        right: 12px;
+        bottom: 20px;
+        padding: 12px 18px;
+        font-size: 14px;
+        border-radius: 50px;
+    }
+
+}
+/* WHATSAPP CIRCULAR */
+.whatsapp-button {
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #25d366;
+    color: white;
+    font-size: 32px;
+    box-shadow: 0 5px 20px rgba(37, 211, 102, 0.35);
+}
+
+/* WHATSAPP EN MÓVILES */
+@media (max-width: 768px) {
+    .whatsapp-button {
+        width: 52px;
+        height: 52px;
+        font-size: 29px;
+        right: 12px;
+        bottom: 20px;
+        left: auto;
+    }
+}
+/* CONTROLES DE CANTIDAD DEL CARRITO */
+.cart-quantity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.cart-quantity button {
+    width: 36px;
+    height: 36px;
+    background: #252525;
+    color: #ff7900;
+    border: 1px solid #ff5a00;
+    border-radius: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cart-quantity button:hover {
+    background: #ff5a00;
+    color: white;
+}
+
+.cart-quantity button:active {
+    transform: scale(0.90);
+}
+
+.cart-quantity span {
+    min-width: 22px;
+    text-align: center;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+}
+/* =====================================
+   BUSCADOR DE DIRECCIONES - PREMIUM
+===================================== */
+
+.address-autocomplete {
+    position: relative;
+    width: 100%;
+}
+
+#sugerencias-direccion {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(145deg, #252525, #141414);
+    border: 1px solid #ff5a00;
+    border-radius: 0 0 12px 12px;
+    z-index: 3000;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .6), 0 0 15px rgba(255, 90, 0, .12);
+}
+
+#sugerencias-direccion button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: transparent;
+    color: #eee;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+    text-align: left;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background .25s ease, padding-left .25s ease;
+}
+
+#sugerencias-direccion button:last-child {
+    border-bottom: none;
+}
+
+#sugerencias-direccion button:hover {
+    background: rgba(255, 90, 0, .15);
+    color: #ff8a36;
+    padding-left: 20px;
+}
+
+@media (max-width: 600px) {
+    #sugerencias-direccion button {
+        padding: 14px 12px;
+        font-size: 12px;
+    }
+}
+/* FILA DE NÚMERO Y LOCALIDAD */
+
+.address-details-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    width: 100%;
+    margin-top: 18px;
+}
+
+.address-field {
+    min-width: 0;
+}
+
+.address-field label {
+    display: block;
+    margin-bottom: 9px;
+    color: #ff8a36;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.address-field input {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 12px;
+}
+
+/* LOCALIDAD BLOQUEADA */
+
+.address-field input[readonly] {
+    background: linear-gradient(145deg, #252525, #191919);
+    color: #aaa;
+    border-color: rgba(255, 90, 0, .15);
+    cursor: not-allowed;
+}
+
+/* MÓVILES */
+
+@media (max-width: 400px) {
+    .address-details-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+}
+/* IMÁGENES DE LA CARTA */
+
+/* =========================================
+   IMÁGENES DE LA CARTA MRWINGSALCOY
+========================================= */
+
+.flavor-card img {
+    display: block;
+    width: calc(100% - 20px);
+    height: 350px;
+    margin: 10px auto;
+    object-fit: cover;
+    object-position: center;
+    padding: 0;
+    background: #171717;
+    border-radius: 16px;
+    transition: transform .4s ease, filter .4s ease;
+}
+
+/* EFECTO AL PASAR EL RATÓN */
+
+.flavor-card:hover img {
+    filter: brightness(1.08) contrast(1.04);
+}
+
+/* IMÁGENES DE ALITAS */
+
+#category-alitas .flavor-card img {
+    width: calc(100% - 16px);
+    height: 180px;
+    margin: 8px auto;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+}
+
+/* TARJETAS DE SALSAS ADICIONALES */
+
+#category-salsas .flavor-card img {
+    height: 160px;
+    border-radius: 12px;
+}
+
+#category-salsas .flavor-info {
+    padding: 12px;
+}
+
+#category-salsas .flavor-info h3 {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 6px;
+}
+
+#category-salsas .flavor-info p {
+    font-size: 13px;
+    color: #bdbdbd;
+    margin-bottom: 10px;
+}
+
+/* AJUSTES DE IMÁGENES EN MÓVILES */
+
+@media (max-width: 768px) {
+    .flavor-card img {
+        height: 300px;
+    }
+}
+
+/* =========================================
+   TARJETAS DE POSTRES
+========================================= */
+
+#category-postres .flavor-card img {
+    height: 160px;
+    border-radius: 12px;
+    object-fit: cover;
+    transition: filter .3s ease;
+}
+
+#category-postres .flavor-card:hover img {
+    filter: brightness(1.08);
+}
+
+#category-postres .flavor-info {
+    padding: 12px;
+}
+
+#category-postres .flavor-info h3 {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 7px;
+}
+
+#category-postres .flavor-info p {
+    font-size: 13px;
+    color: #bdbdbd;
+    margin-bottom: 10px;
+}
+/* =====================================
+   OPINIONES DE CLIENTES
+===================================== */
+
+.opiniones-section {
+    padding: 80px 0;
+    background: linear-gradient(180deg, #111111, #1b1b1b);
+}
+
+.opiniones-resumen {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 35px 20px;
+    text-align: center;
+    background: #222222;
+    border: 1px solid rgba(255, 90, 0, .35);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+
+.estrellas-generales {
+    color: #ffb400;
+    font-size: 38px;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.opiniones-resumen h3 {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.opiniones-resumen p {
+    color: #cccccc;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.btn-opinion {
+    display: inline-block;
+    padding: 15px 25px;
+    background: linear-gradient(135deg, #ff6a00, #ff4500);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 900;
+    border-radius: 10px;
+    transition: .25s ease;
+}
+
+.btn-opinion:hover {
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 90, 0, .3);
+}
+
+@media (max-width: 768px) {
+    .opiniones-section {
+        padding: 55px 0;
+    }
+
+    .opiniones-resumen {
+        padding: 28px 16px;
+    }
+
+    .opiniones-resumen h3 {
+        font-size: 21px;
+    }
+
+    .estrellas-generales {
+        font-size: 32px;
+    }
+}
+/* =====================================
+   FORMULARIO DE OPINIONES
+===================================== */
+
+.formulario-opinion {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 32px;
+    background: linear-gradient(145deg, #252525, #111);
+    border: 1px solid rgba(255, 90, 0, .35);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.4);
+}
+
+.formulario-opinion h3 {
+    color: #ff5a00;
+    font-size: 24px;
+    font-weight: 1000;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.formulario-opinion label {
+    display: block;
+    color: #eee;
+    font-size: 14px;
+    font-weight: 800;
+    margin: 20px 0 9px;
+}
+
+.formulario-opinion input,
+.formulario-opinion textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    background: linear-gradient(145deg, #1d1d1d, #141414);
+    color: #fff;
+    border: 1px solid rgba(255, 90, 0, .20);
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.formulario-opinion input:focus,
+.formulario-opinion textarea:focus {
+    border-color: #ff5a00;
+    box-shadow: 0 0 0 3px rgba(255,90,0,.13),
+                0 0 15px rgba(255,90,0,.08);
+}
+
+.formulario-opinion input::placeholder,
+.formulario-opinion textarea::placeholder {
+    color: #888;
+}
+
+.selector-estrellas {
+    display: flex;
+    gap: 10px;
+}
+
+.selector-estrellas button {
+    background: transparent;
+    border: none;
+    color: #666;
+    font-size: 36px;
+    cursor: pointer;
+    padding: 0;
+    transition: transform .2s ease, color .2s ease;
+}
+
+.selector-estrellas button:hover {
+    transform: scale(1.15);
+}
+
+.selector-estrellas button.activa {
+    color: #ffb400;
+    text-shadow: 0 0 12px rgba(255,180,0,.25);
+}
+
+#mensaje-opinion {
+    color: #fff;
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .formulario-opinion {
+        padding: 24px 17px;
+    }
+
+    .formulario-opinion h3 {
+        font-size: 21px;
+    }
+}
+/* =====================================
+   TARJETAS DE OPINIONES PUBLICADAS
+===================================== */
+
+.opiniones-publicadas {
+    margin-top: 70px;
+}
+
+.opinion-card {
+    position: relative;
+    height: 100%;
+    padding: 28px;
+    background: linear-gradient(145deg, #292929, #141414);
+    border: 1px solid rgba(255, 90, 0, .25);
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.35);
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.opinion-card:hover {
+    transform: translateY(-6px);
+    border-color: #ff5a00;
+    box-shadow: 0 16px 35px rgba(0,0,0,.5),
+                0 0 20px rgba(255,90,0,.14);
+}
+
+.opinion-card h4 {
+    color: #fff;
+    font-size: 19px;
+    font-weight: 900;
+    margin-bottom: 14px;
+}
+
+.opinion-estrellas {
+    color: #ffb400;
+    font-size: 26px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+    text-shadow: 0 0 12px rgba(255,180,0,.2);
+}
+
+.opinion-card p {
+    color: #d5d5d5;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+    .opiniones-publicadas {
+        margin-top: 50px;
+    }
+
+    .opinion-card {
+        padding: 22px;
+    }
+}
+/* =========================================
+   NUEVA PORTADA PROMOCIONAL MRWINGSALCOY
+========================================= */
+
+.hero {
+    min-height: auto;
+    padding: 35px 0 55px;
+    background: #101010;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 20px;
+    min-height: 520px;
+}
+
+/* PROMOCIÓN PRINCIPAL */
+
+.hero-main {
+    position: relative;
+    min-height: 520px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #252525, #111);
+    border: 1px solid rgba(255,90,0,.25);
+    box-shadow: 0 15px 35px rgba(0,0,0,.45);
+}
+
+.hero-main > img,
+.hero-main > .hero-video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    inset: 0;
+    border-radius: 20px;
+}
+
+/* CONTENIDO DE LA PROMOCIÓN PRINCIPAL */
+
+.hero-main-content {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    bottom: 0;
+    max-width: 470px;
+    padding: 30px 35px;
+}
+
+/* ETIQUETA PROMOCIONAL */
+
+.hero-label {
+    display: inline-block;
+    color: #ff9a45;
+    font-size: 12px;
+    font-weight: 1000;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    text-shadow: 0 0 12px rgba(255,90,0,.2);
+}
+
+/* TÍTULO PRINCIPAL */
+
+.hero-main h1 {
+    color: #fff;
+    font-size: clamp(50px, 6vw, 80px);
+    font-weight: 1000;
+    font-style: italic;
+    line-height: .95;
+    margin: 14px 0;
+    letter-spacing: -1.5px;
+    text-shadow: 0 4px 15px rgba(0,0,0,.5);
+}
+
+.hero-main h1 span {
+    color: #ff5a00;
+    text-shadow: 0 0 12px rgba(255,90,0,.25);
+}
+
+/* SUBTÍTULO */
+
+.hero-main h2 {
+    color: #fff;
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.3;
+    text-shadow: 0 2px 8px rgba(0,0,0,.5);
+}
+
+/* =========================================
+   PROMOCIONES LATERALES
+========================================= */
+
+.hero-promotions {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+}
+
+/* TARJETAS PROMOCIONALES */
+
+.hero-promo-card {
+    position: relative;
+    min-height: 250px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #252525, #111);
+    border: 1px solid rgba(255,90,0,.25);
+    box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.hero-promo-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff5a00;
+    box-shadow: 0 15px 35px rgba(0,0,0,.5),
+                0 0 18px rgba(255,90,0,.15);
+}
+
+/* IMÁGENES */
+
+.hero-promo-card img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    transition: transform .5s ease, filter .4s ease;
+}
+
+.hero-promo-card:hover img {
+    transform: scale(1.05);
+    filter: brightness(1.08);
+}
+
+/* SOMBRA INFERIOR */
+
+.hero-promo-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(0,0,0,.90) 0%,
+        rgba(0,0,0,.35) 45%,
+        transparent 85%
+    );
+    pointer-events: none;
+}
+    
+/* =====================================
+   TEXTO DE PROMOCIONES HERO
+===================================== */
+
+.hero-promo-content {
+    position: absolute;
+    z-index: 2;
+    bottom: 20px;
+    left: 22px;
+    right: 15px;
+}
+
+.hero-promo-content span {
+    color: #ff8a36;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.hero-promo-content h3 {
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 1000;
+    margin: 5px 0;
+
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .7);
+}
+
+.hero-promo-content a {
+    display: inline-block;
+    color: #ffffff;
+    font-weight: 900;
+    text-decoration: none;
+    transition: color .25s ease;
+}
+
+.hero-promo-content a:hover {
+    color: #ff7b19;
+}
+/* =====================================
+   ADAPTACIÓN MÓVIL
+===================================== */
+
+@media (max-width: 768px) {
+
+    .hero {
+        padding: 20px 0 35px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 15px;
+    }
+
+    .hero-main {
+        min-height: 430px;
+    }
+
+    .hero-main-content {
+        padding: 55px 22px;
+    }
+
+    .hero-main h1 {
+        font-size: 65px;
+    }
+
+    .hero-main h2 {
+        font-size: 20px;
+    }
+
+    .hero-promotions {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        gap: 12px;
+    }
+
+    .hero-promo-card {
+        min-height: 190px;
+    }
+
+    .hero-promo-content {
+        left: 12px;
+        right: 10px;
+        bottom: 12px;
+    }
+
+    .hero-promo-content h3 {
+        font-size: 22px;
+    }
+
+    .hero-promo-content span {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hero-promo-content a {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .hero-promotions {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-promo-card {
+        min-height: 220px;
+    }
+
+    .hero-main h1 {
+        font-size: 52px;
+    }
+
+    .hero-main-content {
+        padding: 35px 18px;
+    }
+}
+/* =====================================
+   PÁGINA DE PEDIDOS
+===================================== */
+
+.orders-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+.orders-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.orders-header h1 {
+    color: #ff6b00;
+    font-size: 2.5rem;
+    font-weight: 900;
+}
+
+.orders-header p {
+    color: #cccccc;
+    font-size: 1.35rem;
+    line-height: 1.6;
+    max-width: 780px;
+    margin: 0 auto;
+    font-weight: 400;
+}
+
+/* CATEGORÍAS */
+
+/* CATEGORÍAS DE PEDIDOS */
+
+.order-categories {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 30px auto 40px;
+    padding: 15px;
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.category-tab {
+    background: #242424;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 16px 22px;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.category-tab:hover {
+    background: #333;
+    border-color: #ff5a00;
+    color: #ff5a00;
+    transform: translateY(-3px);
+}
+
+.category-tab.active {
+    background: linear-gradient(135deg, #ff7300, #ff4500);
+    border-color: #ff5a00;
+    color: white;
+    box-shadow: 0 5px 15px rgba(255,90,0,.3);
+}
+.category-tab:hover,
+.category-tab.active {
+    background: #ff6b00;
+    border-color: #ff6b00;
+    color: #fff;
+}
+
+/* CONTENIDO DE CATEGORÍAS */
+
+.category-content {
+    margin-bottom: 40px;
+}
+
+.category-content[hidden] {
+    display: none !important;
+}
+
+.category-content h2 {
+    color: #ff6b00;
+    font-weight: 900;
+    margin-bottom: 30px;
+}
+
+/* MÓVILES */
+
+@media (max-width: 600px) {
+
+    .orders-page {
+        padding: 30px 12px;
+    }
+
+    .orders-header h1 {
+        font-size: 2rem;
+    }
+
+   .order-categories {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 12px;
+    gap: 10px;
+    scrollbar-width: none;
+}
+
+.order-categories::-webkit-scrollbar {
+    display: none;
+}
+
+.category-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 13px 16px;
+}
+/* =================================
+   CARRITO COMPACTO PARA MÓVILES
+================================= */
+
+@media (max-width: 600px) {
+
+    .cart-drawer {
+        padding: 16px;
+    }
+
+    .cart-item {
+        padding: 12px 9px;
+        margin-bottom: 8px;
+        gap: 8px;
+        border-radius: 10px;
+    }
+
+    .cart-total {
+        margin-top: 16px;
+        padding-top: 16px;
+        font-size: 19px;
+    }
+
+    .cart-item .remove-item {
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        margin-left: 6px;
+        font-size: 18px;
+        border-radius: 8px;
+        flex-shrink: 0;
+    }
+
+    .cart-item strong {
+        font-size: 15px;
+    }
+
+    .cart-item p {
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+}
+    /* BOTONES DE CANTIDAD */
+    .cart-quantity {
+        gap: 8px;
+        margin-top: 8px;
+    }
+
+    .cart-quantity button {
+        width: 27px;
+        height: 27px;
+        font-size: 17px;
+        border-radius: 5px;
+    }
+
+    .cart-quantity span {
+        font-size: 15px;
+        min-width: 18px;
+    }
+        /* FORMULARIO DE PEDIDO EN MÓVILES */
+    #checkout-form {
+        margin-top: 18px;
+        padding: 15px 12px;
+    }
+
+    #checkout-form h3 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    #checkout-form label {
+        font-size: 13px;
+        margin: 12px 0 6px;
+    }
+
+    #checkout-form input,
+    #checkout-form textarea {
+        padding: 11px;
+        font-size: 13px;
+    }
+
+    #checkout-form textarea {
+        min-height: 75px;
+    }
+        /* BOTÓN CONTINUAR CON EL PEDIDO */
+    .btn-order {
+        padding: 12px;
+        font-size: 14px;
+        border-radius: 8px;
+        margin-top: 12px;
+    }
+        /* ALTURA AUTOMÁTICA DEL CARRITO */
+    .cart-drawer {
+        height: auto;
+        max-height: 100dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+}
+/* =====================================
+   CABECERA PÁGINA DE PEDIDOS
+===================================== */
+
+.orders-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 5%;
+    background: #111;
+    border-bottom: 2px solid #ff6b00;
+}
+
+.orders-logo img {
+    width: 150px;
+    height: 65px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.back-home {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 14px;
+    border: 1px solid #ff6b00;
+    padding: 12px 18px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.back-home:hover {
+    background: #ff6b00;
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    /* AJUSTE DEL ENCABEZADO EN MÓVILES */
+    .orders-header {
+        margin-bottom: 20px;
+    }
+
+    .orders-header h1 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+
+    .orders-header p {
+        font-size: 0.95rem;
+        line-height: 1.4;
+        padding: 0 8px;
+    }
+}
+/* VIDEO PRINCIPAL */
+.hero-video {
+    width: 100%;
+    height: 100%;
+    min-height: 450px;
+    object-fit: cover;
+    display: block;
+    border-radius: 20px;
+}
+.hero-main::after {
+    display: none;
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.15);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-main-content {
+    position: relative;
+    z-index: 2;
+}
+/* DISEÑO COMPACTO DE ALITAS EN MÓVIL */
+@media (max-width: 576px) {
+
+    #category-alitas .flavor-info {
+        padding: 10px;
+    }
+
+    #category-alitas .flavor-info h3 {
+        font-size: 17px;
+        margin-bottom: 6px;
+        letter-spacing: 0.5px;
+    }
+
+    #category-alitas .flavor-info p {
+        font-size: 12px;
+        line-height: 1.4;
+        min-height: 50px;
+        margin: 5px 0 10px;
+    }
+
+    #category-alitas .quantity-select {
+        font-size: 12px;
+        padding: 7px;
+    }
+
+    #category-alitas .btn-flavor-order {
+        font-size: 10px;
+        padding: 9px 5px;
+    }
+}
+/* DISEÑO COMPACTO DE SALSAS EN MÓVIL */
+@media (max-width: 576px) {
+
+    #category-salsas .flavor-info {
+        padding: 10px;
+    }
+
+    #category-salsas .flavor-info h3 {
+     font-size: 13px;
+    line-height: 1.3;
+    margin-bottom: 6px;
+    letter-spacing: 0.2px;
+    }
+
+    #category-salsas .flavor-info p {
+        font-size: 12px;
+        line-height: 1.4;
+        min-height: 50px;
+        margin: 5px 0 10px;
+    }
+
+    #category-salsas .quantity-select {
+        font-size: 12px;
+        padding: 7px;
+    }
+
+    #category-salsas .btn-flavor-order {
+        font-size: 10px;
+        padding: 9px 5px;
+    }
+}
+/* POSTRES EN MÓVILES */
+@media (max-width: 576px) {
+
+    #category-postres .flavor-card img {
+        height: 180px;
+    }
+
+    #category-postres .flavor-info {
+        padding: 10px;
+    }
+
+    #category-postres .flavor-info h3 {
+    font-size: 11px;
+    line-height: 1.3;
+    margin-bottom: 6px;
+    letter-spacing: 0.2px;
+}
+
+   #category-postres .flavor-info p {
+    font-size: 11px;
+    line-height: 1.3;
+    min-height: auto;
+    margin: 5px 0 4px;
+}
+
+    #category-postres .quantity-select {
+        font-size: 12px;
+        padding: 7px;
+    }
+
+    #category-postres .btn-flavor-order {
+        font-size: 10px;
+        padding: 9px 5px;
+    }
+}
+/* BEBIDAS EN MÓVILES */
+@media (max-width: 576px) {
+
+    #category-bebidas .flavor-card img {
+        height: 200px;
+    }
+
+    #category-bebidas .flavor-info {
+        padding: 10px;
+    }
+
+    #category-bebidas .flavor-info h3 {
+        font-size: 11px;
+        line-height: 1.3;
+        margin-bottom: 6px;
+        letter-spacing: 0.2px;
+    }
+
+    #category-bebidas .flavor-info p {
+        font-size: 11px;
+        line-height: 1.3;
+        min-height: auto;
+        margin: 5px 0 4px;
+    }
+
+    #category-bebidas .quantity-select {
+        font-size: 12px;
+        padding: 7px;
+    }
+
+    #category-bebidas .btn-flavor-order {
+        font-size: 10px;
+        padding: 9px 5px;
+    }
+}
+/* =====================================
+   POSICIÓN FINAL DE LA PORTADA
+===================================== */
+
+.hero-main {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-main > .business-status {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    z-index: 5;
+    margin: 0;
+}
+
+.hero-main > .hero-main-content {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 3;
+    width: 100%;
+    max-width: 500px;
+    padding: 20px 35px 25px;
+}
+/* AJUSTE DEFINITIVO DE COMBOS EN MÓVILES */
+@media (max-width: 576px) {
+
+    .combo-card {
+        padding: 10px 6px;
+        min-width: 0;
+    }
+
+    .combo-flavor-group {
+        padding: 7px;
+    }
+
+    .flavor-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+    }
+
+    .combo-card .flavor-option {
+        width: 100%;
+        min-width: 0;
+        padding: 9px 1px;
+        font-size: 8px;
+        line-height: 1.2;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .combo-selection-title {
+        font-size: 13px;
+    }
+
+    .selection-counter {
+        font-size: 10px;
+    }
+
+}
+/* =================================
+   CARRITO COMPACTO PARA MÓVILES
+================================= */
+
+@media (max-width: 600px) {
+
+    .cart-drawer {
+        padding: 16px;
+    }
+
+    .cart-item {
+        padding: 12px 9px;
+        margin-bottom: 8px;
+        gap: 8px;
+        border-radius: 10px;
+    }
+
+    .cart-total {
+        margin-top: 16px;
+        padding-top: 16px;
+        font-size: 19px;
+    }
+    /* FORMULARIO DE PEDIDO EN MÓVILES */
+    #checkout-form {
+        margin-top: 18px;
+        padding: 15px 12px;
+    }
+
+    #checkout-form h3 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    #checkout-form label {
+        font-size: 13px;
+        margin: 12px 0 6px;
+    }
+
+    #checkout-form input,
+    #checkout-form textarea {
+        padding: 11px;
+        font-size: 13px;
+    }
+
+    #checkout-form textarea {
+        min-height: 75px;
+    }
+    
+}
+/* =====================================
+   POR QUÉ ELEGIR MRWINGS
+===================================== */
+
+.why-mrwings {
+    padding: 85px 20px;
+    background: linear-gradient(180deg, #151515, #090909);
+    color: #fff;
+}
+
+.why-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.why-header > span {
+    color: #ff6b00;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.why-header h2 {
+    font-size: 36px;
+    font-weight: 900;
+    margin: 12px 0;
+}
+
+.why-header h2 strong {
+    color: #ff6b00;
+}
+
+.why-header p {
+    color: #aaa;
+    font-size: 16px;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.why-card {
+    text-align: center;
+    padding: 35px 20px;
+    background: #202020;
+    border: 1px solid #333;
+    border-radius: 18px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.why-card:hover {
+    transform: translateY(-8px);
+    border-color: #ff6b00;
+}
+
+.why-icon {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.why-card h3 {
+    color: #ff6b00;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.why-card p {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* TABLETS */
+@media (max-width: 991px) {
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MÓVILES */
+@media (max-width: 576px) {
+    .why-mrwings {
+        padding: 60px 15px;
+    }
+
+    .why-header h2 {
+        font-size: 27px;
+    }
+
+    .why-grid {
+        gap: 12px;
+    }
+
+    .why-card {
+        padding: 25px 12px;
+    }
+
+    .why-icon {
+        font-size: 34px;
+    }
+
+    .why-card h3 {
+        font-size: 14px;
+    }
+
+    .why-card p {
+        font-size: 12px;
+    }
+}
+/* COMPACTAR SECCIÓN POR QUÉ ELEGIR MRWINGS */
+
+.why-mrwings {
+    padding: 45px 20px;
+}
+
+.why-header {
+    margin-bottom: 28px;
+}
+
+.why-header h2 {
+    font-size: 28px;
+    margin: 8px 0;
+}
+
+.why-header p {
+    font-size: 14px;
+}
+
+.why-grid {
+    gap: 15px;
+}
+
+.why-card {
+    padding: 22px 15px;
+    border-radius: 14px;
+}
+
+.why-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.why-card h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.why-card p {
+    font-size: 12px;
+}
+
+/* MÓVILES */
+@media (max-width: 576px) {
+    .why-mrwings {
+        padding: 35px 12px;
+    }
+
+    .why-header {
+        margin-bottom: 22px;
+    }
+
+    .why-header h2 {
+        font-size: 23px;
+    }
+
+    .why-card {
+        padding: 18px 10px;
+    }
+}
+/* MRWINGS - DISEÑO SUTIL PARA MÓVILES */
+@media (max-width: 576px) {
+
+    .why-mrwings {
+        padding: 25px 12px;
+        background: #111;
+    }
+
+    .why-header {
+        margin-bottom: 18px;
+    }
+
+    .why-header > span {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .why-header h2 {
+        font-size: 19px;
+        margin: 6px 0;
+    }
+
+    .why-header p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .why-grid {
+        gap: 9px;
+    }
+
+    .why-card {
+        padding: 13px 8px;
+        background: #191919;
+        border: 1px solid #292929;
+        border-radius: 10px;
+    }
+
+    .why-icon {
+        font-size: 23px;
+        margin-bottom: 6px;
+    }
+
+    .why-card h3 {
+        font-size: 11px;
+        margin-bottom: 4px;
+    }
+
+    .why-card p {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+}
+/* =====================================
+   FOOTER PROFESIONAL MRWINGSALCOY
+===================================== */
+
+.footer-mrwings {
+    background: #080808;
+    color: #fff;
+    padding: 55px 20px 20px;
+    border-top: 2px solid #ff6b00;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 45px;
+    padding-bottom: 40px;
+}
+
+/* MARCA */
+
+.footer-brand {
+    text-align: left;
+}
+
+.footer-logo {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.footer-brand h3 {
+    font-size: 25px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.footer-brand h3 span {
+    color: #ff6b00;
+}
+
+.footer-brand p {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.footer-delivery {
+    display: inline-block;
+    color: #ff6b00;
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+/* INFORMACIÓN */
+
+.footer-info h4,
+.footer-social h4 {
+    color: #ff6b00;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.footer-info p {
+    color: #bbb;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.footer-info strong {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.footer-info .footer-closed {
+    color: #888;
+}
+
+/* WHATSAPP */
+
+.footer-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ff6b00;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.footer-whatsapp:hover {
+    background: #e65f00;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* REDES SOCIALES */
+
+.footer-social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.footer-social-links a {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #202020;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 18px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-social-links a:hover {
+    background: #ff6b00;
+    transform: translateY(-3px);
+}
+
+/* NAVEGACIÓN */
+
+.footer-navigation {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    padding: 22px 0;
+    border-top: 1px solid #292929;
+    border-bottom: 1px solid #292929;
+}
+
+.footer-navigation a {
+    color: #aaa;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-navigation a:hover {
+    color: #ff6b00;
+}
+
+/* COPYRIGHT */
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 20px;
+}
+
+.footer-bottom p,
+.footer-bottom span {
+    color: #777;
+    font-size: 11px;
+    margin: 0;
+}
+
+/* TABLET Y MÓVIL */
+
+@media (max-width: 768px) {
+
+    .footer-mrwings {
+        padding: 35px 18px 18px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+        text-align: center;
+    }
+
+    .footer-social {
+        text-align: center;
+    }
+
+    .footer-social-links {
+        justify-content: center;
+    }
+
+    .footer-navigation {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+}
+
+/* MÓVILES PEQUEÑOS */
+
+@media (max-width: 400px) {
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-info {
+        text-align: center;
+    }
+
+    .footer-info strong {
+        font-size: 18px;
+    }
+}
+/* FOOTER MRWINGS - VERSIÓN COMPACTA MÓVIL */
+
+@media (max-width: 576px) {
+
+    .footer-mrwings {
+        padding: 25px 15px 12px;
+    }
+
+    .footer-grid {
+        gap: 20px 12px;
+        padding-bottom: 22px;
+    }
+
+    .footer-logo {
+        width: 55px;
+        height: 55px;
+        margin-bottom: 5px;
+    }
+
+    .footer-brand h3 {
+        font-size: 20px;
+        margin-bottom: 4px;
+    }
+
+    .footer-brand p {
+        font-size: 10px;
+        margin-bottom: 5px;
+    }
+
+    .footer-delivery {
+        font-size: 10px;
+        margin-top: 3px;
+    }
+
+    .footer-info h4,
+    .footer-social h4 {
+        font-size: 12px;
+        margin-bottom: 12px;
+    }
+
+    .footer-info p {
+        font-size: 11px;
+        margin-bottom: 5px;
+    }
+
+    .footer-info strong {
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+
+    .footer-whatsapp {
+        padding: 9px 11px;
+        font-size: 10px;
+        gap: 7px;
+    }
+
+    .footer-social-links {
+        margin-top: 12px;
+        gap: 9px;
+    }
+
+    .footer-social-links a {
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+    }
+
+    .footer-navigation {
+        gap: 16px;
+        padding: 15px 0;
+    }
+
+    .footer-navigation a {
+        font-size: 10px;
+    }
+
+    .footer-bottom {
+        padding-top: 13px;
+        gap: 5px;
+    }
+
+    .footer-bottom p,
+    .footer-bottom span {
+        font-size: 9px;
+    }
+}
+/* MÉTODOS DE PAGO FOOTER */
+
+.footer-payment {
+    margin-top: 20px;
+}
+
+.footer-payment h4 {
+    color: #ff6b00;
+    font-size: 14px;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.payment-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.payment-options span {
+    background: linear-gradient(145deg, #252525, #151515);
+    border: 1px solid rgba(255, 90, 0, .30);
+    color: #eee;
+    padding: 8px 13px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 800;
+    transition: border-color .25s ease, transform .25s ease;
+}
+
+.payment-options span:hover {
+    border-color: #ff5a00;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 576px) {
+
+    .footer-payment {
+        margin-top: 14px;
+    }
+
+    .footer-payment h4 {
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+
+    .payment-options {
+        gap: 6px;
+    }
+
+    .payment-options span {
+        padding: 6px 9px;
+        font-size: 10px;
+    }
+}
+/* ENLACES LEGALES FOOTER */
+
+.footer-legal {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding: 18px 0;
+}
+
+.footer-legal a {
+    color: #777;
+    font-size: 11px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-legal a:hover {
+    color: #ff6b00;
+}
+
+/* MÓVILES */
+@media (max-width: 576px) {
+
+    .footer-legal {
+        gap: 12px;
+        padding: 13px 0;
+    }
+
+    .footer-legal a {
+        font-size: 10px;
+    }
+}
+/* CORRECCIÓN VISUAL DE ENLACES LEGALES */
+
+.footer-mrwings .footer-legal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    text-align: center;
+}
+
+.footer-mrwings .footer-legal a {
+    color: #999 !important;
+    font-size: 11px;
+    text-decoration: none !important;
+    transition: color 0.3s ease;
+}
+
+.footer-mrwings .footer-legal a:hover {
+    color: #ff6b00 !important;
+}
+
+@media (max-width: 576px) {
+
+    .footer-mrwings .footer-legal {
+        gap: 10px 14px;
+        padding: 14px 5px;
+    }
+
+    .footer-mrwings .footer-legal a {
+        font-size: 10px;
+    }
+}
+
+/* =========================================
+   MRWINGSALCOY - RESUMEN DEL PEDIDO
+   FINALIZAR-PEDIDO.HTML
+========================================= */
+
+#checkout-summary .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 17px;
+    margin-bottom: 10px;
+    background: linear-gradient(145deg, #252525, #151515);
+    border: 1px solid rgba(255, 90, 0, .20);
+    border-radius: 14px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .25);
+    transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+
+#checkout-summary .cart-item:hover {
+    border-color: #ff5a00;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .35), 0 0 12px rgba(255, 90, 0, .10);
+}
+
+#checkout-summary .cart-item > div {
+    flex: 1;
+    min-width: 0;
+}
+
+#checkout-summary .cart-item strong {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+#checkout-summary .cart-item p {
+    color: #b5b5b5;
+    font-size: 13px;
+    margin: 5px 0 0;
+    line-height: 1.5;
+}
+
+#checkout-summary .cart-item > strong {
+    color: #ff8c00;
+    font-size: 17px;
+    font-weight: 1000;
+    white-space: nowrap;
+    text-shadow: 0 0 10px rgba(255, 90, 0, .18);
+}
+/* TOTAL DEL PEDIDO - ESTILO PREMIUM */
+
+#checkout-summary .checkout-total {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 18px;
+    padding: 18px;
+    background: linear-gradient(145deg, #252525, #111);
+    border: 1px solid rgba(255, 90, 0, .45);
+    border-radius: 14px;
+    color: #eee;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .3), 0 0 15px rgba(255, 90, 0, .07);
+}
+
+#checkout-summary .checkout-total strong {
+    color: #ff7900;
+    font-size: 21px;
+    font-weight: 1000;
+    text-shadow: 0 0 12px rgba(255, 90, 0, .2);
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 600px) {
+
+    #checkout-summary .cart-item {
+        padding: 12px;
+        margin-bottom: 8px;
+        border-radius: 11px;
+    }
+
+    #checkout-summary .cart-item strong {
+        font-size: 14px;
+    }
+
+    #checkout-summary .cart-item p {
+        font-size: 12px;
+    }
+
+    #checkout-summary .cart-item > strong {
+        font-size: 15px;
+    }
+
+    #checkout-summary .checkout-total {
+        padding: 16px;
+        font-size: 16px;
+    }
+
+    #checkout-summary .checkout-total strong {
+        font-size: 20px;
+    }
+}
+/* =========================================
+   MRWINGSALCOY - DISEÑO UNIFICADO CHECKOUT
+========================================= */
+
+/* TARJETA DEL RESUMEN */
+
+#checkout-summary {
+    margin-top: 25px;
+    padding: 22px 20px;
+    background: #1c1c1c;
+    border: 1px solid #333;
+    border-radius: 14px;
+}
+
+/* TARJETA DE ENTREGA */
+
+#checkout-form {
+    margin-top: 25px;
+    padding: 22px 20px;
+    background: #1c1c1c;
+    border: 1px solid #333;
+    border-radius: 14px;
+}
+
+/* TÍTULOS UNIFICADOS */
+
+#checkout-summary h2,
+#checkout-delivery h2 {
+    color: #fff;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+/* TARJETAS DE PRODUCTOS */
+
+#checkout-summary .cart-item {
+    padding: 12px 14px;
+    margin-bottom: 9px;
+    border-radius: 10px;
+}
+
+/* TOTAL - FINALIZAR PEDIDO */
+
+#checkout-summary .checkout-total {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #171717;
+    border: 1px solid #333;
+    color: #fff;
+    font-size: 12px;
+}
+/* ETIQUETAS DEL FORMULARIO */
+
+#checkout-form label {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 16px 0 8px;
+}
+
+/* CAMPOS */
+
+#checkout-form input,
+#checkout-form textarea {
+    width: 100%;
+    padding: 14px;
+    background: #101010;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+/* BOTÓN WHATSAPP */
+
+#checkout-form button {
+    width: 100%;
+    min-height: 58px;
+    margin-top: 25px;
+    padding: 14px;
+    background: linear-gradient(90deg, #ff8c00, #ff4d00);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    transition: .3s ease;
+}
+
+#checkout-form button:active {
+    transform: scale(.98);
+}
+
+/* DISEÑO PARA MÓVILES */
+
+@media (max-width: 600px) {
+
+    #checkout-summary,
+    #checkout-form {
+        padding: 17px 13px;
+        margin-top: 18px;
+        border-radius: 12px;
+    }
+
+    #checkout-summary h2,
+    #checkout-delivery h2 {
+        font-size: 21px;
+        margin-bottom: 17px;
+    }
+
+    #checkout-summary .cart-item strong {
+        font-size: 14px;
+    }
+
+    #checkout-summary .cart-item p {
+        font-size: 13px;
+    }
+
+    #checkout-summary .checkout-total {
+        font-size: 17px;
+        padding: 14px;
+    }
+
+    #checkout-form label {
+        font-size: 14px;
+    }
+
+    #checkout-form input,
+    #checkout-form textarea {
+        font-size: 15px;
+        padding: 13px;
+    }
+
+    #checkout-form button {
+        min-height: 56px;
+        font-size: 15px;
+    }
+}
+/* =========================================
+   BOTÓN VOLVER AL CARRITO
+========================================= */
+
+.checkout-back {
+    margin-bottom: 22px;
+}
+
+.checkout-back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 18px;
+    background: #202020;
+    color: #fff;
+    border: 1px solid #ff7900;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    transition: .3s ease;
+}
+
+.checkout-back a:hover {
+    background: #ff7900;
+    color: #fff;
+}
+
+.checkout-back i {
+    font-size: 18px;
+}
+
+@media (max-width: 600px) {
+    .checkout-back {
+        margin-bottom: 18px;
+    }
+
+    .checkout-back a {
+        width: 100%;
+        justify-content: center;
+        padding: 13px;
+        font-size: 14px;
+    }
+}
+/* =========================================
+   MRWINGSALCOY - VENTANA EMERGENTE PRODUCTOS
+========================================= */
+
+.product-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.88);
+    padding: 20px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    margin: auto;
+    background: #171717;
+    border: 1px solid #ff7900;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    animation: modalAppear 0.3s ease;
+}
+
+.product-modal-content > img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-modal-info {
+    padding: 22px;
+    color: #fff;
+}
+
+.product-modal-info h2 {
+    color: #ff7900;
+    font-size: 25px;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.modal-description {
+    color: #ddd;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.modal-detail {
+    background: #242424;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.modal-detail h3,
+.modal-allergens h3 {
+    color: #ff7900;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.modal-detail p,
+.modal-detail li,
+.modal-allergens p {
+    color: #eee;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.modal-detail ul {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+
+.modal-allergens {
+    background: #302117;
+    border: 1px solid #a65b18;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.modal-allergens p {
+    margin-bottom: 0;
+}
+
+.product-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #ff7900;
+    color: #fff;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .product-modal {
+        padding: 12px;
+    }
+
+    .product-modal-content > img {
+        height: 210px;
+    }
+
+    .product-modal-info {
+        padding: 17px;
+    }
+}
+/* =========================================
+   INTRO CINEMÁTICA MRWINGSALCOY
+========================================= */
+
+.mrwings-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(
+        circle at center,
+        #271006 0%,
+        #100b09 45%,
+        #050505 100%
+    );
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.mrwings-intro.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* =========================================
+   HUMO CINEMATOGRÁFICO
+========================================= */
+
+.intro-smoke {
+    position: absolute;
+    inset: -50%;
+    background:
+        radial-gradient(
+            ellipse at 30% 50%,
+            rgba(255, 75, 0, .22),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 70% 35%,
+            rgba(180, 35, 0, .20),
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 50% 75%,
+            rgba(255, 140, 0, .13),
+            transparent 45%
+        );
+    filter: blur(65px);
+    opacity: .9;
+    animation: smokeMovement 12s ease-in-out infinite alternate;
+}
+
+@keyframes smokeMovement {
+    0% {
+        transform: scale(1) translate(-4%, 3%) rotate(0deg);
+    }
+
+    50% {
+        transform: scale(1.15) translate(2%, -3%) rotate(5deg);
+    }
+
+    100% {
+        transform: scale(1.3) translate(4%, 2%) rotate(-5deg);
+    }
+}
+
+/* CONTENIDO */
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 25px;
+    animation: introAppear 1.8s ease forwards;
+}
+
+@keyframes introAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.92);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* LOGO */
+
+.intro-logo-wrapper {
+    position: relative;
+    width: min(75vw, 360px);
+    margin: 0 auto 25px;
+}
+
+
+/* ILUMINACIÓN CÁLIDA DEL LOGO */
+
+.intro-glow {
+    position: absolute;
+    inset: 8%;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(255, 190, 70, .65) 0%,
+        rgba(255, 100, 15, .38) 40%,
+        rgba(220, 35, 0, .18) 65%,
+        transparent 78%
+    );
+
+    filter: blur(45px);
+    opacity: .65;
+
+    animation: logoGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes logoGlow {
+
+    0% {
+        opacity: .45;
+        transform: scale(.95);
+    }
+
+    100% {
+        opacity: .75;
+        transform: scale(1.12);
+    }
+
+}
+.intro-logo {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 0 18px rgba(255,100,0,.55));
+    animation:
+    logoReveal 1.8s ease forwards,
+    logoBreath 5s ease-in-out 1.8s infinite;
+}
+
+@keyframes logoReveal {
+    from {
+        opacity: 0;
+        transform: scale(.7);
+        filter: brightness(0) drop-shadow(0 0 0 transparent);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: brightness(1) drop-shadow(0 0 18px rgba(255,100,0,.55));
+    }
+}
+/* RESPIRACIÓN SUAVE DEL LOGO */
+
+@keyframes logoBreath {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.035);
+    }
+}
+
+/* ESLOGAN */
+
+.intro-slogan {
+    color: #ffb52e;
+    font-size: clamp(24px, 5vw, 38px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    text-shadow: 0 0 15px rgba(255,120,0,.7);
+}
+
+.intro-line {
+    width: 100px;
+    height: 3px;
+    margin: 18px auto;
+    background: linear-gradient(90deg, transparent, #ff6a00, #ffd36a, transparent);
+}
+
+.intro-description {
+    color: #eee;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+/* BOTÓN */
+
+.intro-enter {
+    margin-top: 25px;
+    padding: 14px 30px;
+    border: 1px solid #ff8a00;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #ff7900, #e52b00);
+    color: white;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255,80,0,.35);
+    transition: .3s ease;
+}
+
+.intro-enter:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 35px rgba(255,100,0,.8);
+}
+
+.intro-enter span {
+    margin-left: 10px;
+}
+
+/* PIE */
+
+.intro-bottom {
+    position: absolute;
+    bottom: 25px;
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* MÓVILES */
+
+@media (max-width: 576px) {
+
+    .intro-logo-wrapper {
+        width: min(78vw, 300px);
+    }
+
+    .intro-slogan {
+        letter-spacing: 3px;
+    }
+
+    .intro-description {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-smoke,
+    .intro-glow,
+    .intro-logo,
+    .intro-content {
+        animation: none;
+    }
+}
+/* =========================================
+   PARTÍCULAS DE FUEGO MRWINGSALCOY
+========================================= */
+
+.intro-particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.fire-particle {
+    position: absolute;
+    bottom: 0;
+
+    left: 10%;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+    background: #ff9d00;
+
+    box-shadow:
+        0 0 8px #ff6600,
+        0 0 15px #ff3300;
+
+    opacity: 0;
+
+    animation: fireRise 8s linear infinite;
+}
+
+@keyframes fireRise {
+
+    0% {
+        transform: translateY(0) translateX(0) scale(0.5);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(-50vh) translateX(20px) scale(1);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translateY(-100vh) translateX(40px) scale(0);
+        opacity: 0;
+    }
+
+}
+.fire-particle:nth-child(3n) {
+    background: #ffdd77;
+    box-shadow: 0 0 12px #ffae00;
+}
+
+.fire-particle:nth-child(4n) {
+    width: 3px;
+    height: 3px;
+    background: #ff3300;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fire-particle {
+        animation: none;
+        display: none;
+    }
+}
+/* =========================================
+   FUEGO CINEMATOGRÁFICO INFERIOR
+========================================= */
+
+.intro-fire {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+
+    background: linear-gradient(
+        to top,
+        rgba(255, 35, 0, .35),
+        rgba(255, 90, 0, .12) 45%,
+        transparent 100%
+    );
+}
+
+/* Llamas principales */
+
+.intro-fire::before {
+    content: "";
+    position: absolute;
+    left: -10%;
+    bottom: -65px;
+    width: 120%;
+    height: 210px;
+
+    background:
+        radial-gradient(
+            ellipse at 10% 100%,
+            #ff3b00 0%,
+            #ff8c00 25%,
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at 35% 100%,
+            #ff5e00 0%,
+            #ffb000 30%,
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at 60% 100%,
+            #ff3300 0%,
+            #ff9900 30%,
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at 85% 100%,
+            #ff4d00 0%,
+            #ffb000 30%,
+            transparent 65%
+        );
+
+    filter: blur(18px);
+    opacity: .85;
+    animation: flamesMovement 2.5s ease-in-out infinite alternate;
+}
+
+/* Resplandor del fuego */
+
+.intro-fire::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(255, 80, 0, .35),
+        transparent 80%
+    );
+
+    animation: fireGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes flamesMovement {
+    0% {
+        transform: translateY(12px) scaleX(1);
+        opacity: .65;
+    }
+
+    50% {
+        transform: translateY(-8px) scaleX(1.04);
+        opacity: .9;
+    }
+
+    100% {
+        transform: translateY(5px) scaleX(.97);
+        opacity: .75;
+    }
+}
+
+@keyframes fireGlow {
+    from {
+        opacity: .4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+/* =========================================
+   FONDO CINEMATOGRÁFICO EN VÍDEO
+========================================= */
+
+.intro-background-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    pointer-events: none;
+
+    filter: brightness(.72) saturate(1.35) contrast(1.20);
+}
+
+/* OSCURECIMIENTO CINEMATOGRÁFICO */
+
+.mrwings-intro::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 25%,
+            rgba(0, 0, 0, .25) 75%,
+            rgba(0, 0, 0, .65) 100%
+        ),
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, .25),
+            transparent 35%,
+            rgba(0, 0, 0, .30)
+        );
+}
+
+/* CONTENIDO POR DELANTE DEL VÍDEO */
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+}
+
+.intro-bottom {
+    position: absolute;
+    z-index: 2;
+}
+
+/* =================================
+   BLACK FRIDAY - BANDA ANIMADA
+================================= */
+
+.black-friday-marquee {
+    width: 100%;
+    overflow: hidden;
+    background: #080808;
+    border-top: 2px solid #ff5a00;
+    border-bottom: 2px solid #ff5a00;
+    padding: 13px 0;
+    margin-bottom: 25px;
+    white-space: nowrap;
+}
+
+.black-friday-track {
+    display: flex;
+    width: max-content;
+    animation: blackFridayMove 25s linear infinite;
+}
+
+.black-friday-track span {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding-right: 35px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.black-friday-track strong {
+    color: #ff5a00;
+    font-size: 17px;
+}
+
+@keyframes blackFridayMove {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (max-width: 576px) {
+    .black-friday-track span {
+        font-size: 12px;
+        gap: 20px;
+    }
+
+    .black-friday-track strong {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .black-friday-track {
+        animation: none;
+    }
+}
+/* RESUMEN DE COMPRA - MRWINGSALCOY */
+
+.checkout-summary {
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 20px;
+    color: #fff;
+}
+
+.summary-row,
+.summary-discount {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    font-size: 15px;
+}
+
+.summary-row {
+    color: #ccc;
+    border-bottom: 1px solid #333;
+}
+
+.summary-discount {
+    color: #ff5a00;
+    font-weight: 800;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 16px;
+    border-top: 2px solid #ff5a00;
+}
+
+.summary-total span {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.summary-total strong {
+    color: #ff5a00;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.summary-message {
+    margin-top: 15px;
+    padding: 10px;
+    text-align: center;
+    background: rgba(255, 90, 0, 0.12);
+    border-radius: 8px;
+    color: #ff8a45;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+    .checkout-summary {
+        padding: 15px;
+    }
+
+    .summary-total strong {
+        font-size: 22px;
+    }
+}
+/* RESUMEN COMPACTO DEL CARRITO */
+
+#cart-total .checkout-summary {
+    padding: 12px 14px;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+
+#cart-total .summary-row,
+#cart-total .summary-discount {
+    padding: 5px 0;
+    font-size: 12px;
+}
+
+#cart-total .summary-total {
+    margin-top: 7px;
+    padding-top: 9px;
+}
+
+#cart-total .summary-total span {
+    font-size: 12px;
+}
+
+#cart-total .summary-total strong {
+    font-size: 19px;
+}
+
+#cart-total .summary-message {
+    margin-top: 9px;
+    padding: 7px;
+    font-size: 11px;
+}
+/* AJUSTE DEL RESUMEN DEL CARRITO */
+
+#cart-total .checkout-summary {
+    width: 100%;
+    padding: 10px 12px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+#cart-total .summary-row,
+#cart-total .summary-discount,
+#cart-total .summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    box-sizing: border-box;
+}
+
+#cart-total .summary-row,
+#cart-total .summary-discount {
+    font-size: 11px;
+    padding: 5px 0;
+}
+
+#cart-total .summary-total {
+    margin-top: 6px;
+    padding-top: 8px;
+}
+
+#cart-total .summary-total span {
+    font-size: 11px;
+}
+
+#cart-total .summary-total strong {
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+#cart-total .summary-row strong,
+#cart-total .summary-discount strong {
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+#cart-total .summary-row span,
+#cart-total .summary-discount span,
+#cart-total .summary-total span {
+    text-align: left;
+}
+
+#cart-total .summary-row strong,
+#cart-total .summary-discount strong,
+#cart-total .summary-total strong {
+    text-align: right;
+}
+/* RESUMEN A TODO EL ANCHO DEL CARRITO */
+
+#cart-drawer #cart-total {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 12px 0;
+    padding: 10px 12px;
+}
+
+#cart-drawer #cart-total .checkout-summary {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+}
+/* RESUMEN A TODO EL ANCHO - FINALIZAR PEDIDO */
+
+#checkout-total {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 12px 0;
+}
+
+#checkout-total .checkout-summary {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+/* ALINEACIÓN DE IMPORTES */
+
+#checkout-total .summary-row,
+#checkout-total .summary-discount,
+#checkout-total .summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 8px;
+}
+
+#checkout-total .summary-row strong,
+#checkout-total .summary-discount strong,
+#checkout-total .summary-total strong {
+    text-align: right;
+    white-space: nowrap;
+}
+/* RESUMEN FINALIZAR PEDIDO - ESTILO MRWINGSALCOY */
+
+#checkout-summary #checkout-total {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 12px 0;
+    color: #fff;
+}
+
+#checkout-total .checkout-summary {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+#checkout-total .summary-row,
+#checkout-total .summary-discount,
+#checkout-total .summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    box-sizing: border-box;
+}
+
+#checkout-total .summary-row,
+#checkout-total .summary-discount {
+    font-size: 11px;
+    padding: 5px 0;
+}
+
+#checkout-total .summary-row strong,
+#checkout-total .summary-discount strong {
+    font-size: 11px;
+}
+
+#checkout-total .summary-total {
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px solid #ff5a00;
+}
+
+#checkout-total .summary-total span {
+    font-size: 12px;
+}
+
+#checkout-total .summary-total strong {
+    color: #ff5a00;
+    font-size: 19px;
+    white-space: nowrap;
+}
+/* IGUALAR RESUMEN CHECKOUT CON CARRITO */
+
+#checkout-summary #checkout-total {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 12px 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-sizing: border-box !important;
+}
+
+#checkout-summary #checkout-total .checkout-summary {
+    display: block !important;
+    width: 100% !important;
+    padding: 12px 14px !important;
+    margin: 0 !important;
+    background: #171717 !important;
+    border: 1px solid #333 !important;
+    border-radius: 10px !important;
+    color: #fff !important;
+    box-sizing: border-box !important;
+}
+
+#checkout-summary #checkout-total .summary-row,
+#checkout-summary #checkout-total .summary-discount,
+#checkout-summary #checkout-total .summary-total {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+}
+
+#checkout-summary #checkout-total .summary-row,
+#checkout-summary #checkout-total .summary-discount {
+    padding: 5px 0 !important;
+    font-size: 11px !important;
+}
+
+#checkout-summary #checkout-total .summary-total {
+    margin-top: 7px !important;
+    padding-top: 9px !important;
+    border-top: 1px solid #ff5a00 !important;
+}
+
+#checkout-summary #checkout-total .summary-total strong {
+    color: #ff5a00 !important;
+    font-size: 19px !important;
+    white-space: nowrap !important;
+}
+/* TIPOGRAFÍA Y COLORES DEL RESUMEN DE PEDIDO */
+
+#checkout-summary #checkout-total .checkout-summary {
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: #fff;
+}
+
+/* SUBTOTAL */
+#checkout-summary #checkout-total .summary-row {
+    color: #cccccc;
+    font-size: 11px;
+    padding: 5px 0;
+}
+
+#checkout-summary #checkout-total .summary-row strong {
+    color: #ffffff;
+    font-size: 11px;
+}
+
+/* DESCUENTO BLACK FRIDAY */
+#checkout-summary #checkout-total .summary-discount {
+    color: #ff5a00;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 0;
+}
+
+#checkout-summary #checkout-total .summary-discount strong {
+    color: #ff5a00;
+    font-size: 11px;
+}
+
+/* TOTAL A PAGAR */
+#checkout-summary #checkout-total .summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #ff5a00;
+    margin-top: 7px;
+    padding-top: 9px;
+}
+
+#checkout-summary #checkout-total .summary-total span {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+#checkout-summary #checkout-total .summary-total strong {
+    color: #ff5a00;
+    font-size: 19px;
+    font-weight: 900;
+}
+/* =====================================
+   DESGLOSE ECONÓMICO
+===================================== */
+
+#orders-container .admin-card div[style*="background:#181818"] {
+    background: #111 !important;
+    border: 1px solid #383838;
+    border-radius: 12px;
+    padding: 16px !important;
+    margin-top: 15px;
+}
+
+#orders-container .admin-card h4 {
+    font-size: 15px;
+    letter-spacing: .5px;
+    margin-bottom: 15px;
+}
+
+#orders-container .admin-card h3[style*="color:#ff6b00"] {
+    background: #24170f;
+    border: 1px solid #663000;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 0;
+}
+/* =====================================
+   HISTORIAL DE PEDIDOS
+===================================== */
+
+.historial-toggle {
+    display: block;
+    width: 100%;
+    padding: 16px 18px !important;
+    background: linear-gradient(135deg, #242424, #181818) !important;
+    color: #ff6b00 !important;
+    border: 1px solid #383838 !important;
+    border-left: 4px solid #ff6b00 !important;
+    text-align: left;
+    font-size: 16px !important;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.historial-toggle:hover {
+    background: #303030 !important;
+}
+
+.historial-detalle {
+    background: #1c1c1c;
+    padding: 18px !important;
+    border-top: 1px solid #383838;
+}
+
+.historial-detalle p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #ddd;
+    margin-bottom: 10px;
+}
+/* =====================================
+   CONTROLES DE ESTADO DEL PEDIDO
+===================================== */
+
+.estado-pedido {
+    width: 100%;
+    background: #111 !important;
+    color: #fff !important;
+    border: 1px solid #444 !important;
+    border-radius: 8px !important;
+    padding: 11px !important;
+    font-weight: 600;
+}
+
+.estado-pedido:focus {
+    border-color: #ff6b00 !important;
+    box-shadow: 0 0 0 3px rgba(255, 107, 0, .15) !important;
+}
+
+#orders-container .guardar-estado {
+    width: 100%;
+    margin-top: 12px !important;
+    padding: 12px;
+    background: linear-gradient(135deg, #ff7900, #e65f00);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    transition: transform .2s, filter .2s;
+}
+
+#orders-container .guardar-estado:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+/* =====================================
+   DISEÑO RESPONSIVE - MÓVILES
+===================================== */
+
+@media (max-width: 600px) {
+
+    #orders-container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #orders-container .admin-card {
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    #orders-container .admin-card h3 {
+        font-size: 17px;
+    }
+
+    #orders-container .admin-card p {
+        font-size: 13px;
+    }
+
+    .historial-toggle {
+        font-size: 15px !important;
+        padding: 14px !important;
+    }
+
+    .historial-detalle {
+        padding: 14px !important;
+    }
+
+    #orders-container .admin-card h3[style*="color:#ff6b00"] {
+        font-size: 20px;
+    }
+
+}
+/* FORZAR SELECTOR OSCURO */
+#orders-container select.form-select.estado-pedido {
+    background: #111 !important;
+    background-color: #111 !important;
+    color: #fff !important;
+    border: 1px solid #ff6b00 !important;
+    border-radius: 8px !important;
+    color-scheme: dark !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    padding: 12px 40px 12px 14px !important;
+}
+
+#orders-container select.form-select.estado-pedido option {
+    background: #111 !important;
+    color: #fff !important;
+}
+/* =====================================
+   CABECERA Y ETIQUETAS DE PEDIDOS
+===================================== */
+
+.pedido-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 90, 0, .20);
+}
+
+.pedido-cabecera h3 {
+    margin: 0 !important;
+    color: #ff6b00;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: .3px;
+}
+
+.estado-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    background: linear-gradient(135deg, #292929, #181818);
+    border: 1px solid rgba(255, 90, 0, .35);
+    color: #ff8a36;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .25);
+}
+/* COLORES POR ESTADO */
+
+.estado-etiqueta[data-estado="Pendiente"] {
+    background: #ff9800;
+    color: #111;
+}
+
+.estado-etiqueta[data-estado="Preparando"] {
+    background: #2196f3;
+    color: white;
+}
+
+.estado-etiqueta[data-estado="En reparto"] {
+    background: #9c27b0;
+    color: white;
+}
+
+.estado-etiqueta[data-estado="Entregado"] {
+    background: #4caf50;
+    color: white;
+}
+
+.estado-etiqueta[data-estado="Cancelado"] {
+    background: #f44336;
+    color: white;
+}
+.opinion-fecha {
+    display: block;
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    color: #999;
+    font-size: 12px;
+}
+/* =====================================
+   BOTONES DE OPINIONES
+===================================== */
+
+.botones-opinion {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.botones-opinion .btn-opinion {
+    flex: 1;
+    min-width: 0;
+    min-height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 10px;
+    font-size: 13px;
+    line-height: 1.3;
+    font-weight: 800;
+    border-radius: 12px;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.botones-opinion .btn-opinion:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(255, 90, 0, .20);
+}
+
+/* MÓVILES */
+@media (max-width: 480px) {
+    .botones-opinion {
+        gap: 8px;
+    }
+
+    .botones-opinion .btn-opinion {
+        font-size: 11px;
+        padding: 10px 5px;
+    }
+}
+/* =====================================
+   RESUMEN DE VALORACIONES
+===================================== */
+
+.opiniones-resumen {
+    max-width: 850px;
+    margin: 35px auto 55px;
+    padding: 32px;
+
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 35px;
+    align-items: center;
+
+    background: linear-gradient(145deg, #252525, #111);
+    border: 1px solid rgba(255, 90, 0, .4);
+    border-radius: 22px;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, .4),
+        0 0 20px rgba(255, 90, 0, .07);
+}
+
+.resumen-puntuacion {
+    text-align: center;
+}
+
+.resumen-puntuacion strong {
+    display: block;
+    color: #fff;
+    font-size: 58px;
+    font-weight: 1000;
+    line-height: 1.1;
+}
+
+.estrellas-generales {
+    color: #ffb400;
+    font-size: 27px;
+    letter-spacing: 3px;
+    margin: 10px 0;
+    text-shadow: 0 0 12px rgba(255, 180, 0, .2);
+}
+
+.resumen-puntuacion p {
+    color: #aaa;
+    font-size: 14px;
+    margin: 0;
+}
+
+.distribucion-opiniones {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.distribucion-fila {
+    display: grid;
+    grid-template-columns: 45px 1fr 25px 45px;
+    align-items: center;
+    gap: 10px;
+    color: #ddd;
+    font-size: 14px;
+}
+
+.barra-fondo {
+    height: 11px;
+    background: #383838;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.barra-relleno {
+    height: 100%;
+    background: linear-gradient(90deg, #ff5a00, #ff9a00);
+    border-radius: 20px;
+    transition: width .5s ease;
+    box-shadow: 0 0 10px rgba(255, 90, 0, .25);
+}
+
+.distribucion-cantidad {
+    text-align: right;
+    color: #fff;
+    font-weight: 800;
+}
+
+.distribucion-porcentaje {
+    text-align: right;
+    color: #ff8a45;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* MÓVILES */
+@media (max-width: 600px) {
+    .opiniones-resumen {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 25px 20px;
+    }
+
+    .resumen-puntuacion strong {
+        font-size: 50px;
+    }
+}
+/* =====================================
+   ORDENAR OPINIONES
+===================================== */
+
+.ordenar-opiniones {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.ordenar-opiniones label {
+    color: #ddd;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.ordenar-opiniones select {
+    min-width: 190px;
+    padding: 12px 16px;
+
+    color: #fff;
+    background: linear-gradient(145deg, #252525, #151515);
+
+    border: 1px solid rgba(255, 90, 0, .45);
+    border-radius: 12px;
+
+    outline: none;
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .25);
+
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.ordenar-opiniones select:hover {
+    border-color: #ff5a00;
+}
+
+.ordenar-opiniones select:focus {
+    border-color: #ff5a00;
+    box-shadow: 0 0 0 3px rgba(255, 90, 0, .15);
+}
+
+.ordenar-opiniones option {
+    color: #fff;
+    background: #1b1b1b;
+}
+
+/* MÓVILES */
+@media (max-width: 480px) {
+    .ordenar-opiniones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ordenar-opiniones select {
+        width: 100%;
+    }
+}
+/* =====================================
+   CARRUSEL DE OPINIONES - INICIO
+===================================== */
+
+.opiniones-inicio {
+    position: relative;
+    isolation: isolate;
+    padding: 85px 0;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(255, 90, 0, .12),
+            transparent 65%
+        ),
+        linear-gradient(180deg, #111, #1b1b1b, #111);
+
+    overflow: hidden;
+}
+
+.opiniones-inicio-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.opiniones-inicio-header h2 {
+    color: #fff;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 900;
+    margin: 15px 0;
+}
+
+.opiniones-inicio-header h2 span {
+    color: #ff5a00;
+}
+
+.opiniones-inicio-header p {
+    color: #aaa;
+    font-size: 15px;
+}
+
+.carrusel-opiniones {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 50px 1fr 50px;
+    gap: 15px;
+    align-items: center;
+}
+
+#opinion-destacada {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    min-width: 0;
+}
+
+#opinion-destacada .carrusel-opinion-card {
+    min-width: 0;
+    height: 260px;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #292929, #171717);
+    border: 1px solid rgba(255, 90, 0, .35);
+    border-radius: 18px;
+    text-align: center;
+    box-sizing: border-box;
+    transition: border-color .3s ease, transform .3s ease;
+}
+
+#opinion-destacada .carrusel-opinion-card:hover {
+    border-color: #ff5a00;
+    transform: translateY(-5px);
+}
+
+.opinion-destacada {
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+    background: linear-gradient(145deg, #292929, #171717);
+    border: 1px solid rgba(255, 90, 0, .35);
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.35);
+}
+
+.carrusel-opinion-card {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+    animation: aparecerOpinion .45s ease both;
+}
+
+@keyframes aparecerOpinion {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.carrusel-estrellas {
+    color: #ffb400;
+    font-size: 30px;
+    letter-spacing: 5px;
+    margin-bottom: 22px;
+    text-shadow: 0 0 12px rgba(255, 180, 0, .25);
+}
+
+.carrusel-comentario {
+    color: #e5e5e5;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.carrusel-cliente {
+    color: #ff7b32;
+    font-size: 18px;
+    font-weight: 900;
+    margin: 0;
+    text-shadow: 0 0 10px rgba(255, 90, 0, .18);
+}
+
+.carrusel-flecha {
+    width: 50px;
+    height: 50px;
+    border: 1px solid rgba(255, 90, 0, .65);
+    border-radius: 50%;
+    background: linear-gradient(145deg, #292929, #151515);
+    color: #ff7b32;
+    font-size: 20px;
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .3);
+
+    transition:
+        background .3s ease,
+        color .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.carrusel-flecha:hover {
+    background: #ff5a00;
+    color: #fff;
+    transform: scale(1.1);
+    box-shadow: 0 0 18px rgba(255, 90, 0, .3);
+}
+.opinion-indicadores {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.indicador-opinion {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #555;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.indicador-opinion:hover {
+    background: #ff8a45;
+    transform: scale(1.2);
+}
+
+.indicador-opinion.activo {
+    width: 28px;
+    border-radius: 10px;
+    background: #ff5a00;
+    box-shadow: 0 0 12px rgba(255, 90, 0, .4);
+}
+
+.btn-opiniones-inicio {
+    display: inline-block;
+    padding: 14px 30px;
+
+    border: 1px solid #ff5a00;
+    border-radius: 30px;
+
+    color: #fff;
+    background: linear-gradient(135deg, #ff6a00, #e94b00);
+
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    text-decoration: none;
+
+    box-shadow: 0 6px 18px rgba(255, 90, 0, .2);
+
+    transition: all .3s ease;
+}
+
+.btn-opiniones-inicio:hover {
+    background: transparent;
+    color: #ff6b00;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(255, 90, 0, .2);
+}
+
+/* =====================================
+   RESPONSIVE CARRUSEL DE OPINIONES
+===================================== */
+
+@media (max-width: 900px) {
+
+    #opinion-destacada {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    #opinion-destacada .carrusel-opinion-card {
+    min-width: 0;
+    height: 260px;
+    padding: 25px 18px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(145deg, #252525, #111);
+    border: 1px solid rgba(255, 90, 0, .25);
+    border-radius: 20px;
+
+    text-align: center;
+    box-sizing: border-box;
+
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .4);
+
+    transition:
+        border-color .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+#opinion-destacada .carrusel-opinion-card:hover {
+    border-color: #ff5a00;
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, .5),
+        0 0 20px rgba(255, 90, 0, .15);
+}
+}
+@media (max-width: 600px) {
+
+    .opiniones-inicio {
+        padding: 60px 0;
+    }
+
+    .carrusel-opiniones {
+        grid-template-columns: 35px minmax(0, 1fr) 35px;
+        gap: 8px;
+    }
+
+    #opinion-destacada {
+        grid-template-columns: 1fr;
+    }
+
+    #opinion-destacada .carrusel-opinion-card {
+        min-height: 220px;
+        padding: 22px 15px;
+    }
+
+    .carrusel-flecha {
+        width: 35px;
+        height: 35px;
+        font-size: 15px;
+    }
+
+    .carrusel-estrellas {
+        font-size: 23px;
+    }
+
+    .carrusel-comentario {
+        font-size: 15px;
+    }
+
+}
+/* =====================================
+   REDISEÑO FOOTER MRWINGSALCOY
+===================================== */
+
+@media (max-width: 576px) {
+
+    /* ESTRUCTURA PRINCIPAL */
+
+    .footer-mrwings .footer-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+        padding-bottom: 25px;
+    }
+
+    /* MARCA */
+
+    .footer-mrwings .footer-brand {
+        width: 100%;
+        text-align: center;
+        order: 1;
+    }
+
+    .footer-mrwings .footer-logo {
+        width: 75px;
+        height: 75px;
+        margin-bottom: 8px;
+    }
+
+    .footer-mrwings .footer-brand h3 {
+        font-size: 24px;
+    }
+
+    /* PEDIDOS Y REDES */
+
+    .footer-mrwings .footer-social {
+        width: 100%;
+        text-align: center;
+        order: 2;
+    }
+
+    .footer-mrwings .footer-social h4 {
+        font-size: 15px;
+        margin-bottom: 15px;
+    }
+
+    .footer-mrwings .footer-whatsapp {
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+        padding: 14px;
+        font-size: 12px;
+        border-radius: 30px;
+    }
+
+    .footer-mrwings .footer-social-links {
+        justify-content: center;
+        margin-top: 15px;
+    }
+
+    .footer-mrwings .footer-social-links a {
+        width: 42px;
+        height: 42px;
+        font-size: 19px;
+    }
+
+    /* HORARIO Y PAGOS */
+
+    .footer-mrwings .footer-info {
+        width: 100%;
+        max-width: 340px;
+        order: 3;
+        text-align: center;
+        padding: 22px 18px;
+        background: linear-gradient(145deg, #191919, #101010);
+        border: 1px solid #303030;
+        border-radius: 16px;
+        box-sizing: border-box;
+    }
+
+    .footer-mrwings .footer-info h4 {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .footer-mrwings .footer-info strong {
+        font-size: 21px;
+        margin-top: 8px;
+    }
+
+    .footer-mrwings .payment-options {
+        justify-content: center;
+    }
+
+    .footer-mrwings .payment-options span {
+        padding: 9px 13px;
+        font-size: 11px;
+    }
+
+    /* NAVEGACIÓN */
+
+    .footer-mrwings .footer-navigation {
+        gap: 18px;
+        padding: 20px 0;
+    }
+
+    .footer-mrwings .footer-navigation a {
+        font-size: 11px;
+    }
+
+    /* ENLACES LEGALES */
+
+    .footer-mrwings .footer-legal {
+        gap: 12px 18px;
+        padding: 18px 5px;
+    }
+
+    /* COPYRIGHT */
+
+    .footer-mrwings .footer-bottom {
+        border-top: 1px solid #292929;
+        padding-top: 18px;
+        gap: 8px;
+    }
+
+}
+/* =====================================
+   FOOTER PREMIUM - ESCRITORIO
+===================================== */
+
+@media (min-width: 769px) {
+
+    .footer-mrwings {
+        padding: 40px 30px 20px;
+    }
+
+.footer-mrwings .footer-grid {
+    max-width: 1250px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+    gap: 30px;
+    padding-bottom: 35px;
+    box-sizing: border-box;
+}
+
+    /* MARCA */
+
+    .footer-mrwings .footer-brand {
+        text-align: left;
+    }
+
+    .footer-mrwings .footer-logo {
+        width: 85px;
+        height: 85px;
+    }
+
+    .footer-mrwings .footer-brand h3 {
+        font-size: 30px;
+    }
+
+    /* HORARIO Y PAGOS */
+
+    .footer-mrwings .footer-info {
+        width: 100%;
+        max-width: 340px;
+        justify-self: center;
+        padding: 25px 22px;
+        background: linear-gradient(145deg, #191919, #101010);
+        border: 1px solid #303030;
+        border-radius: 18px;
+        box-sizing: border-box;
+    }
+
+    .footer-mrwings .footer-info h4 {
+        font-size: 17px;
+    }
+
+    .footer-mrwings .footer-info strong {
+        font-size: 22px;
+    }
+
+    .footer-mrwings .payment-options {
+        gap: 10px;
+    }
+
+    .footer-mrwings .payment-options span {
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+
+    /* CONTACTO */
+
+    .footer-mrwings .footer-social {
+        justify-self: center;
+        text-align: left;
+    }
+
+    .footer-mrwings .footer-social h4 {
+        font-size: 19px;
+        margin-bottom: 22px;
+    }
+
+    .footer-mrwings .footer-whatsapp {
+        padding: 15px 22px;
+        font-size: 13px;
+        border-radius: 10px;
+    }
+
+    .footer-mrwings .footer-social-links {
+        gap: 14px;
+        margin-top: 20px;
+    }
+
+    .footer-mrwings .footer-social-links a {
+        width: 46px;
+        height: 46px;
+        font-size: 21px;
+    }
+
+    /* NAVEGACIÓN */
+
+    .footer-mrwings .footer-navigation {
+        max-width: 1250px;
+        margin: 0 auto;
+        padding: 20px 0;
+    }
+
+    /* ENLACES LEGALES */
+
+    .footer-mrwings .footer-legal {
+        max-width: 1250px;
+        margin: 0 auto;
+        padding: 17px 0;
+    }
+
+    /* COPYRIGHT */
+
+    .footer-mrwings .footer-bottom {
+        max-width: 1250px;
+        margin: 0 auto;
+        padding-top: 18px;
+        border-top: 1px solid #292929;
+    }
+
+}
+/* =====================================
+   EFECTO BRASAS PREMIUM MRWINGS
+===================================== */
+
+.fire-particle {
+    width: 3px;
+    height: 3px;
+    background: #ff8c00;
+
+    box-shadow:
+        0 0 6px #ff5a00,
+        0 0 14px rgba(255, 90, 0, .8),
+        0 0 25px rgba(255, 40, 0, .35);
+
+    filter: blur(.3px);
+}
+
+.fire-particle:nth-child(3n) {
+    background: #ffd27a;
+
+    box-shadow:
+        0 0 8px #ffae00,
+        0 0 18px rgba(255, 120, 0, .8);
+}
+
+.fire-particle:nth-child(5n) {
+    width: 5px;
+    height: 5px;
+    filter: blur(1px);
+}
+
+@keyframes fireRise {
+
+    0% {
+        transform: translateY(0) translateX(0) scale(.4);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .9;
+    }
+
+    50% {
+        transform: translateY(-45vh) translateX(25px) scale(1.2);
+        opacity: .8;
+    }
+
+    100% {
+        transform: translateY(-100vh) translateX(55px) scale(.2);
+        opacity: 0;
+    }
+
+}
+/* DISTRIBUCIÓN DE PARTÍCULAS */
+
+.fire-particle:nth-child(1) { left: 5%; animation-delay: 0s; }
+.fire-particle:nth-child(2) { left: 15%; animation-delay: 2s; }
+.fire-particle:nth-child(3) { left: 25%; animation-delay: 4s; }
+.fire-particle:nth-child(4) { left: 35%; animation-delay: 1s; }
+.fire-particle:nth-child(5) { left: 45%; animation-delay: 3s; }
+.fire-particle:nth-child(6) { left: 55%; animation-delay: 5s; }
+.fire-particle:nth-child(7) { left: 65%; animation-delay: 2.5s; }
+.fire-particle:nth-child(8) { left: 75%; animation-delay: 4.5s; }
+.fire-particle:nth-child(9) { left: 85%; animation-delay: 1.5s; }
+.fire-particle:nth-child(10) { left: 95%; animation-delay: 3.5s; }
+
+/* VARIEDAD DE BRILLO Y TAMAÑO */
+
+.fire-particle:nth-child(3n) {
+    width: 5px;
+    height: 5px;
+    background: #ffd27a;
+    box-shadow:
+        0 0 8px #ffae00,
+        0 0 18px rgba(255, 120, 0, .8);
+}
+
+.fire-particle:nth-child(4n) {
+    width: 2px;
+    height: 2px;
+    background: #ff3300;
+    box-shadow:
+        0 0 8px #ff3300,
+        0 0 15px rgba(255, 50, 0, .7);
+}
+
+.fire-particle:nth-child(5n) {
+    filter: blur(1px);
+}
+/* =========================================
+   TARJETAS PREMIUM MRWINGSALCOY
+========================================= */
+
+.flavor-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #1b1b1b, #101010);
+    border: 1px solid rgba(255, 90, 0, 0.20);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.flavor-card:hover {
+    transform: translateY(-7px);
+    border-color: #ff5a00;
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.6),
+        0 0 22px rgba(255, 90, 0, 0.18);
+}
+
+.flavor-card img {
+    display: block;
+    width: 100%;
+    transition: transform .4s ease;
+}
+
+.flavor-card:hover img {
+    transform: scale(1.04);
+}
+
+.flavor-info {
+    position: relative;
+    background: transparent;
+    padding: 18px 14px;
+}
+
+.flavor-info h3 {
+    color: #ff5a00;
+    font-weight: 900;
+}
+
+.flavor-info p {
+    color: #c5c5c5;
+}
+/* =====================================
+   ILUMINACIÓN AMBIENTAL - POR QUÉ MRWINGS
+===================================== */
+
+.why-mrwings {
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(255, 90, 0, .13),
+            transparent 65%
+        ),
+        linear-gradient(180deg, #151515, #090909) !important;
+}
+
+.why-card {
+    background: linear-gradient(145deg, #222222, #151515);
+    border-color: rgba(255, 90, 0, .18);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .3);
+}
+
+.why-card:hover {
+    border-color: #ff5a00;
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, .45),
+        0 0 18px rgba(255, 90, 0, .15);
+}
+/* BRILLO PREMIUM EN LAS OPINIONES */
+
+#opinion-destacada .carrusel-opinion-card,
+.opinion-destacada {
+    background: linear-gradient(145deg, #252525, #111);
+    border-color: rgba(255, 90, 0, .25);
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, .4),
+        0 0 18px rgba(255, 90, 0, .06);
+}
+
+#opinion-destacada .carrusel-opinion-card:hover {
+    border-color: #ff5a00;
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, .5),
+        0 0 22px rgba(255, 90, 0, .18);
+}
+
+.carrusel-cliente {
+    text-shadow: 0 0 12px rgba(255, 90, 0, .3);
+}
+/* =====================================
+   TÍTULO PRINCIPAL CON BRILLO MRWINGS
+===================================== */
+
+.hero h1 {
+    text-shadow:
+        0 0 12px rgba(255, 255, 255, .08),
+        0 0 30px rgba(255, 90, 0, .12);
+}
+
+.hero h1 span {
+    color: #ff5a00;
+
+    text-shadow:
+        0 0 5px rgba(255, 90, 0, .30),
+        0 0 12px rgba(255, 70, 0, .15);
+}
+/* =========================================
+   MÉTODOS DE PAGO - FINALIZAR PEDIDO
+========================================= */
+
+.payment-method {
+    margin-top: 30px;
+    padding: 22px;
+    background: linear-gradient(145deg, #202020, #111);
+    border: 1px solid rgba(255, 90, 0, .30);
+    border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .3);
+}
+
+.payment-method h3 {
+    color: #ff5a00;
+    font-size: 19px;
+    font-weight: 1000;
+    margin-bottom: 20px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #181818;
+    border: 1px solid #383838;
+    border-radius: 12px;
+    color: #eee;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.payment-option:last-child {
+    margin-bottom: 0;
+}
+
+.payment-option:hover {
+    border-color: #ff5a00;
+    background: #222;
+}
+
+.payment-option:has(input:checked) {
+    border-color: #ff5a00;
+    background: rgba(255, 90, 0, .10);
+    box-shadow: 0 0 14px rgba(255, 90, 0, .10);
+}
+
+.payment-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: #ff5a00;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.payment-option span {
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .payment-method {
+        padding: 17px;
+    }
+
+    .payment-method h3 {
+        font-size: 17px;
+    }
+
+    .payment-option {
+        padding: 13px;
+    }
+}
+
+/* CAMPO DE TELÉFONO */
+
+#checkout-form input[type="tel"] {
+    letter-spacing: .5px;
+}
+
+#checkout-form input[type="tel"]:focus {
+    border-color: #ff5a00;
+    box-shadow:
+        0 0 0 3px rgba(255, 90, 0, .15),
+        0 0 16px rgba(255, 90, 0, .12);
+}
+/* ALINEAR HORARIO CON LAS OTRAS COLUMNAS DEL FOOTER */
+@media (min-width: 769px) {
+    .footer-mrwings .footer-info {
+        align-self: start;
+        margin-top: 0 !important;
+    }
+}
+
+/* BOTONES DE NAVEGACIÓN EN MÓVILES */
+@media (max-width: 991px) {
+
+    .btn-navbar,
+    .btn-fidelidad-navbar {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin: 8px 0;
+        padding: 13px;
+        box-sizing: border-box;
+    }
+
+}
+
+/* IMÁGENES WINGSCHAUFA - MISMO ESTILO QUE ALITAS */
+
+#category-wingschaufa .flavor-card img {
+    display: block;
+    width: calc(100% - 16px);
+    height: 180px;
+    margin: 8px auto;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+}
+
+/* WINGSCHAUFA: IGUALAR TIPOGRAFÍA A ALITAS */
+
+#category-wingschaufa .flavor-info h3 {
+    font-size: 27px;
+    line-height: 1.2;
+    letter-spacing: 1.2px;
+}
+
+@media (max-width: 768px) {
+    #category-wingschaufa .flavor-info h3 {
+        font-size: 18px;
+        line-height: 1.3;
+        letter-spacing: .5px;
+    }
+}

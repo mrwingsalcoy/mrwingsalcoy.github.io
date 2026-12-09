@@ -1013,6 +1013,32 @@ footer p {
     box-shadow: 0 7px 20px rgba(255, 90, 0, 0.4);
 }
 
+/* BOTÓN TARJETA DE FIDELIDAD */
+.btn-fidelidad-navbar {
+    display: inline-block;
+    padding: 11px 18px;
+    color: #ff8a00;
+    background: linear-gradient(145deg, #171717, #080808);
+    border: 2px solid #ff6b00;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all .3s ease;
+    box-shadow: 0 0 10px rgba(255, 107, 0, .15);
+}
+
+.btn-fidelidad-navbar:hover {
+    color: #ffffff;
+    background: linear-gradient(145deg, #ff6b00, #c94300);
+    border-color: #ffae00;
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 12px rgba(255, 107, 0, .6),
+        0 0 25px rgba(255, 107, 0, .3);
+}
+
 /* MÓVILES */
 
 @media (max-width: 991px) {
@@ -6744,4 +6770,73 @@ margin: 0;
         align-self: start;
         margin-top: 0 !important;
     }
+}
+
+/* BOTONES DE NAVEGACIÓN EN MÓVILES */
+@media (max-width: 991px) {
+
+    .btn-navbar,
+    .btn-fidelidad-navbar {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin: 8px 0;
+        padding: 13px;
+        box-sizing: border-box;
+    }
+
+}
+
+/* IMÁGENES WINGSCHAUFA - MISMO ESTILO QUE ALITAS */
+
+#category-wingschaufa .flavor-card img {
+    display: block;
+    width: calc(100% - 16px);
+    height: 180px;
+    margin: 8px auto;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+}
+
+/* WINGSCHAUFA: IGUALAR TIPOGRAFÍA A ALITAS */
+
+#category-wingschaufa .flavor-info h3 {
+    font-size: 27px;
+    line-height: 1.2;
+    letter-spacing: 1.2px;
+}
+
+/* =====================================
+   WINGSCHAUFA - TIPOGRAFÍA MÓVIL
+===================================== */
+
+@media (max-width: 768px) {
+
+    #category-wingschaufa .flavor-info h3 {
+        font-size: 17px;
+        line-height: 1.3;
+        letter-spacing: .3px;
+        margin-bottom: 8px;
+    }
+
+    #category-wingschaufa .flavor-info p {
+        font-size: 12px;
+        line-height: 1.5;
+        margin-bottom: 12px;
+    }
+
+    #category-wingschaufa .quantity-select {
+        font-size: 12px;
+        min-height: 42px;
+        padding: 9px;
+    }
+
+    #category-wingschaufa .btn-flavor-order {
+        font-size: 11px;
+        min-height: 42px;
+        padding: 10px 5px;
+        letter-spacing: 0;
+    }
+
 }
