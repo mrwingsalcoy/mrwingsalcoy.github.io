@@ -488,19 +488,10 @@ formularioPedido.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-        // EVITAR ENVÍOS DUPLICADOS
-    if (procesandoPedido) {
-        return;
-    }
-
-    procesandoPedido = true;
-
-    const botonEnviar = formularioPedido.querySelector(
-        'button[type="submit"]'
-    );
-
-    botonEnviar.disabled = true;
-    botonEnviar.textContent = "PROCESANDO PEDIDO...";
+// EVITAR ENVÍOS DUPLICADOS
+if (procesandoPedido) {
+    return;
+}
 
     // RECUPERAR DATOS DEL FORMULARIO
     const datos = new FormData(formularioPedido);
@@ -583,6 +574,15 @@ if (distanciaDelivery > 5) {
         alert("Permite las ventanas emergentes para continuar con tu pedido.");
         return;
     }
+    
+    // BLOQUEAR ENVÍOS DUPLICADOS
+const botonEnviar = formularioPedido.querySelector(
+    'button[type="submit"]'
+);
+
+procesandoPedido = true;
+botonEnviar.disabled = true;
+botonEnviar.textContent = "PROCESANDO PEDIDO...";
 
 // FECHA Y HORA EN FORMATO ISO
 const fechaHoraPedido = new Date().toISOString();

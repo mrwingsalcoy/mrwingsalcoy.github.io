@@ -271,22 +271,23 @@ footer h2 span {
 
 .flavor-info h3 {
     color: #ff5a00;
-    font-size: 27px;
+    font-size: 23px;
     font-weight: 900;
     margin-bottom: 12px;
-    letter-spacing: 1.2px;
+    letter-spacing: 1px;
+    line-height: 1.25;
     text-transform: uppercase;
-    text-shadow: 0 2px 8px rgba(255, 90, 0, .18);
+    text-shadow: 0 2px 8px rgba(255, 90, 0, .25);
 }
 
 .flavor-info > p {
     color: #c5c5c5;
-    min-height: 48px;
-    font-size: 15px;
-    line-height: 1.6;
+    min-height: 55px;
+    font-size: 14px;
+    line-height: 1.7;
     margin-top: 10px;
-    margin-bottom: 18px;
-    letter-spacing: .3px;
+    margin-bottom: 20px;
+    letter-spacing: .25px;
 }
 
 /* =========================================
@@ -474,36 +475,32 @@ footer p {
     opacity: 1;
     transform: translateY(0);
 }
-/* =========================================
-   BOTONES DE PEDIDO POR SABOR
-========================================= */
-
 .btn-flavor-order {
     display: block;
     width: 100%;
-    margin-top: 18px;
-    padding: 15px 12px;
+    margin-top: 20px;
+    padding: 17px 14px;
 
-    background: linear-gradient(135deg, #ff6a00, #ff4500);
+    background: linear-gradient(135deg, #ff7518, #ff4500);
     color: #ffffff;
 
     text-align: center;
     text-decoration: none;
 
     font-weight: 900;
-    font-size: 14px;
-    letter-spacing: .8px;
+    font-size: 15px;
+    letter-spacing: 1px;
 
-    border: 1px solid rgba(255, 140, 50, .4);
-    border-radius: 10px;
+    border: 1px solid rgba(255, 160, 70, .6);
+    border-radius: 12px;
 
     cursor: pointer;
 
-    transition: all .25s ease;
+    transition: all .3s ease;
 
     box-shadow:
-        0 4px 12px rgba(255, 90, 0, .3),
-        0 0 12px rgba(255, 90, 0, .12);
+        0 5px 15px rgba(255, 90, 0, .3),
+        inset 0 1px 0 rgba(255, 255, 255, .2);
 }
 
 .btn-flavor-order:hover {
@@ -1244,24 +1241,27 @@ footer p {
 
 .quantity-select {
     width: 100%;
-    min-height: 50px;
-    padding: 12px 14px;
+    min-height: 54px;
+    padding: 13px 16px;
 
-    background: linear-gradient(145deg, #292929, #181818);
+    background: linear-gradient(145deg, #303030, #171717);
     color: #ffffff;
 
-    border: 1px solid rgba(255, 90, 0, .45);
-    border-radius: 10px;
+    border: 1px solid rgba(255, 90, 0, .55);
+    border-radius: 12px;
 
     font-size: 15px;
     font-weight: 800;
+    letter-spacing: .3px;
 
     cursor: pointer;
     outline: none;
 
-    transition: all .25s ease;
+    transition: all .3s ease;
 
-    box-shadow: inset 0 1px 5px rgba(0, 0, 0, .4);
+    box-shadow:
+        inset 0 1px 5px rgba(0, 0, 0, .45),
+        0 3px 10px rgba(0, 0, 0, .2);
 }
 
 .quantity-select:hover {
@@ -2363,7 +2363,7 @@ margin: 0;
 
 #category-alitas .flavor-card img {
     width: calc(100% - 16px);
-    height: 180px;
+    height: 240px;
     margin: 8px auto;
     object-fit: cover;
     object-position: center;
@@ -3003,12 +3003,6 @@ margin: 0;
     border-color: #ff5a00;
     color: white;
     box-shadow: 0 5px 15px rgba(255,90,0,.3);
-}
-.category-tab:hover,
-.category-tab.active {
-    background: #ff6b00;
-    border-color: #ff6b00;
-    color: #fff;
 }
 
 /* CONTENIDO DE CATEGORÍAS */
@@ -6792,7 +6786,7 @@ margin: 0;
 #category-wingschaufa .flavor-card img {
     display: block;
     width: calc(100% - 16px);
-    height: 180px;
+    height: 240px;
     margin: 8px auto;
     object-fit: cover;
     object-position: center;
@@ -6837,6 +6831,121 @@ margin: 0;
         min-height: 42px;
         padding: 10px 5px;
         letter-spacing: 0;
+    }
+
+}
+/* WINGSCHAUFA - ESPACIADO ESCRITORIO */
+@media (min-width: 992px) {
+    #category-wingschaufa .row {
+        row-gap: 35px;
+        column-gap: 0;
+    }
+
+    #category-wingschaufa .flavor-info {
+        padding: 22px 18px;
+    }
+}
+
+/* =====================================
+   PEDIDOS - MEJORA ESCRITORIO
+===================================== */
+
+@media (min-width: 992px) {
+
+    .orders-header {
+        margin-bottom: 45px;
+    }
+
+    .orders-header h1 {
+        font-size: 3rem;
+        letter-spacing: 1px;
+        margin-bottom: 15px;
+    }
+
+    .orders-header p {
+        font-size: 1.15rem;
+        max-width: 850px;
+        line-height: 1.7;
+    }
+
+    .order-categories {
+        gap: 14px;
+        padding: 18px 22px;
+        margin: 35px auto 45px;
+    }
+
+    .category-tab {
+        padding: 16px 24px;
+        font-size: 14px;
+    }
+}
+
+/* EFECTO PREMIUM EN CATEGORÍAS - ESCRITORIO */
+
+@media (min-width: 992px) {
+    .category-tab {
+        transform: translateY(0);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, .2);
+    }
+
+    .category-tab:hover {
+        background: linear-gradient(135deg, #ff7518, #ff4500);
+        border-color: #ff5a00;
+        color: #fff;
+        transform: translateY(-4px);
+        box-shadow: 0 7px 18px rgba(255, 90, 0, .3);
+    }
+
+    .category-tab.active {
+        background: linear-gradient(135deg, #ff7300, #ff4500);
+        border-color: #ff5a00;
+        color: #fff;
+        box-shadow: 0 5px 15px rgba(255, 90, 0, .35);
+    }
+}
+
+/* ESPACIADO DE PRODUCTOS - ESCRITORIO */
+
+@media (min-width: 992px) {
+    .category-content .row {
+        row-gap: 35px;
+    }
+
+    .category-content .flavor-card {
+        height: 100%;
+    }
+}
+
+/* CARTA DE PRODUCTOS - ANCHO ESCRITORIO */
+
+@media (min-width: 992px) {
+    .category-content {
+        max-width: 1250px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+/* LIMITAR ANCHO DE LAS TARJETAS EN ESCRITORIO */
+
+@media (min-width: 992px) {
+    .category-content > .row {
+        width: 100%;
+        max-width: 1250px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}       
+
+/* IMÁGENES MÁS COMPACTAS - ESCRITORIO */
+
+@media (min-width: 992px) {
+
+    #category-alitas .flavor-card img,
+    #category-wingschaufa .flavor-card img {
+        height: 320px;
     }
 
 }
