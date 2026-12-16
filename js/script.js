@@ -32,6 +32,9 @@ document.addEventListener("DOMContentLoaded", function () {
     "OVERNIGHT DE FRUTOS DEL BOSQUE": { 1: 5.00 },
     "PASIÓN DE MARACUYÁ": { 1: 5.00 },
 
+    // ACOMPAÑAMIENTOS
+    "PATATAS FRITAS": { 1: 2.50 },
+
      // BEBIDAS
     "COCA-COLA": { 1: 1.50, 2: 3.00, 3: 4.50 },
     "FANTA NARANJA": { 1: 1.50, 2: 3.00, 3: 4.50 },
@@ -380,18 +383,22 @@ if (cartCount) {
     <div>
         <strong>${item.tipo === "bebida"
     ? "🥤 "
+    : item.sabor === "PATATAS FRITAS"
+    ? "🍟 "
     : item.sabor.startsWith("SALSA ")
         ? "🌶️ "
         : item.sabor.startsWith("PASIÓN ") || item.sabor.startsWith("OVERNIGHT ")
             ? "🍰 "
             : "🍗 "
 }${item.sabor}</strong>
-       <p>${item.tipo === "combo"
+<p>${item.tipo === "combo"
     ? item.descripcion + " | Sabores: " + item.sabores.join(", ")
     : item.tipo === "bebida"
         ? item.cantidad + " bebida"
+        : item.sabor === "PATATAS FRITAS"
+            ? "1 porción"
         : item.sabor.startsWith("SALSA ")
-        ? item.cantidad + " salsa"
+            ? item.cantidad + " salsa"
         : item.sabor.startsWith("PASIÓN ") ||
           item.sabor.startsWith("OVERNIGHT ")
             ? item.cantidad + " postre"

@@ -78,6 +78,8 @@ document.addEventListener("visibilitychange", function () {
                 " | Sabores: " + item.sabores.join(", ");
         } else if (item.tipo === "bebida") {
             descripcion = item.cantidad + " bebida";
+        } else if (item.sabor === "PATATAS FRITAS") {
+        descripcion = "1 porción";
         } else if (item.sabor.startsWith("SALSA ")) {
             descripcion = item.cantidad + " salsa";
         } else if (
@@ -91,6 +93,8 @@ document.addEventListener("visibilitychange", function () {
 
         const emoji = item.tipo === "bebida"
             ? "🥤"
+            : item.sabor === "PATATAS FRITAS"
+            ? "🍟"
             : item.sabor.startsWith("SALSA ")
                 ? "🌶️"
                 : item.sabor.startsWith("PASIÓN ") ||
@@ -714,7 +718,11 @@ const total = Math.round(
             let tipoProducto = "alitas";
             let emojiProducto = "🍗";
 
-            if (item.sabor.startsWith("SALSA ")) {
+            if (item.sabor === "PATATAS FRITAS") {
+            tipoProducto = "porción";
+            emojiProducto = "🍟";
+
+} else if (item.sabor.startsWith("SALSA ")) {
                 tipoProducto = "salsa";
                 emojiProducto = "🌶️";
 
