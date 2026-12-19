@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "WINGSCHAUFA MARACUYÁ": { 1: 10.90 },
         "WINGSCHAUFA TRUFADAS": { 1: 11.90 },
         "WINGSCHAUFA BRAVAS": { 1: 9.90 },
+        "WINGSCHAUFA DE POLLO": { 1: 8.90 },
 
         // SALSAS ADICIONALES
     "SALSA BBQ": { 1: 0.30 },

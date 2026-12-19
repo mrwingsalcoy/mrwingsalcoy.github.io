@@ -2373,7 +2373,11 @@ margin: 0;
 /* TARJETAS DE SALSAS ADICIONALES */
 
 #category-salsas .flavor-card img {
+    width: calc(100% - 16px);
     height: 160px;
+    margin: 8px auto;
+    object-fit: cover;
+    object-position: center;
     border-radius: 12px;
 }
 
@@ -2406,10 +2410,13 @@ margin: 0;
 ========================================= */
 
 #category-postres .flavor-card img {
+    display: block;
+    width: calc(100% - 16px);
     height: 160px;
-    border-radius: 12px;
+    margin: 8px auto;
     object-fit: cover;
-    transition: filter .3s ease;
+    object-position: center;
+    border-radius: 12px;
 }
 
 #category-postres .flavor-card:hover img {
@@ -3294,7 +3301,7 @@ margin: 0;
 @media (max-width: 576px) {
 
     #category-postres .flavor-card img {
-        height: 180px;
+        height: 220px;
     }
 
     #category-postres .flavor-info {
@@ -3329,7 +3336,13 @@ margin: 0;
 @media (max-width: 576px) {
 
     #category-bebidas .flavor-card img {
-        height: 200px;
+            display: block;
+    width: calc(100% - 16px);
+    height: 220px;
+    margin: 8px auto;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
     }
 
     #category-bebidas .flavor-info {

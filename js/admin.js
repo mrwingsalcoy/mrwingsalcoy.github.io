@@ -1320,26 +1320,31 @@ document.getElementById("filtrar-fechas").addEventListener("click", function() {
         return;
     }
 
-    const pedidosFiltrados = pedidosCargados.filter(pedido => {
+const pedidosFiltrados = pedidosCargados.filter(pedido => {
 
-        const coincidencia = String(pedido.fecha || "").match(
-            /^(\d{2})\/(\d{2})\/(\d{2,4})/
-        );
+    const fechaPedido = obtenerFechaPedido(pedido.fecha);
 
-        if (!coincidencia) return false;
+    if (!fechaPedido || fechaPedido < desde || fechaPedido > hasta) {
+        return false;
+    }
 
-        let anio = coincidencia[3];
+    let productos = pedido.productos;
 
-        if (anio.length === 2) {
-            anio = "20" + anio;
+    if (typeof productos === "string") {
+        try {
+            productos = JSON.parse(productos);
+        } catch (error) {
+            return false;
         }
+    }
 
-        const fechaPedido =
-            `${anio}-${coincidencia[2]}-${coincidencia[1]}`;
+    // EXCLUIR CANCELADOS Y PEDIDOS DE PRUEBA
+    return (
+        pedido.estado !== "Cancelado" &&
+        productos?.esPrueba !== true
+    );
 
-        return fechaPedido >= desde && fechaPedido <= hasta;
-
-    });
+});
 
     const totalVentas = pedidosFiltrados.reduce(
         (total, pedido) => total + Number(pedido.total || 0),
@@ -1391,16 +1396,30 @@ document.getElementById("exportar-excel").addEventListener("click", function() {
         return;
     }
 
-// EXPORTAR TODOS LOS PEDIDOS, INCLUIDOS LOS CANCELADOS
+// EXPORTAR SOLO PEDIDOS REALES Y NO CANCELADOS
 let pedidosExportar = pedidosCargados.filter(pedido => {
-
-    if (!desde && !hasta) return true;
 
     const fechaPedido = obtenerFechaPedido(pedido.fecha);
 
-    if (!fechaPedido) return false;
+    if (desde && (!fechaPedido || fechaPedido < desde || fechaPedido > hasta)) {
+        return false;
+    }
 
-    return fechaPedido >= desde && fechaPedido <= hasta;
+    let productos = pedido.productos;
+
+    if (typeof productos === "string") {
+        try {
+            productos = JSON.parse(productos);
+        } catch (error) {
+            return false;
+        }
+    }
+
+    return (
+        pedido.estado !== "Cancelado" &&
+        productos?.esPrueba !== true
+    );
+
 });
 
     if (pedidosExportar.length === 0) {
@@ -1428,7 +1447,11 @@ let pedidosExportar = pedidosCargados.filter(pedido => {
                 return `${item.sabor} - ${item.descripcion || ""} - Sabores: ${(item.sabores || []).join(", ")} - Cantidad: ${Number(item.unidades || 1)}`;
             }
 
-            return `${item.sabor} - ${Number(item.cantidad || 0)} alitas - Cantidad: ${Number(item.unidades || 1)}`;
+if (item.sabor === "WINGSCHAUFA DE POLLO") {
+    return `${item.sabor} - 1 plato - Cantidad: ${Number(item.unidades || 1)}`;
+}
+
+return `${item.sabor} - ${Number(item.cantidad || 0)} alitas - Cantidad: ${Number(item.unidades || 1)}`;
 
         }).join(" | ");
 
