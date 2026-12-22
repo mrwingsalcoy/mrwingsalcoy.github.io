@@ -4,13 +4,13 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // PRECIOS DE LOS PRODUCTOS
+// PRECIOS DE LOS PRODUCTOS
     const precios = {
-        "BBQ": { 6: 6.50, 12: 12, 18: 17.50 },
-        "BRAVAS": { 6: 6.50, 12: 12, 18: 17.50 },
-        "ACEVICHADAS": { 6: 7, 12: 13, 18: 19 },
-        "MARACUYÁ": { 6: 7, 12: 13, 18: 19 },
-        "TRUFADAS": { 6: 7.50, 12: 14, 18: 20 },
+    "BBQ": { 6: 6.90, 12: 12.90, 18: 17.90 },
+    "BRAVAS": { 6: 6.90, 12: 12.90, 18: 17.90 },
+    "ACEVICHADAS": { 6: 7.90, 12: 13.90, 18: 19.90 },
+    "MARACUYÁ": { 6: 7.90, 12: 13.90, 18: 19.90 },
+    "TRUFADAS": { 6: 7.90, 12: 14.90, 18: 20.90 },
 
             // WINGSCHAUFA
         "WINGSCHAUFA BBQ": { 1: 9.90 },
